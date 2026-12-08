@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "locked_utc": "2026-12-07T10:24:54.951835+00:00",
+  "manifest_file": "system.yaml",
+  "sha256": "7f848c32d416e288046f6f7a55056537f52ac30d7b13118486e975c8c41c1e0b",
+  "snapshot": {
+    "project_id": "squid_v8",
+    "domain": "rov",
+    "requirements": {
+      "target_depth_m": 40.0,
+      "min_hull_depth_sf": 2.0,
+      "min_bg_z_mm": 12.0,
+      "min_cruise_speed_mps": 3.5,
+      "min_mission_endurance_min": 30.0,
+      "min_tolerance_yield_pct": 95.0
+    },
+    "thermal_limits": {
+      "max_internal_air_c": 60.0,
+      "max_hotspot_ic_c": 80.0,
+      "sled_hdt_c": 95.0,
+      "water_ambient_c": 22.0,
+      "bench_air_ambient_c": 25.0
+    },
+    "tolerance_limits": {
+      "target_yield_pct": 95.0,
+      "n_samples": 128
+    },
+    "software_required_modes": [
+      "attitude_stabilize",
+      "battery_health_monitor",
+      "bilge_leak_failsafe"
+    ],
+    "physics_guardrails": {
+      "cyl_knockdown": 0.75,
+      "propulsive_eff": 0.52
+    },
+    "optimization_targets": [
+      {
+        "id": "top_speed_tethered",
+        "name": "Top Speed (Tethered)",
+        "direction": "maximize",
+        "source": "user_primary",
+        "unit": "m/s",
+        "reference": 5.0,
+        "priority": "high",
+        "metric_key": "top_speed_tethered_mps",
+        "notes": "Maximize sustained forward speed with tether drag included."
+      }
+    ],
+    "requirement_sources": {
+      "fluids.pressure_hull.cyl_knockdown": "ai_inferred",
+      "fluids.propulsion.propulsive_eff": "ai_inferred",
+      "mechanical.calculix.max_deflection_mm": "ai_inferred",
+      "mechanical.calculix.min_first_mode_hz": "ai_inferred",
+      "mechanical.calculix.min_safety_factor": "ai_inferred",
+      "requirements.min_bg_z_mm": "ai_inferred",
+      "requirements.min_cruise_speed_mps": "user_primary",
+      "requirements.min_hull_depth_sf": "ai_inferred",
+      "requirements.min_mission_endurance_min": "user_primary",
+      "requirements.min_tolerance_yield_pct": "ai_inferred",
+      "requirements.target_depth_m": "user_primary",
+      "thermal.bench_air_ambient_c": "ai_inferred",
+      "thermal.max_hotspot_ic_c": "ai_inferred",
+      "thermal.max_internal_air_c": "ai_inferred",
+      "thermal.sled_hdt_c": "ai_inferred",
+      "thermal.water_ambient_c": "ai_inferred",
+      "tolerance.n_samples": "ai_inferred",
+      "tolerance.target_yield_pct": "ai_inferred"
+    }
+  }
+}

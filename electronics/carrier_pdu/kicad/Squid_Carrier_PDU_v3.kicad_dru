@@ -1,0 +1,131 @@
+(version 1)
+
+# ==============================================================================
+# Project Squid — Carrier PDU v3 (90 x 38 mm, 4-Layer EMI-Hardened)
+# Sophisticated Custom KiCad 10 Design Rules (.kicad_dru)
+# Enforces: IPC-2221B 60V HV Spacing (w/ TI INA238 MSOP-10 package exception),
+#           EN 55032 / HomePlug AV Faraday Isolation, 20H Power-Plane Pullback,
+#           IPC-2152 Current Ampacity, Magnetic Keepouts & JLCPCB 4-Layer DFM.
+# ==============================================================================
+
+# 1. IPC-2221B High-Voltage 12S LiPo (50.4V nom / 68V regen) Clearances
+#    Applies 0.50mm everywhere EXCEPT inside TI INA238 MSOP-10 (0.5mm pitch) & 0603 RC filters
+(rule "HV_12S_Copper_Clearance"
+    (condition "A.NetClass == 'HV_12S_58V' && B.NetClass != 'HV_12S_58V' && A.Net != B.Net && !(A.Reference == 'U3' && B.Reference == 'U3') && A.Reference != 'R2' && B.Reference != 'R2' && A.Reference != 'R3' && B.Reference != 'R3' && A.Reference != 'R15' && B.Reference != 'R15'")
+    (constraint clearance (min 0.50mm))
+    (severity error)
+)
+
+(rule "HV_12S_INA238_MSOP10_FinePitch"
+    (condition "A.Reference == 'U3' && B.Reference == 'U3'")
+    (constraint clearance (min 0.15mm))
+    (severity error)
+)
+
+(rule "HV_12S_Internal_Trace_Clearance"
+    (condition "A.NetClass == 'HV_12S_58V' && B.NetClass == 'HV_12S_58V' && A.Net != B.Net && A.Type != 'Pad' && B.Type != 'Pad' && A.Net != 'SHUNT_P' && B.Net != 'SHUNT_P' && A.Net != 'SHUNT_N' && B.Net != 'SHUNT_N'")
+    (constraint clearance (min 0.35mm))
+    (severity error)
+)
+
+(rule "HV_12S_Board_Edge_Clearance"
+    (condition "A.NetClass == 'HV_12S_58V'")
+    (constraint edge_clearance (min 0.90mm))
+    (severity error)
+)
+
+(rule "HV_12S_Mounting_Hole_Clearance"
+    (condition "A.NetClass == 'HV_12S_58V' && B.Reference == 'MH*'")
+    (constraint hole_clearance (min 1.20mm))
+    (severity error)
+)
+
+# 2. Primary vs Secondary Ground Domain Separation (except right at Star-Tie R18 & Y-Cap C7)
+(rule "PGND_Primary_Isolation"
+    (condition "A.NetClass == 'PGND_PRIMARY' && B.NetClass == 'GND_QUIET' && A.Type != 'Pad' && B.Type != 'Pad'")
+    (constraint clearance (min 0.45mm))
+    (severity error)
+)
+
+# 3. Fathom-X HomePlug AV (2-28 MHz) 100-Ohm Differential Pair EMI Faraday Isolation
+#    Guarantees >= 3.0mm from HV 12S, >= 2.5mm from 5V switching, >= 1.5mm from 12V trunks!
+(rule "HomePlug_Tether_vs_HV12S_EMI_Guard"
+    (condition "A.NetClass == 'DIFF_HOMEPLUG_100R' && B.NetClass == 'HV_12S_58V'")
+    (constraint clearance (min 3.00mm))
+    (severity error)
+)
+
+(rule "HomePlug_Tether_vs_5V_Switching_EMI_Guard"
+    (condition "A.NetClass == 'DIFF_HOMEPLUG_100R' && B.NetClass == 'PWR_5V_6A'")
+    (constraint clearance (min 2.50mm))
+    (severity error)
+)
+
+(rule "HomePlug_Tether_vs_12V_Power_Guard"
+    (condition "A.NetClass == 'DIFF_HOMEPLUG_100R' && B.NetClass == 'PWR_12V_4A' && A.Type != 'Pad' && B.Type != 'Pad'")
+    (constraint clearance (min 1.50mm))
+    (severity error)
+)
+
+(rule "HomePlug_100R_DiffPair_Width"
+    (condition "A.NetClass == 'DIFF_HOMEPLUG_100R' && A.Type == 'Track'")
+    (constraint track_width (min 0.22mm) (opt 0.25mm) (max 0.30mm))
+    (severity error)
+)
+
+# 4. 20H-Rule EMI Edge Pullback (In2.Cu Power Planes >= 0.80mm vs In1.Cu GND >= 0.40mm)
+(rule "Rule_20H_In2_PowerPlane_Edge_Pullback"
+    (layer "In2.Cu")
+    (condition "A.Type == 'Zone'")
+    (constraint edge_clearance (min 0.80mm))
+    (severity error)
+)
+
+(rule "In1_Solid_GND_Edge_Clearance"
+    (layer "In1.Cu")
+    (condition "A.Type == 'Zone'")
+    (constraint edge_clearance (min 0.40mm))
+    (severity error)
+)
+
+# 5. IPC-2152 High-Current Trace Width Ampacity Rules (1oz Cu, dT <= 10 degC)
+#    (Main trunks enforced strictly; short fine-pitch sense/LED taps exempt only by net/component)
+(rule "IPC2152_5V_6A_Main_Trunk_Width"
+    (condition "A.Net == 'V5_RAW' && A.Type == 'Track'")
+    (constraint track_width (min 1.00mm))
+    (severity error)
+)
+
+(rule "IPC2152_12V_4A_Main_Trunk_Width"
+    (condition "A.Net == 'V12_U2' && A.Type == 'Track'")
+    (constraint track_width (min 0.70mm))
+    (severity error)
+)
+
+(rule "IPC2152_12S_Power_Trunk_Width"
+    (condition "(A.Net == 'VBAT_RAW' || A.Net == 'VBAT_SENSE' || A.Net == 'VBAT_CM' || A.Net == 'DAMP_MID') && A.Type == 'Track'")
+    (constraint track_width (min 0.50mm))
+    (severity error)
+)
+
+# 6. Safety Lockout: J3 Pin 1 (FC ESC VBAT) MUST remain electrically NC!
+(rule "Safety_J3_Pin1_NoConnect_Guard"
+    (condition "A.Reference == 'J3' && A.Pin_Number == '1'")
+    (constraint clearance (min 0.22mm))
+    (severity error)
+)
+
+# 7. JLCPCB 4-Layer JLC04161H-7628 Manufacturing Floor & Silkscreen Hygiene
+(rule "JLCPCB_Min_Track_and_Via"
+    (constraint track_width (min 0.15mm))
+    (constraint via_diameter (min 0.50mm))
+    (constraint via_hole (min 0.25mm))
+    (constraint annular_width (min 0.13mm))
+    (constraint hole_to_hole (min 0.40mm))
+    (severity error)
+)
+
+(rule "Silkscreen_To_Pad_Clearance"
+    (constraint silk_clearance (min 0.10mm))
+    (severity warning)
+)

@@ -1,0 +1,53 @@
+[MAVLink Bridge] Listening UDP on 0.0.0.0:19950 (GCS sysid=255)
+[ArduSub SITL Lockstep] Listening JSON UDP on 0.0.0.0:19402
+
+=== Project Squid V8.6 — WebGL2 3D Subsea Pilot & ArduSub SITL Cockpit ===
+  Cockpit URL : http://127.0.0.1:8794/
+  WebSocket   : ws://127.0.0.1:8795
+  SITL Mode   : ACTIVE (JSON Lockstep UDP 0.0.0.0:19402 | MAVLink udp:0.0.0.0:19950)
+  Controls    : W/S Surge | A/D Yaw | Up/Down Pitch | Q/E Roll | X Level 0° | M Arm/Disarm | 1-6 Modes | C Cam
+  Press Ctrl+C to stop.
+
+[MAVLink Bridge] Connected to ArduSub sysid=1 (mode=MANUAL, armed=False, peer=('172.18.229.176', 49489))
+[ArduSub INFO] Calibrating barometer
+[ArduSub INFO] Barometer 1 calibration complete
+[ArduSub INFO] Barometer 2 calibration complete
+[ArduSub INFO] ArduPilot Ready
+[ArduSub DEBUG] RCInput: decoding UDP (Pulses)
+[AM32 ESC Sim] Valid 1500us neutral seen -> 3D ESCs ready (PWM=[1500, 1500, 1500, 1500])
+[ArduSub INFO] SQUID V8.6 LUA CTRL READY (ANGLE_HOLD, SERVO1-4=94
+[ArduSub INFO] ..97)
+[ArduSub INFO] EKF3 IMU0 initialised
+[ArduSub INFO] EKF3 IMU1 initialised
+[ArduSub INFO] AHRS: EKF3 active
+[Cockpit -> MAVLink] Sending ARM=True (mavlink_connected=True, esc_ready=True, pwms=[1500, 1500, 1500, 1500])
+[ArduSub INFO] Arming motors
+[ArduSub WARN] Compass performance degraded
+[ArduSub INFO] SQUID: ARMED - Active mode ANGLE_HOLD
+[MAVLink Bridge] ArduSub state -> ARMED
+[ArduSub INFO] EKF3 IMU1 tilt alignment complete
+[ArduSub INFO] EKF3 IMU0 tilt alignment complete
+[ArduSub INFO] EKF3 IMU0 MAG0 initial yaw alignment complete
+[ArduSub INFO] EKF3 IMU1 MAG0 initial yaw alignment complete
+[ArduSub INFO] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] GPS 1: probing for u-blox at 230400 baud
+[ArduSub INFO] GPS 1: detected u-blox
+[ArduSub INFO] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[ArduSub INFO] SQUID: Mode -> DEPTH_CRUISE
+[ArduSub WARN] SQUID: N-1 DEGRADED MODE (BG-SAFE SURGE CAP)

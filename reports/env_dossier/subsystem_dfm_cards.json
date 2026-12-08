@@ -1,0 +1,222 @@
+[
+  {
+    "check_id": "sys.requirements_integrity",
+    "title": "Requirements Lockfile & Hard Safety-Floor Anti-Tamper Gate",
+    "discipline": "software",
+    "tier": 0,
+    "status": "PASS",
+    "summary": "All hard safety floors intact (0 violations) and system.yaml matches human-locked requirements.lock.json (7f848c32d416).",
+    "solver": "env.requirements_lock",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "Guards against silent loosening of safety factors, thermal ceilings, HDT, or required control modes.",
+    "elapsed_s": 0.0,
+    "cache_key": "68a5e0204e5c5071",
+    "cached": false,
+    "timestamp_utc": "2026-12-07T22:04:27.115474+00:00",
+    "metrics": [
+      {
+        "name": "Hard Safety Floor Violations",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Requirements Lockfile Status",
+        "value": "MATCH",
+        "unit": "",
+        "limit": "MATCH",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Loosened Locked Limits",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Snapshot SHA-256 (12)",
+        "value": "7f848c32d416",
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [],
+    "raw": {
+      "lock_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\requirements.lock.json",
+      "lock_state": "MATCH",
+      "floor_violations": 0,
+      "loosened_count": 0,
+      "changed_count": 0,
+      "current_sha256": "7f848c32d416e288046f6f7a55056537f52ac30d7b13118486e975c8c41c1e0b"
+    }
+  },
+  {
+    "check_id": "mech.sketch_hygiene",
+    "title": "Solver Error: cad_bridge",
+    "discipline": "system",
+    "tier": 1,
+    "status": "ERROR",
+    "summary": "TimeoutExpired: Command '['C:\\\\Users\\\\RYAN-PERSONAL\\\\Engineering\\\\Environment\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'antigravity_cad.retention_audit', 'C:\\\\Users\\\\RYAN-PERSONAL\\\\Engineering\\\\Squid\\\\cad\\\\asm_squid_rov.sc', '--config', 'C:\\\\Users\\\\RYAN-PERSONAL\\\\Engineering\\\\Squid\\\\scripts\\\\squid_retention_config.json', '--out', 'C:\\\\Users\\\\RYAN-PERSONAL\\\\Engineering\\\\Squid\\\\reports\\\\retention_audit.json']' timed out after 180 seconds",
+    "solver": "cad_bridge",
+    "backend": "windows-native",
+    "margin": null,
+    "confidence_note": "",
+    "elapsed_s": 199.374,
+    "cache_key": "",
+    "cached": false,
+    "timestamp_utc": "2026-12-07T22:07:46.501367+00:00",
+    "metrics": [],
+    "culprits": [],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.thin_wall_sharp_edges",
+    "title": "3D Thin-Wall, Knife-Edge & Sharp-Corner Audit",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "FAIL",
+    "summary": "Audited 22 fabricated bodies via 3D ray-casting + mesh dihedral check (2 FAIL, 8 WARN): worst min_wall=0.28 mm, total acute knife-edges (<55\u00b0)=279.6 mm, major exposed sharp ridges=24820 mm.",
+    "solver": "solvers.thin_wall_audit",
+    "backend": "windows-native",
+    "margin": -18.82,
+    "confidence_note": "Vectorized M\u00f6ller-Trumbore ray-cast (6000 pts/body) + exact mesh dihedral audit (3/8 `.sc` files served from mtime cache).",
+    "elapsed_s": 71.999,
+    "cache_key": "b88f63352268681e",
+    "cached": false,
+    "timestamp_utc": "2026-12-07T22:08:58.512752+00:00",
+    "metrics": [
+      {
+        "name": "Bodies Audited",
+        "value": 22,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Worst Min Wall",
+        "value": "0.28 mm",
+        "unit": "",
+        "limit": ">= 1.5 mm",
+        "margin": -0.82,
+        "status": "FAIL"
+      },
+      {
+        "name": "Acute Knife-Edges",
+        "value": 279.6,
+        "unit": "mm",
+        "limit": "<= 12 mm/part",
+        "margin": -18.82,
+        "status": "FAIL"
+      },
+      {
+        "name": "Major Exposed Sharp Ridges",
+        "value": 24819.7,
+        "unit": "mm",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "FAIL / WARN Bodies",
+        "value": "2 / 8",
+        "unit": "",
+        "limit": "0 FAIL",
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "Dorsal_Spine_Aft",
+        "message": "min_wall=0.28mm (crit=10, fail=25 @ [-100.8, 1.2, 99.7]); knife_edges=13.5mm (sharpest 19.2\u00b0 @ [-101.5, 0.3, 99.9])",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Thicken local wall to >= 2.0 mm, eliminate shallow grazing Boolean cuts, and add rolling fillets (R >= 1.5 mm).",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Dorsal_Light_Cowl",
+        "message": "knife_edges=237.8mm (sharpest 0.0\u00b0 @ [140.0, -14.9, 106.8])",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Thicken local wall to >= 2.0 mm, eliminate shallow grazing Boolean cuts, and add rolling fillets (R >= 1.5 mm).",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Sled_Aft",
+        "message": "min_wall=1.50mm (< 2.0mm target); unfilleted sharp exterior ridges=6515mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Sled_Fore",
+        "message": "min_wall=1.70mm (< 2.0mm target); unfilleted sharp exterior ridges=8329mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "QuadShroud_Quadrant",
+        "message": "minor knife_edge=11.8mm; unfilleted sharp exterior ridges=1914mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "ForeBlend_Upper_R",
+        "message": "minor knife_edge=8.1mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "ForeBlend_Upper_L",
+        "message": "minor knife_edge=7.0mm; unfilleted sharp exterior ridges=504mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Cowl_TubeClamp_Lower",
+        "message": "unfilleted sharp exterior ridges=718mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [
+      {
+        "label": "3D Thin-Wall & Knife-Edge Diagnostic Chart",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\env_dossier\\thin_wall_sharp_edges.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "parts_audited": 22,
+      "fail_parts": 2,
+      "warn_parts": 8,
+      "min_wall_mm": 0.276,
+      "total_knife_edge_mm": 279.6,
+      "max_part_knife_edge_mm": 237.8,
+      "total_major_sharp_edge_mm": 24819.7
+    }
+  }
+]

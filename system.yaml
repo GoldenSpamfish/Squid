@@ -1,0 +1,504 @@
+# Project Squid V9.4 — Canonical Declarative Design Manifest (`DesignIR`)
+# Graded via: C:\Users\RYAN-PERSONAL\Engineering\Environment\.venv\Scripts\env-grade.exe system.yaml --open
+# Piloted via: C:\Users\RYAN-PERSONAL\Engineering\Environment\.venv\Scripts\env-pilot.exe system.yaml
+
+project:
+  id: squid_v8
+  name: "Project Squid V9.4 — 100% Flood-Proof Rear-Output-Shaft Kort 19A Interceptor ROV"
+  domain: rov
+  version: "9.4"
+  root: "."
+  description: "100% flood-proof (0.000 L infill air trusted) high-speed 4x F5085 Rear-Output-Shaft flush 68mm MARIN Kort 19A subsea ROV: 100% solid wetted ASA shells (1.05 g/cm3, free-flooded lower fairings) paired with 3.966 L of real 12 lb/ft3 closed-cell marine pour foam (2.2 MPa / 220m crush, SF=2.74x @ 40m) across 9 voxel-verified watertight pour bays, sleek zero-forehead F-16 fastback dorsal canopy with 30-deg stealth chines & flush half-circle clamp, Class-A wake-shadow aft dorsal fastback sail, integral Ø18mm watertight tailboom tether sleeve, 4in 6061-T6 Al Blue Robotics WTE, native 12S 6000mAh stick pack, 4-layer EMI-hardened Carrier PDU v3, Bar30 depth sensor, Lucid H7 (ArduSub 4.7.3), Pi 5 (BlueOS), and 1x BR-101039 keel ballast (+0.515 kg SW / +0.269 kg FW, BG_z=15.0 mm, +1.2 deg level pitch)."
+
+requirements:
+  target_depth_m: 40.0
+  min_hull_depth_sf: 2.0
+  min_bg_z_mm: 12.0
+  min_cruise_speed_mps: 3.5
+  min_mission_endurance_min: 30.0
+  min_tolerance_yield_pct: 95.0
+  optimization_targets:
+    - id: top_speed_tethered
+      name: "Top Speed (Tethered)"
+      direction: maximize
+      source: user_primary
+      unit: "m/s"
+      reference: 5.0
+      priority: high
+      metric_key: top_speed_tethered_mps
+      notes: "Maximize sustained forward speed with tether drag included."
+  sources:
+    "fluids.pressure_hull.cyl_knockdown": ai_inferred
+    "fluids.propulsion.propulsive_eff": ai_inferred
+    "mechanical.calculix.max_deflection_mm": ai_inferred
+    "mechanical.calculix.min_first_mode_hz": ai_inferred
+    "mechanical.calculix.min_safety_factor": ai_inferred
+    "requirements.min_bg_z_mm": ai_inferred
+    "requirements.min_cruise_speed_mps": user_primary
+    "requirements.min_hull_depth_sf": ai_inferred
+    "requirements.min_mission_endurance_min": user_primary
+    "requirements.min_tolerance_yield_pct": ai_inferred
+    "requirements.target_depth_m": user_primary
+    "thermal.bench_air_ambient_c": ai_inferred
+    "thermal.max_hotspot_ic_c": ai_inferred
+    "thermal.max_internal_air_c": ai_inferred
+    "thermal.sled_hdt_c": ai_inferred
+    "thermal.water_ambient_c": ai_inferred
+    "tolerance.n_samples": ai_inferred
+    "tolerance.target_yield_pct": ai_inferred
+visuals:
+  - label: "Squid V9.4 Hero Front 3/4"
+    path: "renders/v8_final_ultra/squid_v8_hero_front.png"
+  - label: "Squid V9.4 Centerline Cutaway (Y=0)"
+    path: "renders/v8_final_ultra/squid_v8_cutaway_y0.png"
+  - label: "Internal Sled & Avionics Bay"
+    path: "renders/v8_final_ultra/squid_v8_internal_sled_avionics.png"
+  - label: "Autonomous Assembly Sequence"
+    path: "renders/v8_final_ultra/squid_v8_assembly.gif"
+  - label: "Carrier PDU v3 — 4-Layer PCB 3D"
+    path: "electronics/carrier_pdu/kicad/exports/pdu_v3_pcb_3d_iso.png"
+
+mechanical:
+  assembly_sc: "cad/asm_squid_rov.sc"
+  run_live_cad: false
+  part_files:
+    - "cad/parts/00_squid_cots_core.sc"
+    - "cad/parts/01_internal_sled.sc"
+    - "cad/parts/02_quad_shroud_module.sc"
+    - "cad/parts/02b_fairings_lower.sc"
+    - "cad/parts/02c_fairings_upper.sc"
+    - "cad/parts/03_dorsal_light_cowl.sc"
+    - "cad/parts/04_tailboom_modules.sc"
+    - "cad/parts/07_keel_ballast.sc"
+  retention_config: "scripts/squid_retention_config.json"
+  cavity_config: "scripts/squid_cavity_config.json"
+  thin_wall_policy:
+    ignore_bodies: ["Rear_ESC_Bracket"]
+    mating_planes:
+      Sled_Aft: [[0, 0.0, 0.4], [0, -187.5, 0.4]]
+      Battery_Rear_Stop: [[0, -136.5, 0.4]]
+      Sled_Fore: [[0, 0.0, 0.4]]
+      QuadShroud_Quadrant: [[0, -198.0, 0.4], [0, -266.0, 0.4], [1, 0.0, 0.4], [2, 0.0, 0.4]]
+      Spinner_NoseBackplate: [[0, -113.5, 0.4], [0, -108.0, 0.4]]
+      Motor_NoseCone: [[0, -108.0, 0.4]]
+      Motor_AftSpinner: [[0, -245.5, 0.4]]
+      ForeBlend_Lower_L: [[0, -198.0, 0.4], [1, 0.0, 0.4], [2, 0.0, 0.4]]
+      ForeBlend_Lower_R: [[0, -198.0, 0.4], [1, 0.0, 0.4], [2, 0.0, 0.4]]
+      Tailboom_Mid_Lower_L: [[0, -266.0, 0.4], [0, -465.0, 0.4], [1, 0.0, 0.4], [2, 0.0, 0.4]]
+      Tailboom_Mid_Lower_R: [[0, -266.0, 0.4], [0, -465.0, 0.4], [1, 0.0, 0.4], [2, 0.0, 0.4]]
+      ForeBlend_Upper_R: [[0, -198.0, 0.4], [1, 0.0, 0.4], [2, 0.0, 0.4]]
+      ForeBlend_Upper_L: [[0, -198.0, 0.4], [1, 0.0, 0.4], [2, 0.0, 0.4]]
+      Tailboom_Mid_Upper_R: [[0, -266.0, 0.4], [0, -465.0, 0.4], [1, 0.0, 0.4], [2, 0.0, 0.4]]
+      Tailboom_Mid_Upper_L: [[0, -266.0, 0.4], [0, -465.0, 0.4], [1, 0.0, 0.4], [2, 0.0, 0.4]]
+      Dorsal_Spine_Aft: [[0, -25.0, 0.4]]
+      Dorsal_Light_Cowl: [[0, -25.0, 0.4]]
+      Tailboom_Aft: [[0, -465.0, 0.4]]
+      Ventral_Keel_Aft: [[0, -194.5, 0.4], [0, -205.5, 0.4]]
+      Ventral_Keel_Fore: [[0, -194.3, 0.4], [0, -205.3, 0.4]]
+  calculix:
+    enabled: false                   # Triggered explicitly via `env-fea system.yaml`; fresh report ingested by `env-grade`
+    assembly_sc: "cad/parts/02_quad_shroud_module.sc"
+    body_name: "QuadShroud_Quadrant"
+    part_name: "Squid V9.4 Compact Kort 19A Root-Filleted QuadShroud (195N + Modal)"
+    material: "asa_fdm_bambu"
+    mesh_size_mm: 5.5
+    element_order: 1
+    n_modes: 6
+    n_threads: 12
+    min_safety_factor: 2.0
+    max_deflection_mm: 1.0
+    min_first_mode_hz: 120.0
+    excitation_hz: 249.0
+    fixed_regions:
+      - {kind: "box", min_mm: [-267.0, 0.0, 0.0], max_mm: [-264.0, 165.0, 165.0]}
+      - {kind: "box", min_mm: [-226.0, 35.0, 5.0], max_mm: [-217.0, 62.0, 28.0]}
+      - {kind: "box", min_mm: [-194.0, 7.0, 77.0], max_mm: [-180.0, 23.0, 93.0]}
+      - {kind: "box", min_mm: [-194.0, 77.0, 7.0], max_mm: [-180.0, 93.0, 23.0]}
+    load_regions:
+      - {kind: "cylinder", center_mm: [-198.0, 93.34, 93.34], axis: "x", radius_mm: 26.0, half_len_mm: 4.5, force_N: [195.0, 0.0, 0.0]}
+  reports:
+    verification_summary: "reports/v8_verification_summary.json"
+    sketch_audit: "reports/sketch_audit.json"
+    mate_check: "reports/mate_check.json"
+    retention_audit: "reports/retention_audit.json"
+    cavity_audit: "reports/cavity_audit.json"
+    adapt_check: "reports/adapt_check.json"
+    dfm_lint: "reports/dfm_final.json"
+    thin_wall_audit: "reports/thin_wall_edge_audit.json"
+    fea_static: "reports/fea_stator.json"
+    assembly_gif: "renders/v8_final_ultra/squid_v8_assembly.gif"
+    assembly_storyboard: "renders/v8_final_ultra/squid_v8_assembly_storyboard.png"
+    buoyancy_map: "renders/v8_final_ultra/squid_v8_buoyancy_foam_map.png"
+
+electronics:
+  pcb_name: "Squid Carrier PDU v3 (90x38mm 4-Layer EMI-Hardened)"
+  erc_report: "electronics/carrier_pdu/kicad/erc_report.json"
+  drc_report: "electronics/carrier_pdu/kicad/drc_report.json"
+  ngspice_summary: "electronics/carrier_pdu/sim/pdu_v3_ngspice_summary.json"
+  ngspice_plot: "electronics/carrier_pdu/sim/pdu_v3_ngspice_emi_report.png"
+  pcb_3d_iso: "electronics/carrier_pdu/kicad/exports/pdu_v3_pcb_3d_iso.png"
+  pcb_3d_top: "electronics/carrier_pdu/kicad/exports/pdu_v3_pcb_3d_top.png"
+  schematic_pdf: "electronics/carrier_pdu/kicad/exports/Squid_Carrier_PDU_v3_schematic.pdf"
+
+software:
+  controller: tbs_lucid_h7
+  controller_supply_v: 12.0          # Regulated 12V via Carrier PDU J4 (VBAT depinned on J3!)
+  companion: raspberry_pi_5
+  firmware: ardusub
+  firmware_version: "4.7.3"
+  frame_type: axial_quad_torpedo     # 4x axial shrouds — driven by native Lua axial-quad allocator!
+  sim_fidelity: FIRMWARE_SITL
+  lua_scripts:
+    - "firmware/ardusub/squid_control.lua"
+  sitl_params:
+    SCR_ENABLE: 1
+    SCR_HEAP_SIZE: 262144
+    SCR_VM_I_COUNT: 50000
+    SERVO1_FUNCTION: 94
+    SERVO2_FUNCTION: 95
+    SERVO3_FUNCTION: 96
+    SERVO4_FUNCTION: 97
+    SIM_BATT_VOLTAGE: 48.0
+    RC_OPTIONS: 0
+    SIM_RC_FAIL: 0
+    BRD_SAFETY_DEFLT: 0
+    RC7_TRIM: 1900                   # Default SITL RC7 -> MANUAL so MANUAL_CONTROL surge/yaw verification drives Script1..4 directly!
+  fixed_wet_penetrators: 5           # 4x M14 motor penetrators + 1x M10 vacuum vent plug
+  available_wet_penetrators: 8       # 8-port aft aluminum endcap (4x M14 motors + 4x M10: Lumen, Tether, Bar30 depth, Vent = 8/8)
+  peripherals:
+    - {id: ina238, i2c_bus: 1, i2c_addr: "0x45"}
+    - {id: ms5837_bar30, i2c_bus: 1, i2c_addr: "0x76"}
+    - {id: external_compass_ist8310, i2c_bus: 1, i2c_addr: "0x0E"}
+    - {id: lm393_bilge_leak}
+    - {id: am32_esc_dshot3d}
+    - {id: fathom_x_plc}
+    - {id: lumen_r2_pwm}
+    - {id: usb_camera_uvc}
+  required_modes:
+    - attitude_stabilize
+    - bilge_leak_failsafe
+    - battery_health_monitor
+harness:
+  wire_lengths_json: "cad/parts/wire_lengths_v82.json"
+  copper_temp_c: 60.0
+  pack_internal_resistance_ohm: 0.036
+  branches:
+    - name: "12S Main Traction Bus (Pack -> AM32 ESC)"
+      nominal_v: 44.4
+      min_load_v: 38.0
+      cruise_a: 24.0
+      peak_a: 85.0
+      upstream_fuse_a: 100.0
+      include_pack_esr: true
+      segments:
+        - Cable_12S_PackStub_Red
+        - Cable_12S_PackStub_Blk
+        - Cable_12S_ChasePos_Red
+        - Cable_12S_FuseOut_Red
+        - Cable_12S_ChaseNeg_Blk
+        - Cable_12S_SplitLoop_Red
+        - Cable_12S_SplitLoop_Blk
+      connectors: [xt90, midi_fuse, xt90_s]
+
+    - name: "12S Aux Tap (MIDI -> Carrier PDU J1)"
+      nominal_v: 44.4
+      min_load_v: 18.0
+      cruise_a: 0.9
+      peak_a: 1.5
+      upstream_fuse_a: 100.0
+      fuse_note: "71mm 20AWG stub ahead of PDU 5A blade fuse F1 — keep double-sleeved in dedicated channel."
+      segments:
+        - Wire_12S_PDUTap_Pos
+        - Wire_12S_PDUTap_Neg
+      connectors: [xt30, mini_blade]
+
+    - name: "5V Rail (Carrier PDU -> Raspberry Pi 5)"
+      nominal_v: 5.05
+      min_load_v: 4.8
+      cruise_a: 2.0
+      peak_a: 4.5
+      upstream_fuse_a: 5.0
+      segments:
+        - Wire_PDU_ToPi_5V_Pos
+        - Wire_PDU_ToPi_5V_Neg
+      connectors: [gpio_3par, solder]
+
+    - name: "12V Rail (Carrier PDU -> Lumen R2 Wet Light)"
+      nominal_v: 12.0
+      min_load_v: 10.5
+      cruise_a: 1.25
+      peak_a: 1.5
+      upstream_fuse_a: 5.0
+      segments:
+        - Wire_IntLumen_PwrPos
+        - Wire_IntLumen_PwrNeg
+        - {wire_id: Cable_Lumen_R2, awg: 18AWG, length_mm: 720.0}
+      connectors: [microfit, penetrator_splice]
+
+    - name: "12V Rail (Carrier PDU -> Lucid H7 FC)"
+      nominal_v: 12.0
+      min_load_v: 8.0
+      cruise_a: 0.2
+      peak_a: 0.45
+      upstream_fuse_a: 5.0
+      segments:
+        - Wire_PDU_ToFC_12V_Pos
+        - Wire_PDU_ToFC_12V_Neg
+      connectors: [jst_gh]
+
+    - name: "Motor Phase Run (Rear ESC -> Lower F5085)"
+      nominal_v: 44.4
+      min_load_v: 38.0
+      cruise_a: 8.0
+      peak_a: 24.0
+      upstream_fuse_a: 100.0
+      segments:
+        - Wire_IntMotor_LR_C
+        - Wire_IntMotor_LL_C
+        - {awg: 14AWG, length_mm: 320.0}
+      connectors: [penetrator_splice, solder]
+
+thermal:
+  inner_radius_mm: 50.8
+  outer_radius_mm: 57.15
+  length_mm: 400.0
+  wall_k_w_mk: 167.0                # Actual V8.6 Blue Robotics BR-100195-400 Anodized 6061-T6 Aluminum 4"x400mm WTE tube
+  wall_thermal_mass_j_k: 927.0      # 1.03 kg 6061-T6 Al * 900 J/kg-K
+  endcap_k_w_mk: 167.0
+  endcap_thickness_mm: 14.0
+  h_internal_w_m2k: 7.5
+  direct_endcap_coupling_frac: 0.35 # AM32 4-in-1 ESC (12W) bolted heatsink-down onto 0.125" 5052-H32 Al Rear_ESC_Bracket -> 6061-T6 aft endcap
+  water_ambient_c: 22.0
+  bench_air_ambient_c: 25.0
+  max_internal_air_c: 60.0
+  max_hotspot_ic_c: 80.0
+  sled_hdt_c: 95.0
+  hottest_ic_delta_above_air_c: 22.0
+  heat_loads:
+    - {name: "Raspberry Pi 5 (BlueOS + Video)", power_w: 8.5}
+    - {name: "TBS Lucid H7 FC", power_w: 1.5}
+    - {name: "Fathom-X HomePlug PLC", power_w: 2.2}
+    - {name: "U1 TRACO THL 40-4812WI Loss (11%)", power_w: 2.5}
+    - {name: "U2 RECOM RPM5.0-6.0 Loss (7%)", power_w: 0.9}
+    - {name: "AM32 4-in-1 ESC Cruise Loss (4% @ 300W)", power_w: 12.0}
+
+fluids:
+  water_density_kg_m3: 1025.0
+  mass_kg: 16.17
+  displaced_volume_L: 16.28
+  cg_mm: [-131.7, 0.0, 4.0]
+  cb_mm: [-131.3, 0.0, 18.9]
+  inertia_kg_m2: [0.24, 1.02, 1.02]
+  hull_dims_m:
+    length: 0.96
+    width: 0.321
+    height: 0.321
+    frontal_area_m2: 0.0520
+    side_area_m2: 0.198
+    plan_area_m2: 0.184
+    cd_surge: 0.445
+    cd_sway: 1.15
+    cd_heave: 1.15
+  propulsion:
+    propulsive_eff: 0.52
+    bollard_induced_vel_mps: 2.1
+  force_plugins:
+    - path: "sim/tether_model.py"
+      config:
+        attach_xyz_mm: [-695.0, 0.0, 0.0]
+        diameter_mm: 7.4
+        drag_length_m: 15.0
+        cf_axial: 0.025
+        cd_normal: 1.2
+        normal_eff_frac: 0.18
+  battery:
+    nominal_v: 44.4
+    capacity_ah: 6.0                 # Actual V8.6 Native 12S 6000mAh ManiaX MX6000-12-60 stick (266 Wh)
+    esr_ohm: 0.036
+    avionics_power_w: 28.0
+    bus_current_limit_a: 95.0        # Protected by 100A MIDI fuse & 10AWG traction bus (set ~24A/motor limit in AM32)
+  thrusters:
+    - {id: "T1_UR", pos_mm: [-205.0,  93.34,  93.34], dir: [1.0, 0.0, 0.0], spin: +1, max_fwd_N: 195.0, max_rev_N: 135.0, k_torque_m: 0.020, rated_a: 30.0, max_a: 50.0, kv: 140.0, prop_dia_m: 0.120, prop_pitch_ratio: 1.05}
+    - {id: "T2_UL", pos_mm: [-205.0, -93.34,  93.34], dir: [1.0, 0.0, 0.0], spin: -1, max_fwd_N: 195.0, max_rev_N: 135.0, k_torque_m: 0.020, rated_a: 30.0, max_a: 50.0, kv: 140.0, prop_dia_m: 0.120, prop_pitch_ratio: 1.05}
+    - {id: "T3_LL", pos_mm: [-205.0, -93.34, -93.34], dir: [1.0, 0.0, 0.0], spin: +1, max_fwd_N: 195.0, max_rev_N: 135.0, k_torque_m: 0.020, rated_a: 30.0, max_a: 50.0, kv: 140.0, prop_dia_m: 0.120, prop_pitch_ratio: 1.05}
+    - {id: "T4_LR", pos_mm: [-205.0,  93.34, -93.34], dir: [1.0, 0.0, 0.0], spin: -1, max_fwd_N: 195.0, max_rev_N: 135.0, k_torque_m: 0.020, rated_a: 30.0, max_a: 50.0, kv: 140.0, prop_dia_m: 0.120, prop_pitch_ratio: 1.05}
+  pressure_hull:
+    tube_od_mm: 114.3
+    tube_id_mm: 101.6
+    unsupported_length_mm: 400.0
+    E_MPa: 68900.0                   # 6061-T6 Aluminum WTE tube (BR-100195-400)
+    nu: 0.33
+    compressive_yield_MPa: 276.0
+    cyl_knockdown: 0.75
+    dome_outer_radius_mm: 57.15
+    dome_thickness_mm: 4.75
+    dome_E_MPa: 3100.0               # Cast Acrylic / PC optical front dome
+    dome_nu: 0.37
+    foam_compressive_MPa: 2.2
+  cfd:
+    enabled: false                   # Triggered explicitly via `env-cfd system.yaml`; fresh report ingested by `env-grade`
+    speed_mps: 3.5
+    flow_sign_x: -1
+    mesh_level: "standard"
+    n_procs: 24
+    stl_quality: "standard"
+    body_groups:
+      QuadShroud_Ducts:
+        - "QuadShroud_Quadrant"
+        - "QuadShroud_Quadrant (Asm_Quad_UR_000:2)"
+        - "QuadShroud_Quadrant (Asm_Quad_UR_000:3)"
+        - "QuadShroud_Quadrant (Asm_Quad_UR_000:4)"
+      Motor_Pods_Cones:
+        - "Spinner_NoseBackplate"
+        - "Spinner_NoseBackplate (Asm_Quad_UR_000:2)"
+        - "Spinner_NoseBackplate (Asm_Quad_UR_000:3)"
+        - "Spinner_NoseBackplate (Asm_Quad_UR_000:4)"
+        - "Motor_NoseCone"
+        - "Motor_NoseCone (Asm_Quad_UR_000:2)"
+        - "Motor_NoseCone (Asm_Quad_UR_000:3)"
+        - "Motor_NoseCone (Asm_Quad_UR_000:4)"
+        - "Motor_AftSpinner"
+        - "Motor_AftSpinner (Asm_Quad_UR_000:2)"
+        - "Motor_AftSpinner (Asm_Quad_UR_000:3)"
+        - "Motor_AftSpinner (Asm_Quad_UR_000:4)"
+        - "Ref_Propeller_Hub"
+        - "Ref_Propeller_Hub (Asm_Quad_UR_000:2)"
+        - "Ref_Propeller_Hub (Asm_Quad_UR_000:3)"
+        - "Ref_Propeller_Hub (Asm_Quad_UR_000:4)"
+        - "Ref_F5085_Motor"
+        - "Ref_F5085_Motor (Asm_Quad_UR_000:2)"
+        - "Ref_F5085_Motor (Asm_Quad_UR_000:3)"
+        - "Ref_F5085_Motor (Asm_Quad_UR_000:4)"
+      WTE_Nose_Core:
+        - Ref_WTE_Dome
+        - Ref_WTE_Flange_Fore
+        - Ref_WTE_Tube
+        - Ref_WTE_EndCap_Aft
+        - Nose_Bezel_Fairing
+      Dorsal_Light_Cowl:
+        - Dorsal_Light_Cowl
+        - Dorsal_Spine_Aft
+        - Cowl_TubeClamp_Lower
+        - Ref_Lumen_R2
+        - Ref_Lumen_R2_Lens
+      Ventral_Keel:
+        - Ventral_Keel_Aft
+        - Ventral_Keel_Fore
+        - Ref_Ballast_Aft_1
+        - Ref_Ballast_Mid_Bot
+        - Ref_Ballast_Fore_Bot
+      ForeBlend_Fairings:
+        - ForeBlend_Upper_R
+        - ForeBlend_Upper_L
+        - ForeBlend_Lower_R
+        - ForeBlend_Lower_L
+      Tailboom_Fairings:
+        - Tailboom_Mid_Upper_R
+        - Tailboom_Mid_Upper_L
+        - Tailboom_Mid_Lower_R
+        - Tailboom_Mid_Lower_L
+        - Tailboom_Aft
+
+tolerance:
+  n_samples: 128
+  seed: 42
+  target_yield_pct: 95.0
+  interfaces:
+    - id: "sled_in_wte_tube"
+      title: "Internal ASA Sled Slide-In Clearance vs 4in 6061-T6 Al WTE Tube"
+      kind: "cylindrical_slide"
+      inner_part: "Sled_Aft_Fore"
+      inner_process: "bambu_asa"
+      outer_part: "Ref_WTE_Tube_4in"
+      outer_process: "cnc_iso2768m"
+      nominal_inner_od_mm: 100.20
+      nominal_outer_id_mm: 101.60
+      span_length_mm: 373.5
+      min_working_clearance_mm: 0.15
+      stroke_mm: 370.0
+      stiffness_n_per_mm: 120.0
+      max_bind_force_n: 25.0
+
+    - id: "stator_to_quadshroud_m4"
+      title: "Motor Stator M4 Bolt Circle vs QuadShroud Quadrant (4x M4)"
+      kind: "bolt_pattern"
+      part_a: "Ref_F5085_Motor_Base"
+      process_a: "cnc_iso2768m"
+      part_b: "QuadShroud_Quadrant"
+      process_b: "bambu_asa"
+      fastener_dia_mm: 4.0
+      clearance_hole_dia_mm: 4.50
+      pattern_radius_mm: 17.5
+      n_bolts: 4
+      span_mm: 35.0
+      stiffness_n_per_mm: 450.0
+
+    - id: "quadrant_ring_closure"
+      title: "4x QuadShroud Quadrant Circumferential Ring Closure on WTE Tube"
+      kind: "bolt_pattern"
+      part_a: "QuadShroud_UR_UL"
+      process_a: "bambu_asa"
+      part_b: "ForeBlend_Upper_R"
+      process_b: "bambu_asa"
+      fastener_dia_mm: 4.0
+      clearance_hole_dia_mm: 4.90
+      pattern_radius_mm: 86.0
+      n_bolts: 4
+      span_mm: 172.0
+      stiffness_n_per_mm: 300.0
+
+    - id: "keel_to_lower_hull_m4"
+      title: "Ventral Keel Ballast Splice & Lower Hull M4 Mounting (Axial X-Slotted)"
+      kind: "bolt_pattern"
+      part_a: "Ventral_Keel_Aft_Fore"
+      process_a: "bambu_asa"
+      part_b: "ForeBlend_Tailboom_Lower"
+      process_b: "bambu_asa"
+      fastener_dia_mm: 4.0
+      clearance_hole_dia_mm: 4.80
+      bolt_xy_mm: [[-117.0, 8.2], [-117.0, -8.2], [117.0, 6.5], [117.0, -6.5]]
+      slot_half_xy_mm: [0.45, 0.0]
+      span_mm: 234.0
+      stiffness_n_per_mm: 250.0
+
+    - id: "sled_rear_dowel_pins"
+      title: "Sled_Aft Twin Ø4.8mm SS316 Rear Alignment Dowels (Kinematic Pin-and-Slot)"
+      kind: "bolt_pattern"
+      part_a: "Ref_WTE_EndCap_Aft"
+      process_a: "cnc_iso2768m"
+      part_b: "Sled_Aft"
+      process_b: "bambu_asa"
+      fastener_dia_mm: 4.8
+      clearance_hole_dia_mm: 5.30
+      pattern_radius_mm: 21.5
+      n_bolts: 2
+      slot_half_xy_mm: [0.0, 0.25]   # Mathematically equivalent to +Y round Ø5.30 datum bore + -Y ±0.50mm horizontal Y-slot in Sled_Aft
+      span_mm: 43.0
+      stiffness_n_per_mm: 600.0
+
+bom_staging:
+  gate1_digital:
+    estimated_cost_usd: 0
+    goal: "Close all Gate-1 CDR checks and pilot Squid underwater on PC until handling & margins are proven."
+    items:
+      - "All CAD DFM, retention, FEA, pressure-hull, thermal & harness checks"
+      - "Monte Carlo tolerance-perturbed assembly yield >= 95% (100% achieved)"
+      - "Interactive 3D PC swim simulation & fault-recovery missions"
+  gate2_bench_hitl:
+    estimated_cost_usd: 595
+    goal: "Order avionics, Bar30 depth sensor, IST8310 compass & PCB only; wire on bench and run live HITL against the simulator before buying propulsion/hull."
+    items:
+      - "JLCPCB 4-Layer 90x38mm Squid Carrier PDU v3 + Mouser BOM (~$125)"
+      - "TBS Lucid H7 Flight Controller (~$85)"
+      - "Blue Robotics Bar30 300m Depth Sensor (M10 I2C 0x76, ~$84) + IST8310 I2C Compass (0x0E, ~$16)"
+      - "Raspberry Pi 5 + cooling heatsink + microSD (~$100)"
+      - "Blue Robotics Fathom-X Tether Interface + Low-Light USB Cam (~$185)"
+  gate3_full_build:
+    estimated_cost_usd: 2343
+    goal: "Order remaining subsea hull, propulsion, battery, ballast, sheet-metal bracket, and filament once Gate 2 Bench HITL passes."
+    items:
+      - "4x F5085 Waterproof Outrunners (Rear Output Shaft / shaft-on-wire-side) + 120mm Props + MAD AM32 12S 4-in-1 ESC (~$730)"
+      - "Blue Robotics 4in 6061-T6 Al WTE Tube, Dome, Endcap (4xM14+4xM10), Flanges & WetLink Penetrators (~$505)"
+      - "ManiaX 12S 6000mAh LiPo Stick + 100A MIDI Fuse + XT90-S + 8AWG ETFE/Silicone Harness (~$336)"
+      - "Blue Robotics Lumen R2 Light + 2x BR-101039 Ballast + SendCutSend 5052 ESC Bracket (~$284)"
+      - "100% Solid ASA Filament (~7.0 kg, 9 spools) + 12 lb/ft3 Marine Pour Foam (3.97 L, 4-lb kit) + SS316 Fasteners/29x Inserts + Consumables (~$488)"

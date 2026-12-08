@@ -1,0 +1,37 @@
+{
+  "n_samples": 512,
+  "foam_spec": "3.0 mm (1/8 in) Soft Closed-Cell EPDM (McMaster 8694K) + optional 0.13 mm UHMW glide tape",
+  "axial_front_bumper": {
+    "yield_pct": 96.1,
+    "strain_p05_pct": 15.8,
+    "strain_p50_pct": 32.5,
+    "strain_p95_pct": 50.1,
+    "preload_p05_N": 2.0,
+    "flange_seat_p95_N": 8.9
+  },
+  "radial_360_pads": {
+    "yield_uhmw_pct": 100.0,
+    "yield_bare_pct": 100.0,
+    "upper_ear_strain_p05_p95_pct": [
+      29.1,
+      41.6
+    ],
+    "lower_chine_strain_p05_p95_pct": [
+      25.3,
+      38.0
+    ],
+    "total_radial_preload_p05_p50_N": [
+      17.8,
+      23.7
+    ],
+    "slide_force_uhmw_p50_p95_N": [
+      3.3,
+      4.1
+    ],
+    "slide_force_bare_p50_p95_N": [
+      15.4,
+      19.2
+    ]
+  },
+  "pass": true
+}

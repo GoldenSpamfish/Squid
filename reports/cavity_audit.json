@@ -1,0 +1,151 @@
+{
+  "pass": true,
+  "elapsed_s": 185.67,
+  "leaks": 0,
+  "cavities": [
+    {
+      "status": "WATERTIGHT",
+      "leaked": false,
+      "leak_escape_pt": null,
+      "voxel_mm": 1.5,
+      "voxel_count": 296902,
+      "volume_cm3": 1002.0,
+      "cb_mm": [
+        49.8,
+        0.0,
+        100.5
+      ],
+      "name": "Dorsal_Light_Cowl Fastback Bay",
+      "body": "Dorsal_Light_Cowl",
+      "qty": 1
+    },
+    {
+      "status": "WATERTIGHT",
+      "leaked": false,
+      "leak_escape_pt": null,
+      "voxel_mm": 1.5,
+      "voxel_count": 170472,
+      "volume_cm3": 575.3,
+      "cb_mm": [
+        -80.6,
+        -0.0,
+        118.4
+      ],
+      "name": "Dorsal_Spine_Aft Fastback Bay",
+      "body": "Dorsal_Spine_Aft",
+      "qty": 1
+    },
+    {
+      "status": "WATERTIGHT",
+      "leaked": false,
+      "leak_escape_pt": null,
+      "voxel_mm": 1.5,
+      "voxel_count": 71091,
+      "volume_cm3": 239.9,
+      "cb_mm": [
+        -129.0,
+        46.0,
+        46.0
+      ],
+      "name": "ForeBlend_Upper_R Chamber",
+      "body": "ForeBlend_Upper_R",
+      "qty": 1
+    },
+    {
+      "status": "WATERTIGHT",
+      "leaked": false,
+      "leak_escape_pt": null,
+      "voxel_mm": 1.5,
+      "voxel_count": 71064,
+      "volume_cm3": 239.8,
+      "cb_mm": [
+        -129.0,
+        -46.0,
+        46.0
+      ],
+      "name": "ForeBlend_Upper_L Chamber",
+      "body": "ForeBlend_Upper_L",
+      "qty": 1
+    },
+    {
+      "status": "WATERTIGHT",
+      "leaked": false,
+      "leak_escape_pt": null,
+      "voxel_mm": 1.25,
+      "voxel_count": 6914,
+      "volume_cm3": 13.5,
+      "cb_mm": [
+        -237.9,
+        16.1,
+        76.3
+      ],
+      "name": "QuadShroud Upper Pocket A",
+      "body": "QuadShroud_Quadrant",
+      "qty": 2
+    },
+    {
+      "status": "WATERTIGHT",
+      "leaked": false,
+      "leak_escape_pt": null,
+      "voxel_mm": 1.25,
+      "voxel_count": 6914,
+      "volume_cm3": 13.5,
+      "cb_mm": [
+        -237.9,
+        76.3,
+        16.1
+      ],
+      "name": "QuadShroud Upper Pocket B",
+      "body": "QuadShroud_Quadrant",
+      "qty": 2
+    },
+    {
+      "status": "WATERTIGHT",
+      "leaked": false,
+      "leak_escape_pt": null,
+      "voxel_mm": 1.5,
+      "voxel_count": 225470,
+      "volume_cm3": 761.0,
+      "cb_mm": [
+        -337.8,
+        29.7,
+        48.5
+      ],
+      "name": "Tailboom_Mid_Upper_R Chamber",
+      "body": "Tailboom_Mid_Upper_R",
+      "qty": 1
+    },
+    {
+      "status": "WATERTIGHT",
+      "leaked": false,
+      "leak_escape_pt": null,
+      "voxel_mm": 1.5,
+      "voxel_count": 225473,
+      "volume_cm3": 761.0,
+      "cb_mm": [
+        -337.8,
+        -29.7,
+        48.5
+      ],
+      "name": "Tailboom_Mid_Upper_L Chamber",
+      "body": "Tailboom_Mid_Upper_L",
+      "qty": 1
+    },
+    {
+      "status": "WATERTIGHT",
+      "leaked": false,
+      "leak_escape_pt": null,
+      "voxel_mm": 1.5,
+      "voxel_count": 98747,
+      "volume_cm3": 333.3,
+      "cb_mm": [
+        -539.2,
+        0.0,
+        -0.0
+      ],
+      "name": "Tailboom_Aft Cone Bay",
+      "body": "Tailboom_Aft",
+      "qty": 1
+    }
+  ]
+}

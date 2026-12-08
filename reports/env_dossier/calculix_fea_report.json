@@ -1,0 +1,130 @@
+{
+  "n_nodes": 99392,
+  "n_elements": 364964,
+  "element_type": "C3D4",
+  "mesh_size_mm": 5.5,
+  "volume_cm3": 353.112,
+  "mass_g": 377.83,
+  "n_fixed_nodes": 15322,
+  "n_loaded_nodes": 2449,
+  "total_applied_force_N": [
+    195.0,
+    0.0,
+    0.0
+  ],
+  "u_max_mm": 0.52555,
+  "u_max_xyz_mm": [
+    -198.5,
+    110.37,
+    112.65
+  ],
+  "u_max_vec_mm": [
+    0.5238,
+    -0.02893,
+    -0.03165
+  ],
+  "vm_max_MPa": 20.7773,
+  "vm_p99_MPa": 5.7754,
+  "z_peel_max_MPa": 18.5259,
+  "z_peel_p99_MPa": 3.2855,
+  "hotspots": [
+    {
+      "vm_MPa": 20.777,
+      "szz_MPa": 2.614,
+      "u_mm": 0.0762,
+      "xyz_mm": [
+        -216.8,
+        152.79,
+        77.42
+      ]
+    },
+    {
+      "vm_MPa": 18.636,
+      "szz_MPa": 18.175,
+      "u_mm": 0.0714,
+      "xyz_mm": [
+        -216.8,
+        77.4,
+        152.78
+      ]
+    },
+    {
+      "vm_MPa": 18.148,
+      "szz_MPa": 3.027,
+      "u_mm": 0.4043,
+      "xyz_mm": [
+        -199.96,
+        118.97,
+        85.76
+      ]
+    },
+    {
+      "vm_MPa": 16.696,
+      "szz_MPa": 16.211,
+      "u_mm": 0.4505,
+      "xyz_mm": [
+        -199.96,
+        87.09,
+        119.32
+      ]
+    },
+    {
+      "vm_MPa": 11.164,
+      "szz_MPa": 9.587,
+      "u_mm": 0.0305,
+      "xyz_mm": [
+        -218.73,
+        50.19,
+        49.62
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "mode": 1,
+      "freq_hz": 677.053
+    },
+    {
+      "mode": 2,
+      "freq_hz": 837.706
+    },
+    {
+      "mode": 3,
+      "freq_hz": 1188.504
+    },
+    {
+      "mode": 4,
+      "freq_hz": 1335.411
+    },
+    {
+      "mode": 5,
+      "freq_hz": 1392.785
+    },
+    {
+      "mode": 6,
+      "freq_hz": 1411.963
+    }
+  ],
+  "first_mode_hz": 677.053,
+  "part_name": "Squid V9.4 Compact Kort 19A Root-Filleted QuadShroud (195N + Modal)",
+  "material": {
+    "name": "ASA (Bambu FDM, 4+ perimeters / 100% flooded shell)",
+    "E_xy_MPa": 2100.0,
+    "E_z_MPa": 1470.0,
+    "nu": 0.35,
+    "density_kg_m3": 1070.0,
+    "yield_MPa": 45.0,
+    "interlayer_yield_MPa": 28.0,
+    "orthotropic": true
+  },
+  "safety_factor_p99": 7.792,
+  "safety_factor_peak": 2.166,
+  "safety_factor_z_peel": 8.522,
+  "min_safety_factor": 2.0,
+  "max_deflection_mm": 1.0,
+  "min_first_mode_hz": 120.0,
+  "excitation_hz": 249.0,
+  "elapsed_s": 42.12,
+  "resonance_separation_pct": 171.9,
+  "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\env_dossier\\calculix_fea_modal.png"
+}

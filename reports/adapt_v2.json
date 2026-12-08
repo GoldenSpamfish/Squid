@@ -1,0 +1,71 @@
+{
+  "sc_path": "c:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\cad\\squid_rov_master.sc",
+  "pass": true,
+  "elapsed_s": 60.59,
+  "cases": [
+    {
+      "param": "tube_od",
+      "expression": "116.3 mm",
+      "pass": true,
+      "elapsed_s": 29.78,
+      "errors": [],
+      "failures": [],
+      "gaps": [
+        {
+          "rule": "Fore_Clamp_Upper:z_min-Fore_Clamp_Lower:z_max",
+          "actual_mm": 2.4,
+          "target_mm": 2.4,
+          "tol_mm": 0.05,
+          "pass": true
+        },
+        {
+          "rule": "WingHub_Clamp_Upper:z_min-WingHub_Clamp_Lower:z_max",
+          "actual_mm": 2.4,
+          "target_mm": 2.4,
+          "tol_mm": 0.05,
+          "pass": true
+        },
+        {
+          "rule": "Tailcone_Upper:z_min-Tailcone_Lower:z_max",
+          "actual_mm": 2.4,
+          "target_mm": 2.4,
+          "tol_mm": 0.05,
+          "pass": true
+        }
+      ],
+      "fixed": []
+    },
+    {
+      "param": "tube_od",
+      "expression": "112.3 mm",
+      "pass": true,
+      "elapsed_s": 29.57,
+      "errors": [],
+      "failures": [],
+      "gaps": [
+        {
+          "rule": "Fore_Clamp_Upper:z_min-Fore_Clamp_Lower:z_max",
+          "actual_mm": 2.4,
+          "target_mm": 2.4,
+          "tol_mm": 0.05,
+          "pass": true
+        },
+        {
+          "rule": "WingHub_Clamp_Upper:z_min-WingHub_Clamp_Lower:z_max",
+          "actual_mm": 2.4,
+          "target_mm": 2.4,
+          "tol_mm": 0.05,
+          "pass": true
+        },
+        {
+          "rule": "Tailcone_Upper:z_min-Tailcone_Lower:z_max",
+          "actual_mm": 2.4,
+          "target_mm": 2.4,
+          "tol_mm": 0.05,
+          "pass": true
+        }
+      ],
+      "fixed": []
+    }
+  ]
+}

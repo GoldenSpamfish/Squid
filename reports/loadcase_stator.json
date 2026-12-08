@@ -1,0 +1,95 @@
+{
+  "name": "ProjectSquid_V9_0_RearShaftKort19A_PeakThrust_Bolted",
+  "deformable_bodies": ["QuadShroud_Quadrant"],
+  "rigid_bodies": ["Ref_F5085_Motor"],
+  "material": {
+    "E_xy_MPa": 2100.0,
+    "nu_xy": 0.35,
+    "yield_MPa": 45.0,
+    "interlayer_yield_MPa": 28.0
+  },
+  "bolts": [
+    {
+      "name": "M4_Motor_NE",
+      "head_body": "QuadShroud_Quadrant",
+      "tap_body": "Ref_F5085_Motor",
+      "head_xyz": [-207.5, 105.7125, 105.7125],
+      "tap_xyz": [-195.0, 105.7125, 105.7125],
+      "axis_dir": [-1.0, 0.0, 0.0],
+      "bolt_dia_mm": 4.0,
+      "preload_N": 400.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "M4_Motor_NW",
+      "head_body": "QuadShroud_Quadrant",
+      "tap_body": "Ref_F5085_Motor",
+      "head_xyz": [-207.5, 80.9637, 105.7125],
+      "tap_xyz": [-195.0, 80.9637, 105.7125],
+      "axis_dir": [-1.0, 0.0, 0.0],
+      "bolt_dia_mm": 4.0,
+      "preload_N": 400.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "M4_Motor_SW",
+      "head_body": "QuadShroud_Quadrant",
+      "tap_body": "Ref_F5085_Motor",
+      "head_xyz": [-207.5, 80.9637, 80.9637],
+      "tap_xyz": [-195.0, 80.9637, 80.9637],
+      "axis_dir": [-1.0, 0.0, 0.0],
+      "bolt_dia_mm": 4.0,
+      "preload_N": 400.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "M4_Motor_SE",
+      "head_body": "QuadShroud_Quadrant",
+      "tap_body": "Ref_F5085_Motor",
+      "head_xyz": [-207.5, 105.7125, 80.9637],
+      "tap_xyz": [-195.0, 105.7125, 80.9637],
+      "axis_dir": [-1.0, 0.0, 0.0],
+      "bolt_dia_mm": 4.0,
+      "preload_N": 400.0,
+      "patch_radius_mm": 5.5
+    }
+  ],
+  "servos": [],
+  "bump_loads": [
+    {
+      "name": "Shroud_Thrust_Torque_East",
+      "body": "QuadShroud_Quadrant",
+      "xyz": [-205.0, 156.24, 93.338],
+      "force_N": [16.25, 0.0, 5.6],
+      "patch_radius_mm": 8.0
+    },
+    {
+      "name": "Shroud_Thrust_Torque_West",
+      "body": "QuadShroud_Quadrant",
+      "xyz": [-205.0, 30.44, 93.338],
+      "force_N": [16.25, 0.0, -5.6],
+      "patch_radius_mm": 8.0
+    },
+    {
+      "name": "Shroud_Thrust_Torque_North",
+      "body": "QuadShroud_Quadrant",
+      "xyz": [-205.0, 93.338, 156.24],
+      "force_N": [16.25, -5.6, 0.0],
+      "patch_radius_mm": 8.0
+    },
+    {
+      "name": "Shroud_Thrust_Torque_South",
+      "body": "QuadShroud_Quadrant",
+      "xyz": [-205.0, 93.338, 30.44],
+      "force_N": [16.25, 5.6, 0.0],
+      "patch_radius_mm": 8.0
+    },
+    {
+      "name": "Lateral_Hydrodynamic_Gust_MidShroud",
+      "body": "QuadShroud_Quadrant",
+      "xyz": [-230.0, 138.0, 138.0],
+      "force_N": [0.0, 10.61, 10.61],
+      "patch_radius_mm": 14.0
+    }
+  ]
+}

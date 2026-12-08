@@ -1,0 +1,104 @@
+{
+  "name": "Project Squid V9.4 — 100% Flood-Proof Sealed Pour-Foam Buoyancy Bays (0.00 L Infill Air)",
+  "cavities": [
+    {
+      "name": "Dorsal_Light_Cowl Fastback Bay",
+      "sc": "C:/Users/RYAN-PERSONAL/Engineering/Squid/cad/parts/03_dorsal_light_cowl.sc",
+      "body": "Dorsal_Light_Cowl",
+      "seed": [45.0, 0.0, 120.0],
+      "pour_axis": 0,
+      "pour_dir": -1,
+      "pour_val": -25.0,
+      "voxel_mm": 1.5,
+      "qty": 1
+    },
+    {
+      "name": "Dorsal_Spine_Aft Fastback Bay",
+      "sc": "C:/Users/RYAN-PERSONAL/Engineering/Squid/cad/parts/03_dorsal_light_cowl.sc",
+      "body": "Dorsal_Spine_Aft",
+      "seed": [-95.0, 0.0, 118.0],
+      "pour_axis": 0,
+      "pour_dir": 1,
+      "pour_val": -25.0,
+      "voxel_mm": 1.5,
+      "qty": 1
+    },
+    {
+      "name": "ForeBlend_Upper_R Chamber",
+      "sc": "C:/Users/RYAN-PERSONAL/Engineering/Squid/cad/parts/02c_fairings_upper.sc",
+      "body": "ForeBlend_Upper_R",
+      "seed": [-130.0, 18.0, 76.0],
+      "pour_axis": 0,
+      "pour_dir": -1,
+      "pour_val": -198.0,
+      "voxel_mm": 1.5,
+      "qty": 1
+    },
+    {
+      "name": "ForeBlend_Upper_L Chamber",
+      "sc": "C:/Users/RYAN-PERSONAL/Engineering/Squid/cad/parts/02c_fairings_upper.sc",
+      "body": "ForeBlend_Upper_L",
+      "seed": [-130.0, -76.0, 18.0],
+      "pour_axis": 0,
+      "pour_dir": -1,
+      "pour_val": -198.0,
+      "voxel_mm": 1.5,
+      "qty": 1
+    },
+    {
+      "name": "QuadShroud Upper Pocket A",
+      "sc": "C:/Users/RYAN-PERSONAL/Engineering/Squid/cad/parts/02_quad_shroud_module.sc",
+      "body": "QuadShroud_Quadrant",
+      "seed": [-238.0, 15.0, 76.5],
+      "pour_axis": 0,
+      "pour_dir": -1,
+      "pour_val": -266.0,
+      "voxel_mm": 1.25,
+      "qty": 2
+    },
+    {
+      "name": "QuadShroud Upper Pocket B",
+      "sc": "C:/Users/RYAN-PERSONAL/Engineering/Squid/cad/parts/02_quad_shroud_module.sc",
+      "body": "QuadShroud_Quadrant",
+      "seed": [-238.0, 76.5, 15.0],
+      "pour_axis": 0,
+      "pour_dir": -1,
+      "pour_val": -266.0,
+      "voxel_mm": 1.25,
+      "qty": 2
+    },
+    {
+      "name": "Tailboom_Mid_Upper_R Chamber",
+      "sc": "C:/Users/RYAN-PERSONAL/Engineering/Squid/cad/parts/02c_fairings_upper.sc",
+      "body": "Tailboom_Mid_Upper_R",
+      "seed": [-330.0, 32.0, 32.0],
+      "pour_axis": 0,
+      "pour_dir": 1,
+      "pour_val": -266.0,
+      "voxel_mm": 1.5,
+      "qty": 1
+    },
+    {
+      "name": "Tailboom_Mid_Upper_L Chamber",
+      "sc": "C:/Users/RYAN-PERSONAL/Engineering/Squid/cad/parts/02c_fairings_upper.sc",
+      "body": "Tailboom_Mid_Upper_L",
+      "seed": [-330.0, -32.0, 32.0],
+      "pour_axis": 0,
+      "pour_dir": 1,
+      "pour_val": -266.0,
+      "voxel_mm": 1.5,
+      "qty": 1
+    },
+    {
+      "name": "Tailboom_Aft Cone Bay",
+      "sc": "C:/Users/RYAN-PERSONAL/Engineering/Squid/cad/parts/04_tailboom_modules.sc",
+      "body": "Tailboom_Aft",
+      "seed": [-545.0, 0.0, 18.0],
+      "pour_axis": 0,
+      "pour_dir": 1,
+      "pour_val": -487.5,
+      "voxel_mm": 1.5,
+      "qty": 1
+    }
+  ]
+}

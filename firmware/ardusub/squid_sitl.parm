@@ -1,0 +1,83 @@
+# ============================================================================
+# Project Squid V8.6 — ArduSub 4.6 Parameter File (SITL & Hardware Baseline)
+# ============================================================================
+# Used directly by ArduSub SITL (`--defaults .../squid_sitl.parm`) with
+# `scripts/squid_control.lua` loaded.
+#
+# HARDWARE CHECKLIST BEFORE WET DIVE ON TBS LUCID H7:
+#   1. Restore `ARMING_CHECK 1` (set to 0 here ONLY for SITL convenience)
+#   2. Set `BARO_PROBE_EXT 4` (Blue Robotics Bar30 MS5837 on I2C 0x76)
+#   3. Set `BATT_MONITOR 21` (INA238 I2C) & `LEAK1_PIN` (LM393 bilge sensor)
+#   4. Set `FS_LEAK_ENABLE 2`, `FS_GCS_ENABLE 2` (Disarm; 1 is Warn-only!), `FS_PILOT_INPUT 2`
+#   5. Set `EK3_SRC1_POSXY 0` and `EK3_SRC1_VELXY 0` (no GPS underwater)
+# ============================================================================
+
+# --- Lua Scripting Engine ---
+SCR_ENABLE       1
+SCR_HEAP_SIZE    262144
+SCR_VM_I_COUNT   50000
+
+# --- Thruster Outputs Owned by `squid_control.lua` (Script1..Script4 = 94..97) ---
+# T1_UR = SERVO1, T2_UL = SERVO2, T3_LL = SERVO3, T4_LR = SERVO4
+SERVO1_FUNCTION  94
+SERVO2_FUNCTION  95
+SERVO3_FUNCTION  96
+SERVO4_FUNCTION  97
+SERVO1_MIN       1100
+SERVO1_TRIM      1500
+SERVO1_MAX       1900
+SERVO2_MIN       1100
+SERVO2_TRIM      1500
+SERVO2_MAX       1900
+SERVO3_MIN       1100
+SERVO3_TRIM      1500
+SERVO3_MAX       1900
+SERVO4_MIN       1100
+SERVO4_TRIM      1500
+SERVO4_MAX       1900
+
+# --- Bidirectional 3D AM32 DShot (hardware active; harmless in SITL) ---
+SERVO_DSHOT_ESC  1
+SERVO_BLH_AUTO   1
+SERVO_BLH_3DMASK 15
+SERVO_BLH_POLES  14
+
+# --- Base ArduSub Mode & GCS RC Override Acceptance ---
+INITIAL_MODE     19
+SYSID_MYGCS      255
+RC_OPTIONS       0
+SIM_RC_FAIL      0
+RC_OVERRIDE_TIME 3.0
+RC1_TRIM         1500
+RC2_TRIM         1500
+RC3_TRIM         1500
+RC4_TRIM         1500
+RC5_TRIM         1500
+RC6_TRIM         1500
+RC7_TRIM         1100
+RC8_TRIM         1000
+RC9_TRIM         1175
+RC10_TRIM        1400
+RC11_TRIM        1000
+RC12_TRIM        1800
+
+# --- SITL Bench Safety Overrides (RESTORE ON REAL HARDWARE!) ---
+BRD_SAFETY_DEFLT 0
+MOT_SAFE_DISARM  0
+ARMING_CHECK     0
+FS_GCS_ENABLE    0
+FS_PILOT_INPUT   0
+FS_LEAK_ENABLE   0
+SURFACE_DEPTH    -5
+
+# --- Battery & Water Density (12S 6000mAh ManiaX + Seawater) ---
+SIM_BATT_VOLTAGE 48.0
+BATT_CAPACITY    6000
+BATT_LOW_VOLT    42.0
+BATT_CRT_VOLT    39.6
+BARO_SPEC_GRAV   1.025
+
+# --- Full DataFlash Logging (Captures IMU, ATT, BARO, RCOU, RCIN + Lua SQID!) ---
+LOG_BACKEND_TYPE 1
+LOG_BITMASK      176126
+LOG_DISARMED     0

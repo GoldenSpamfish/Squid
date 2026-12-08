@@ -1,0 +1,41 @@
+{
+  "emi_ac": {
+    "dm_il_300khz_db": -136.3,
+    "dm_il_500khz_db": -159.6,
+    "dm_il_10mhz_homeplug_db": -223.7,
+    "cm_il_300khz_db": -32.9,
+    "cm_il_10mhz_homeplug_db": -44.9,
+    "interstage_500khz_atten_db": -55.2,
+    "interstage_10mhz_atten_db": -76.1,
+    "middlebrook_z_out_peak_ohm": 0.976,
+    "middlebrook_f_peak_hz": 8577.0,
+    "middlebrook_z_in_min_ohm": 32.4,
+    "middlebrook_margin_db": 30.4
+  },
+  "cispr32_fft": {
+    "unfiltered_peak_150k_30m_dbuv": 97.9,
+    "filtered_peak_150k_30m_dbuv": 21.6,
+    "noise_reduction_db": 76.4,
+    "min_margin_below_class_b_qp_db": 35.4,
+    "min_margin_below_class_b_avg_db": 25.4,
+    "homeplug_2_28mhz_unfiltered_dbuv": 67.5,
+    "homeplug_2_28mhz_filtered_dbuv": 21.6
+  },
+  "surge_transient": {
+    "hotplug_overshoot_v": 51.93,
+    "regen_peak_u1_v": 67.68,
+    "tvs_node_peak_v": 66.8,
+    "thl40_abs_max_cont_v": 75.0,
+    "headroom_below_75v_v": 7.32
+  },
+  "load_step_and_leak": {
+    "rail_5v_min_v": 4.891,
+    "rail_5v_max_v": 5.059,
+    "rail_5v_droop_mv": 108.8,
+    "rail_12v_min_v": 11.93,
+    "rail_12v_max_v": 12.005,
+    "rail_12v_droop_mv": 69.9,
+    "leak_dry_v": 3.3,
+    "leak_wet_v": 0.0
+  }
+}

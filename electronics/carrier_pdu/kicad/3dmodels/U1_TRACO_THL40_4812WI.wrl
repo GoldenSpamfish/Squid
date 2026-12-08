@@ -1,0 +1,127 @@
+#VRML V2.0 utf8
+# Project Squid Carrier PDU v3 - Datasheet-accurate 3D model
+Transform {
+  translation 0.98425 -4.01575 0.13780
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.100 0.100 0.120
+      specularColor 0.150 0.150 0.150
+      shininess 0.20
+    } }
+    geometry Box { size 9.92126 9.92126 0.27559 }
+  } ]
+}
+
+Transform {
+  translation 0.98425 -4.01575 2.02756
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.140 0.160 0.200
+      specularColor 0.450 0.480 0.550
+      shininess 0.65
+    } }
+    geometry Box { size 10.03937 10.03937 3.58268 }
+  } ]
+}
+
+Transform {
+  translation 0.98425 -4.01575 3.85827
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.200 0.230 0.280
+      specularColor 0.550 0.580 0.650
+      shininess 0.75
+    } }
+    geometry Box { size 9.72441 9.72441 0.08661 }
+  } ]
+}
+
+Transform {
+  translation 0.98425 -2.83465 3.90945
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.820 0.840 0.880
+      specularColor 0.700 0.700 0.700
+      shininess 0.60
+    } }
+    geometry Box { size 8.07087 1.25984 0.01969 }
+  } ]
+}
+
+Transform {
+  translation 0.00000 -0.00000 -0.31496
+  rotation 1 0 0 1.5707963
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.850 0.720 0.300
+      specularColor 0.600 0.600 0.600
+      shininess 0.70
+    } }
+    geometry Cylinder { radius 0.19685 height 1.25984 }
+  } ]
+}
+
+Transform {
+  translation 2.00000 -0.00000 -0.31496
+  rotation 1 0 0 1.5707963
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.850 0.720 0.300
+      specularColor 0.600 0.600 0.600
+      shininess 0.70
+    } }
+    geometry Cylinder { radius 0.19685 height 1.25984 }
+  } ]
+}
+
+Transform {
+  translation -3.00000 -8.00000 -0.31496
+  rotation 1 0 0 1.5707963
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.850 0.720 0.300
+      specularColor 0.600 0.600 0.600
+      shininess 0.70
+    } }
+    geometry Cylinder { radius 0.19685 height 1.25984 }
+  } ]
+}
+
+Transform {
+  translation 1.00000 -8.00000 -0.31496
+  rotation 1 0 0 1.5707963
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.850 0.720 0.300
+      specularColor 0.600 0.600 0.600
+      shininess 0.70
+    } }
+    geometry Cylinder { radius 0.19685 height 1.25984 }
+  } ]
+}
+
+Transform {
+  translation 5.00000 -8.00000 -0.31496
+  rotation 1 0 0 1.5707963
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.850 0.720 0.300
+      specularColor 0.600 0.600 0.600
+      shininess 0.70
+    } }
+    geometry Cylinder { radius 0.19685 height 1.25984 }
+  } ]
+}
+
+Transform {
+  translation 5.00000 -0.00000 -0.31496
+  rotation 1 0 0 1.5707963
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.850 0.720 0.300
+      specularColor 0.600 0.600 0.600
+      shininess 0.70
+    } }
+    geometry Cylinder { radius 0.19685 height 1.25984 }
+  } ]
+}

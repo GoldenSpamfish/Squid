@@ -1,0 +1,259 @@
+{
+  "project_id": "squid_v8",
+  "name": "Project Squid V9.4 \u2014 100% Flood-Proof Rear-Output-Shaft Kort 19A Interceptor ROV",
+  "frame": "FRD (X=Forward, Y=Starboard, Z=Down)",
+  "water_density_kg_m3": 1025.0,
+  "gravity_m_s2": 9.80665,
+  "mass_kg": 16.17,
+  "displaced_volume_m3": 0.01628,
+  "weight_N": 158.574,
+  "buoyancy_N": 163.644,
+  "net_buoyancy_N": 5.07,
+  "cg_frd_m": [
+    -0.1317,
+    -0.0,
+    -0.004
+  ],
+  "cb_frd_m": [
+    -0.1313,
+    -0.0,
+    -0.0189
+  ],
+  "r_cb_rel_cg_frd_m": [
+    0.0004,
+    0.0,
+    -0.0149
+  ],
+  "bg_z_mm": 14.9,
+  "inertia_diag_kg_m2": [
+    0.24,
+    1.02,
+    1.02
+  ],
+  "added_mass_diag": [
+    2.3362,
+    14.184,
+    14.184,
+    0.0288,
+    0.663,
+    0.663
+  ],
+  "linear_drag_diag": [
+    2.1347,
+    35.0089,
+    32.5335,
+    0.1555,
+    1.6825,
+    1.7626
+  ],
+  "quad_drag_diag": [
+    11.8592,
+    116.6963,
+    108.445,
+    0.4444,
+    4.8072,
+    5.0361
+  ],
+  "hull_dims_m": {
+    "length": 0.96,
+    "width": 0.321,
+    "height": 0.321,
+    "frontal_area_m2": 0.052,
+    "side_area_m2": 0.198,
+    "plan_area_m2": 0.184,
+    "cd_surge": 0.445,
+    "cd_sway": 1.15,
+    "cd_heave": 1.15
+  },
+  "propulsion": {
+    "loaded_rpm": 4972.8,
+    "prop_dia_m": 0.12,
+    "prop_pitch_ratio": 1.05,
+    "zero_thrust_pitch_speed_mps": 10.44,
+    "tip_speed_mps": 31.25,
+    "propulsive_eff": 0.52,
+    "bollard_induced_vel_mps": 2.1
+  },
+  "battery": {
+    "nominal_v": 44.4,
+    "capacity_ah": 6.0,
+    "esr_ohm": 0.036,
+    "avionics_power_w": 28.0,
+    "bus_current_limit_a": 95.0
+  },
+  "thrusters": [
+    {
+      "id": "T1_UR",
+      "pos_cad_mm": [
+        -205.0,
+        93.34,
+        93.34
+      ],
+      "pos_frd_m": [
+        -0.205,
+        -0.09334,
+        -0.09334
+      ],
+      "arm_frd_m": [
+        -0.0733,
+        -0.09334,
+        -0.08934
+      ],
+      "dir_frd": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "spin": 1.0,
+      "max_fwd_N": 195.0,
+      "max_rev_N": 135.0,
+      "k_torque_m": 0.02,
+      "max_a": 50.0,
+      "rated_a": 30.0,
+      "kv": 140.0,
+      "prop_dia_m": 0.12,
+      "prop_pitch_ratio": 1.05,
+      "tau_lag_s": 0.12
+    },
+    {
+      "id": "T2_UL",
+      "pos_cad_mm": [
+        -205.0,
+        -93.34,
+        93.34
+      ],
+      "pos_frd_m": [
+        -0.205,
+        0.09334,
+        -0.09334
+      ],
+      "arm_frd_m": [
+        -0.0733,
+        0.09334,
+        -0.08934
+      ],
+      "dir_frd": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "spin": -1.0,
+      "max_fwd_N": 195.0,
+      "max_rev_N": 135.0,
+      "k_torque_m": 0.02,
+      "max_a": 50.0,
+      "rated_a": 30.0,
+      "kv": 140.0,
+      "prop_dia_m": 0.12,
+      "prop_pitch_ratio": 1.05,
+      "tau_lag_s": 0.12
+    },
+    {
+      "id": "T3_LL",
+      "pos_cad_mm": [
+        -205.0,
+        -93.34,
+        -93.34
+      ],
+      "pos_frd_m": [
+        -0.205,
+        0.09334,
+        0.09334
+      ],
+      "arm_frd_m": [
+        -0.0733,
+        0.09334,
+        0.09734
+      ],
+      "dir_frd": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "spin": 1.0,
+      "max_fwd_N": 195.0,
+      "max_rev_N": 135.0,
+      "k_torque_m": 0.02,
+      "max_a": 50.0,
+      "rated_a": 30.0,
+      "kv": 140.0,
+      "prop_dia_m": 0.12,
+      "prop_pitch_ratio": 1.05,
+      "tau_lag_s": 0.12
+    },
+    {
+      "id": "T4_LR",
+      "pos_cad_mm": [
+        -205.0,
+        93.34,
+        -93.34
+      ],
+      "pos_frd_m": [
+        -0.205,
+        -0.09334,
+        0.09334
+      ],
+      "arm_frd_m": [
+        -0.0733,
+        -0.09334,
+        0.09734
+      ],
+      "dir_frd": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "spin": -1.0,
+      "max_fwd_N": 195.0,
+      "max_rev_N": 135.0,
+      "k_torque_m": 0.02,
+      "max_a": 50.0,
+      "rated_a": 30.0,
+      "kv": 140.0,
+      "prop_dia_m": 0.12,
+      "prop_pitch_ratio": 1.05,
+      "tau_lag_s": 0.12
+    }
+  ],
+  "allocation_B": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0
+    ],
+    [
+      0.02,
+      -0.02,
+      0.02,
+      -0.02
+    ],
+    [
+      -0.08934,
+      -0.08934,
+      0.09734,
+      0.09734
+    ],
+    [
+      0.09334,
+      -0.09334,
+      -0.09334,
+      0.09334
+    ]
+  ],
+  "loaded_force_plugins": [
+    "Fathom Tether (15m)"
+  ]
+}

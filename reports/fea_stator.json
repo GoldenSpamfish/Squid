@@ -1,0 +1,164 @@
+{
+  "loadcase_name": "ProjectSquid_V9_0_RearShaftKort19A_PeakThrust_Bolted",
+  "sc_file": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\cad\\parts\\02_quad_shroud_module.sc",
+  "pitch_mm": 2.65,
+  "torque_Nm": 1.0,
+  "worst_torque_sign": 1,
+  "torque_sign_sweep": {
+    "+1": {
+      "u_max_mm": 0.5263,
+      "delta_C_max_mm": 0.0,
+      "sigma_vm_max_MPa": 24.47,
+      "sigma_vm_p99_MPa": 3.37
+    },
+    "-1": {
+      "u_max_mm": 0.5263,
+      "delta_C_max_mm": 0.0,
+      "sigma_vm_max_MPa": 24.47,
+      "sigma_vm_p99_MPa": 3.37
+    }
+  },
+  "bump_load_N": 83.76,
+  "mu_friction": 0.25,
+  "preload_total_N": 1600.0,
+  "material": {
+    "E_xy_MPa": 2100.0,
+    "nu_xy": 0.35,
+    "fdm_z_factor": 0.7,
+    "yield_MPa": 45.0,
+    "interlayer_yield_MPa": 28.0,
+    "E_z_MPa": 1470.0
+  },
+  "clamp_slip_or_liftoff": false,
+  "excessive_deflection": false,
+  "u_max_mm": 0.5696,
+  "clamp_interface_u_max_mm": 0.0107,
+  "u_seated_max_mm": 0.0884,
+  "delta_C_max_mm": 0.0,
+  "delta_C_per_servo": {},
+  "sigma_vm_max_MPa": 24.47,
+  "sigma_vm_p99_MPa": 3.42,
+  "sigma_z_interlayer_p99_MPa": 0.95,
+  "safety_factor_p99": 13.17,
+  "contact": {
+    "candidate_nodes": 273,
+    "interbody_candidate_pairs": 0,
+    "active_nodes_seated": 117,
+    "active_nodes_loaded": 131,
+    "contact_retention_pct": 100.0,
+    "N_total_seated_N": 1600.0,
+    "N_total_N": 1670.4,
+    "F_tangential_rigid_N": 9.2,
+    "F_tangential_scalar_N": 138.7,
+    "friction_slip_sf": 45.28,
+    "slip_nodes_pct": 32.8,
+    "max_liftoff_gap_mm": 0.0,
+    "interbody_N_total_N": 0.0,
+    "force_balance_err_N": 0.49,
+    "nonlinear_iters_loaded": 4,
+    "cg_iters_loaded": 4
+  },
+  "hotspots": [
+    {
+      "rank": 1,
+      "body": "QuadShroud_Quadrant",
+      "xyz_mm": [
+        -206.37,
+        107.32,
+        107.32
+      ],
+      "sigma_vm_MPa": 24.47,
+      "sigma_vm_centroid_MPa": 13.48,
+      "u_oper_mm": 0.0009
+    },
+    {
+      "rank": 2,
+      "body": "QuadShroud_Quadrant",
+      "xyz_mm": [
+        -206.37,
+        107.32,
+        83.47
+      ],
+      "sigma_vm_MPa": 12.58,
+      "sigma_vm_centroid_MPa": 7.34,
+      "u_oper_mm": 0.0022
+    },
+    {
+      "rank": 3,
+      "body": "QuadShroud_Quadrant",
+      "xyz_mm": [
+        -206.37,
+        83.47,
+        107.32
+      ],
+      "sigma_vm_MPa": 12.43,
+      "sigma_vm_centroid_MPa": 7.44,
+      "u_oper_mm": 0.0012
+    },
+    {
+      "rank": 4,
+      "body": "QuadShroud_Quadrant",
+      "xyz_mm": [
+        -203.72,
+        83.47,
+        80.82
+      ],
+      "sigma_vm_MPa": 8.74,
+      "sigma_vm_centroid_MPa": 7.14,
+      "u_oper_mm": 0.0011
+    },
+    {
+      "rank": 5,
+      "body": "QuadShroud_Quadrant",
+      "xyz_mm": [
+        -201.07,
+        120.57,
+        86.12
+      ],
+      "sigma_vm_MPa": 6.45,
+      "sigma_vm_centroid_MPa": 4.08,
+      "u_oper_mm": 0.0246
+    }
+  ],
+  "per_body": {
+    "QuadShroud_Quadrant": {
+      "voxels": 19019,
+      "nodes": 27809,
+      "stl_volume_cm3": 353.11,
+      "vox_volume_cm3": 353.94,
+      "u_max_mm": 0.5696,
+      "sigma_vm_max_MPa": 24.47,
+      "sigma_vm_p99_MPa": 3.42,
+      "N_rigid_N": 1670.4
+    }
+  },
+  "working_load_0p3Nm": {
+    "torque_Nm": 0.3,
+    "u_max_mm": 0.5263,
+    "delta_C_per_servo": {},
+    "delta_C_max_mm": 0.0,
+    "sigma_vm_max_MPa": 24.47,
+    "sigma_vm_p99_MPa": 3.37,
+    "safety_factor_p99": 13.36,
+    "N_total_N": 1675.6,
+    "friction_slip_sf": 31.88
+  },
+  "mesh_stats": {
+    "total_voxels": 19019,
+    "total_nodes": 27809,
+    "total_dofs": 83427,
+    "grid_shape": [
+      35,
+      63,
+      63
+    ]
+  },
+  "timings_s": {
+    "export_s": 0.31,
+    "voxelize_s": 0.07,
+    "contact_detect_s": 0.3,
+    "solve_s": 142.5,
+    "plot_s": 0.0,
+    "total_s": 143.19
+  }
+}

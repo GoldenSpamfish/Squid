@@ -1,0 +1,62 @@
+#VRML V2.0 utf8
+# Project Squid Carrier PDU v3 - Datasheet-accurate 3D model
+Transform {
+  translation 0.00000 -0.00000 0.88583
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.200 0.210 0.230
+      specularColor 0.300 0.300 0.330
+      shininess 0.38
+    } }
+    geometry Box { size 2.91339 2.91339 1.77165 }
+  } ]
+}
+
+Transform {
+  translation 0.00000 -0.00000 0.90551
+  rotation 1 0 0 1.5707963
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.240 0.250 0.270
+      specularColor 0.350 0.350 0.380
+      shininess 0.45
+    } }
+    geometry Cylinder { radius 1.04882 height 1.77953 }
+  } ]
+}
+
+Transform {
+  translation 0.00000 -0.00000 1.80315
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.820 0.830 0.850
+      specularColor 0.400 0.400 0.400
+      shininess 0.30
+    } }
+    geometry Box { size 1.41732 0.47244 0.01575 }
+  } ]
+}
+
+Transform {
+  translation -1.18110 -0.00000 0.09843
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.800 0.820 0.850
+      specularColor 0.700 0.700 0.750
+      shininess 0.70
+    } }
+    geometry Box { size 0.62992 0.94488 0.19685 }
+  } ]
+}
+
+Transform {
+  translation 1.18110 -0.00000 0.09843
+  children [ Shape {
+    appearance Appearance { material Material {
+      diffuseColor 0.800 0.820 0.850
+      specularColor 0.700 0.700 0.750
+      shininess 0.70
+    } }
+    geometry Box { size 0.62992 0.94488 0.19685 }
+  } ]
+}

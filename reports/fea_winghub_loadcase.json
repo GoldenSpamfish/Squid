@@ -1,0 +1,162 @@
+{
+  "name": "Squid ROV WingHub Split Clamp + Swept X-Pylon + Nacelle Peak Thrust & Impact FEA",
+  "deformable_bodies": [
+    "WingHub_Clamp_Upper",
+    "WingHub_Clamp_Lower",
+    "XPylon_UR",
+    "Nacelle_Barrel_UR"
+  ],
+  "rigid_bodies": [
+    "Ref_WTE_Tube"
+  ],
+  "bolts": [
+    {
+      "name": "HubClamp_M4_ForePort",
+      "head_body": "WingHub_Clamp_Upper",
+      "tap_body": "WingHub_Clamp_Lower",
+      "head_xyz": [-12.0, 82.5, 16.0],
+      "tap_xyz": [-12.0, 82.5, -1.2],
+      "axis_dir": [0.0, 0.0, 1.0],
+      "preload_N": 450.0,
+      "bolt_dia_mm": 4.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "HubClamp_M4_AftPort",
+      "head_body": "WingHub_Clamp_Upper",
+      "tap_body": "WingHub_Clamp_Lower",
+      "head_xyz": [-80.0, 82.5, 16.0],
+      "tap_xyz": [-80.0, 82.5, -1.2],
+      "axis_dir": [0.0, 0.0, 1.0],
+      "preload_N": 450.0,
+      "bolt_dia_mm": 4.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "HubClamp_M4_ForeStbd",
+      "head_body": "WingHub_Clamp_Upper",
+      "tap_body": "WingHub_Clamp_Lower",
+      "head_xyz": [-12.0, -82.5, 16.0],
+      "tap_xyz": [-12.0, -82.5, -1.2],
+      "axis_dir": [0.0, 0.0, 1.0],
+      "preload_N": 450.0,
+      "bolt_dia_mm": 4.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "HubClamp_M4_AftStbd",
+      "head_body": "WingHub_Clamp_Upper",
+      "tap_body": "WingHub_Clamp_Lower",
+      "head_xyz": [-80.0, -82.5, 16.0],
+      "tap_xyz": [-80.0, -82.5, -1.2],
+      "axis_dir": [0.0, 0.0, 1.0],
+      "preload_N": 450.0,
+      "bolt_dia_mm": 4.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "PylonRoot_M4_ForeA",
+      "head_body": "XPylon_UR",
+      "tap_body": "WingHub_Clamp_Upper",
+      "head_xyz": [-18.0, 46.67, 66.47],
+      "tap_xyz": [-18.0, 41.01, 60.81],
+      "axis_dir": [0.0, 0.7071, 0.7071],
+      "preload_N": 350.0,
+      "bolt_dia_mm": 4.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "PylonRoot_M4_ForeB",
+      "head_body": "XPylon_UR",
+      "tap_body": "WingHub_Clamp_Upper",
+      "head_xyz": [-18.0, 66.47, 46.67],
+      "tap_xyz": [-18.0, 60.81, 41.01],
+      "axis_dir": [0.0, 0.7071, 0.7071],
+      "preload_N": 350.0,
+      "bolt_dia_mm": 4.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "PylonRoot_M4_AftA",
+      "head_body": "XPylon_UR",
+      "tap_body": "WingHub_Clamp_Upper",
+      "head_xyz": [-72.0, 46.67, 66.47],
+      "tap_xyz": [-72.0, 41.01, 60.81],
+      "axis_dir": [0.0, 0.7071, 0.7071],
+      "preload_N": 350.0,
+      "bolt_dia_mm": 4.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "PylonRoot_M4_AftB",
+      "head_body": "XPylon_UR",
+      "tap_body": "WingHub_Clamp_Upper",
+      "head_xyz": [-72.0, 66.47, 46.67],
+      "tap_xyz": [-72.0, 60.81, 41.01],
+      "axis_dir": [0.0, 0.7071, 0.7071],
+      "preload_N": 350.0,
+      "bolt_dia_mm": 4.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "PylonTip_M4_ForeA",
+      "head_body": "XPylon_UR",
+      "tap_body": "Nacelle_Barrel_UR",
+      "head_xyz": [-22.0, 91.92, 110.31],
+      "tap_xyz": [-22.0, 96.52, 114.90],
+      "axis_dir": [0.0, -0.7071, -0.7071],
+      "preload_N": 350.0,
+      "bolt_dia_mm": 4.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "PylonTip_M4_ForeB",
+      "head_body": "XPylon_UR",
+      "tap_body": "Nacelle_Barrel_UR",
+      "head_xyz": [-22.0, 110.31, 91.92],
+      "tap_xyz": [-22.0, 114.90, 96.52],
+      "axis_dir": [0.0, -0.7071, -0.7071],
+      "preload_N": 350.0,
+      "bolt_dia_mm": 4.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "PylonTip_M4_AftA",
+      "head_body": "XPylon_UR",
+      "tap_body": "Nacelle_Barrel_UR",
+      "head_xyz": [-68.0, 91.92, 110.31],
+      "tap_xyz": [-68.0, 96.52, 114.90],
+      "axis_dir": [0.0, -0.7071, -0.7071],
+      "preload_N": 350.0,
+      "bolt_dia_mm": 4.0,
+      "patch_radius_mm": 5.5
+    },
+    {
+      "name": "PylonTip_M4_AftB",
+      "head_body": "XPylon_UR",
+      "tap_body": "Nacelle_Barrel_UR",
+      "head_xyz": [-68.0, 110.31, 91.92],
+      "tap_xyz": [-68.0, 114.90, 96.52],
+      "axis_dir": [0.0, -0.7071, -0.7071],
+      "preload_N": 350.0,
+      "bolt_dia_mm": 4.0,
+      "patch_radius_mm": 5.5
+    }
+  ],
+  "servos": [],
+  "bump_loads": [
+    {
+      "name": "F5085_PeakThrust_65N_Plus_LateralBump_35N",
+      "body": "Nacelle_Barrel_UR",
+      "xyz": [-10.5, 128.69, 128.69],
+      "force_N": [65.0, -25.0, 25.0],
+      "patch_radius_mm": 18.0
+    }
+  ],
+  "views": {
+    "iso1": {"azim": -42.0, "elev": 26.0, "label": "Front-Right Iso"},
+    "iso2": {"azim": 142.0, "elev": 24.0, "label": "Rear-Left Iso"},
+    "defl": {"azim": -65.0, "elev": 14.0, "label": "Side-Oblique Deformed View"},
+    "contact": {"azim": 130.0, "elev": 32.0, "label": "Tube Clamp Contact Interface"}
+  }
+}

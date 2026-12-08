@@ -1,0 +1,2419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__ROV_NAME__ — 3D Lake ROV Pilot &amp; ArduSub SITL</title>
+  <style>
+    /* Minimal Dark Engineering UI (Environment Standard — Neutral Carbon + Burnt Orange) */
+    :root {
+      --bg: #121212;
+      --panel: rgba(20, 20, 20, 0.90);
+      --panel-solid: #1a1a1a;
+      --panel-hdr: #222222;
+      --border: #333333;
+      --border-hi: #4a4a4a;
+      --text: #e6e6e6;
+      --muted: #989898;
+      --accent: #f26c1d;
+      --accent-dim: #d95a11;
+      --accent-bg: rgba(242, 108, 29, 0.18);
+      --ok: #4ec968;
+      --warn: #e5b53a;
+      --danger: #f15b5b;
+      --cyan: #38bdf8;
+      --mono: Consolas, "Cascadia Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; user-select: none; }
+    html, body {
+      margin: 0; width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: var(--sans); font-size: 12px;
+    }
+    canvas#gl { display: block; width: 100vw; height: 100vh; cursor: grab; }
+    canvas#gl:active { cursor: grabbing; }
+    canvas#overlay { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 5; }
+
+    /* Minimal HUD toggle hides side decks for clean lake FPV / Chase practice */
+    body.hud-minimal .hud-left,
+    body.hud-minimal .hud-right,
+    body.hud-minimal #sitl-log { display: none !important; }
+
+    .hud-top {
+      position: fixed; top: 8px; left: 8px; right: 8px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      pointer-events: none; z-index: 10;
+    }
+    .card {
+      pointer-events: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--border-hi);
+      border-radius: 2px;
+      padding: 7px 10px;
+    }
+    .card.accent-top { border-top: 2px solid var(--accent); }
+    .title {
+      font-weight: 700; font-size: 13px; letter-spacing: 0.02em;
+      display: flex; align-items: center; gap: 7px; color: #f4f4f4;
+    }
+    .sub {
+      color: var(--muted); font-family: var(--mono); font-size: 10.5px;
+      margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 1px; background: var(--warn); display: inline-block; flex-shrink: 0; }
+    .badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
+    .badge {
+      font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.03em;
+      text-transform: uppercase; padding: 1px 6px; border-radius: 2px; white-space: nowrap; flex-shrink: 0;
+      border: 1px solid var(--border-hi); background: #222222; color: var(--text);
+    }
+    .badge.ok { border-color: #2f6e3e; color: #9be6ab; background: rgba(40, 110, 56, 0.24); }
+    .badge.warn { border-color: #8a6a1c; color: #f5d276; background: rgba(140, 102, 22, 0.24); }
+    .badge.accent { border-color: var(--accent-dim); color: #ffb382; background: var(--accent-bg); }
+    .badge.danger {
+      border-color: #a63434; color: #ffb4b4; background: rgba(166, 52, 52, 0.34);
+      animation: pulse 1.1s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+    .tstrip {
+      display: flex; gap: 12px; align-items: center;
+      font-variant-numeric: tabular-nums; padding: 6px 10px;
+    }
+    .tstat { text-align: right; min-width: 60px; border-left: 1px solid var(--border); padding-left: 10px; }
+    .tstat:first-child { border-left: none; padding-left: 0; }
+    .tstat .v {
+      font-family: var(--mono); font-size: 14px; font-weight: 700;
+      color: var(--text); display: block; line-height: 1.15;
+    }
+    .tstat .v.hi { color: var(--accent); }
+    .tstat .v.warn { color: var(--warn); }
+    .tstat .v.danger { color: var(--danger); }
+    .tstat .v2 { font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; margin-top: 1px; }
+    .tstat .k { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .hud-left {
+      position: fixed; left: 8px; bottom: 8px; width: 312px; max-height: calc(100vh - 196px);
+      overflow-y: auto; display: flex; flex-direction: column; gap: 6px; z-index: 10;
+    }
+    .hud-right {
+      position: fixed; right: 8px; bottom: 8px; width: 280px; max-height: calc(100vh - 96px);
+      overflow-y: auto; display: flex; flex-direction: column; gap: 6px; z-index: 10;
+    }
+    .sec-hdr {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+      color: #d4d4d4; background: var(--panel-hdr); margin: -7px -10px 6px -10px;
+      padding: 4px 10px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .sec-hdr .tag { font-family: var(--mono); font-size: 10px; color: var(--accent); font-weight: 600; }
+
+    .btn-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+    .btn-row:first-of-type { margin-top: 0; }
+    button {
+      cursor: pointer; background: #222222; color: var(--text);
+      border: 1px solid var(--border-hi); border-radius: 2px;
+      padding: 3px 7px; font-family: var(--sans); font-size: 11px; font-weight: 600;
+      transition: border-color 0.1s, background 0.1s;
+    }
+    button:hover { border-color: var(--accent); background: #2b2b2b; }
+    button.active {
+      background: var(--accent-bg); border-color: var(--accent); color: #ffffff;
+    }
+    button.ok { background: rgba(46, 128, 66, 0.22); border-color: #3a854d; color: #b9f2c5; }
+    button.warn { background: rgba(168, 122, 24, 0.24); border-color: #b88a24; color: #fae094; }
+    button.danger { background: rgba(176, 52, 52, 0.30); border-color: var(--danger); color: #ffc7c7; }
+
+    .slider-row { margin-top: 5px; font-size: 11px; color: var(--muted); }
+    .slider-row .top { display: flex; justify-content: space-between; margin-bottom: 1px; }
+    .slider-row strong { color: var(--text); font-family: var(--mono); font-size: 11px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; height: 14px; }
+
+    .thr-row {
+      display: grid; grid-template-columns: 46px 1fr 82px; align-items: center; gap: 6px;
+      margin-top: 4px; font-family: var(--mono); font-size: 10.5px; font-variant-numeric: tabular-nums;
+    }
+    .bar-bg {
+      height: 10px; background: #121212; border-radius: 1px;
+      overflow: hidden; border: 1px solid var(--border); position: relative;
+    }
+    .bar-fill { position: absolute; top: 0; bottom: 0; background: var(--accent); transition: left 0.04s, width 0.04s; }
+    .bar-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #5a5a5a; }
+
+    canvas#scope {
+      width: 100%; height: 96px; display: block; border-radius: 1px;
+      background: #121212; border: 1px solid var(--border);
+    }
+    .keys { font-size: 10.5px; color: var(--muted); line-height: 1.55; padding: 6px 9px; }
+    .keys kbd {
+      background: #242424; border: 1px solid #444444; padding: 0px 4px; border-radius: 2px;
+      color: var(--text); font-family: var(--mono); font-size: 10px;
+      transition: background 0.06s, color 0.06s;
+    }
+    .keys kbd.lit { background: var(--accent); color: #121212; border-color: #ff9a59; font-weight: 700; }
+
+    .sitl-log {
+      margin-top: 5px; padding-top: 4px; border-top: 1px solid var(--border);
+      font-family: var(--mono); font-size: 10px; line-height: 1.35;
+      max-height: 60px; overflow-y: auto; color: #c8c8c8;
+    }
+    .sitl-log .msg-row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sitl-log .sev-INFO { color: #b8c4cf; }
+    .sitl-log .sev-WARN { color: #f5d276; }
+    .sitl-log .sev-ERR, .sitl-log .sev-CRIT, .sitl-log .sev-ALERT, .sitl-log .sev-EMERG { color: #ff9c9c; font-weight: 700; }
+
+    .hud-left::-webkit-scrollbar, .hud-right::-webkit-scrollbar, .sitl-log::-webkit-scrollbar { width: 4px; }
+    .hud-left::-webkit-scrollbar-thumb, .hud-right::-webkit-scrollbar-thumb, .sitl-log::-webkit-scrollbar-thumb {
+      background: #444444; border-radius: 1px;
+    }
+  </style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="overlay"></canvas>
+
+<!-- TOP BAR -->
+<div class="hud-top">
+  <div class="card accent-top" style="max-width: 376px;">
+    <div class="title">
+      <span class="dot" id="conn-dot"></span>
+      <span>__ROV_NAME__</span>
+      <span class="badge accent" id="b-cad" style="margin-left:auto;">CAD LOADING</span>
+    </div>
+    <div class="sub" id="status-line">Connecting to WebGL2 6-DOF Lake Plant...</div>
+    <div class="badges" id="status-badges">
+      <span class="badge" id="b-sitl">PYTHON SURROGATE</span>
+      <span class="badge ok" id="b-bar30">BAR30 OK</span>
+      <span class="badge ok" id="b-ctrl">ANGLE_HOLD</span>
+      <span class="badge" id="b-cav">σ MIN --</span>
+      <span class="badge" id="b-teth">TETHER 0 N</span>
+    </div>
+    <div class="sitl-log" id="sitl-log" style="display:none;"></div>
+  </div>
+
+  <div class="card accent-top tstrip">
+    <div class="tstat"><span class="v hi" id="v-depth">3.50 m</span><span class="v2" id="v-depth-sub">tgt 3.5m</span><span class="k">Depth</span></div>
+    <div class="tstat"><span class="v" id="v-alt">9.7 m</span><span class="v2" id="v-bed">bed 13.2m</span><span class="k">Bottom Alt</span></div>
+    <div class="tstat"><span class="v" id="v-speed">0.00</span><span class="v2" id="v-speed-sub">est 0.00</span><span class="k">Speed m/s</span></div>
+    <div class="tstat"><span class="v" id="v-hdg">000°</span><span class="v2" id="v-att">P +0° R +0°</span><span class="k">Hdg / Att</span></div>
+    <div class="tstat"><span class="v" id="v-batt">48.0 V</span><span class="v2" id="v-soc">SoC 100%</span><span class="k">12S Bus</span></div>
+    <div class="tstat"><span class="v" id="v-amps">0.6 A</span><span class="v2" id="v-watts">28 W</span><span class="k">Load</span></div>
+    <div style="border-left:1px solid var(--border);padding-left:8px;">
+      <button id="btn-hud" onclick="toggleMinimalHud()" title="Toggle clean HUD for lake piloting (Hotkey: H)">HUD (H)</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEFT CONTROLS -->
+<div class="hud-left">
+  <div class="card">
+    <div class="sec-hdr"><span>Flight Mode &amp; Camera</span><span class="tag" id="lbl-scenario">FREE PILOT</span></div>
+    <div class="btn-row">
+      <button id="m-ANGLE_HOLD" class="active" onclick="setMode('ANGLE_HOLD')">1: Angle Hold</button>
+      <button id="m-DEPTH_CRUISE" onclick="setMode('DEPTH_CRUISE')">2: Depth Hold</button>
+      <button id="m-TRACK_HOLD" onclick="setMode('TRACK_HOLD')">3: ILOS Track</button>
+      <button id="m-STABILIZE" onclick="setMode('STABILIZE')">4: Stabilize</button>
+      <button id="m-ACRO" onclick="setMode('ACRO')">5: Acro</button>
+      <button id="m-MANUAL" onclick="setMode('MANUAL')">6: Manual</button>
+    </div>
+    <div class="btn-row" id="sitl-ctrl-row" style="display:none;">
+      <button id="btn-arm" class="warn" onclick="toggleArm()" title="Arm / Disarm ArduSub SITL (Hotkey: M)">DISARMED · Click ARM (M)</button>
+      <button id="btn-backend" class="active" onclick="toggleBackend()" title="Switch between real ArduSub SITL and Python surrogate">Engine: ArduSub SITL</button>
+    </div>
+    <div class="btn-row">
+      <button id="c-chase" class="active" onclick="setCam('chase')">Chase</button>
+      <button id="c-orbit" onclick="setCam('orbit')">Orbit</button>
+      <button id="c-side" onclick="setCam('side')">Side X-Z</button>
+      <button id="c-fpv" onclick="setCam('fpv')">Nose FPV</button>
+      <button onclick="levelPitch()" title="Snap pitch angle target to 0° (Hotkey: X)">Level 0° (X)</button>
+      <button id="btn-vec" onclick="toggleVectors()">Vectors</button>
+      <button id="btn-pause" onclick="togglePause()">Pause</button>
+      <button onclick="resetSim()">Reset</button>
+    </div>
+  </div>
+
+  <div class="card" id="blueos-card" style="display:none;border-top-color:var(--accent);">
+    <div class="sec-hdr"><span>BlueOS 1.4.7 + Fathom-X Link</span><span class="tag" id="lbl-fathomx">NOMINAL 75M</span></div>
+    <div class="btn-row">
+      <button id="fx-nominal" class="ok" onclick="setFathomX('nominal')" title="Nominal 50m Fathom-X HomePlug AV: 75 Mbps, 4±2ms">75M Nom</button>
+      <button id="fx-degraded" onclick="setFathomX('degraded')" title="Noisy PLC: 10 Mbps, 45±20ms, 3% loss">10M Noisy</button>
+      <button id="fx-congested" onclick="setFathomX('congested')" title="Severe PLC: 2.5 Mbps, 120±40ms, 8% loss">2.5M Bad</button>
+      <button id="fx-cut" onclick="setFathomX('cut')" title="Unplug Fathom-X eth0 (100% drop -> triggers ArduSub GCS failsafe!)">CUT TETHER</button>
+    </div>
+    <div class="btn-row">
+      <button id="btn-uvc" class="active" onclick="toggleUvcPush()" title="Stream live 3D camera into BlueOS H.264/WebRTC pipeline">UVC→BlueOS: ON</button>
+      <button onclick="openBlueosUrl('blueos')" title="Open real BlueOS 1.4.7 web UI">BlueOS UI</button>
+      <button onclick="openBlueosUrl('cockpit')" title="Open real BlueRobotics Cockpit GCS">Cockpit GCS</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-hdr"><span>Freshwater Lake Optics &amp; Scene</span><span class="tag" id="lbl-lake">LAKE 8M</span></div>
+    <div class="btn-row">
+      <button id="vis-clear" onclick="setLakePreset('clear')">Clear 14m</button>
+      <button id="vis-lake" class="active" onclick="setLakePreset('lake')">Lake 8m</button>
+      <button id="vis-murky" onclick="setLakePreset('murky')">Murky 4m</button>
+      <button id="btn-light" class="active" onclick="cycleLight()" title="Cycle Lumen R2 LED output (Hotkey: L)">Lumen: 100% (L)</button>
+      <button id="btn-hoops" class="active" onclick="toggleHoops()" title="Show/hide training dive hoops">Hoops: ON</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-hdr"><span>Auto Scenarios &amp; Fault Realism</span></div>
+    <div class="btn-row">
+      <button onclick="runScenario('DIVE_12M')">Dive 12m</button>
+      <button onclick="runScenario('CROSS_CURRENT')">1.5kt Current</button>
+      <button onclick="runScenario('T1_FAULT')">T1-Out</button>
+      <button onclick="runScenario('REVERSE_DIVE')">Rev Dive</button>
+      <button onclick="runScenario('HOOP_RUN')">Hoop Run</button>
+    </div>
+    <div class="btn-row">
+      <button id="ft-0" onclick="toggleThruster(0)">T1: OK</button>
+      <button id="ft-1" onclick="toggleThruster(1)">T2: OK</button>
+      <button id="ft-2" onclick="toggleThruster(2)">T3: OK</button>
+      <button id="ft-3" onclick="toggleThruster(3)">T4: OK</button>
+    </div>
+    <div class="btn-row">
+      <button id="btn-bar30" class="ok" onclick="toggleBar30()">Bar30: ON</button>
+      <button id="btn-noise" class="ok" onclick="toggleNoise()">IMU: REAL</button>
+      <button id="btn-teth" class="ok" onclick="toggleTether()">Tether: 50m</button>
+      <button id="btn-attach" class="ok" onclick="toggleAttach()" title="V8.8 CAD tail-tip vs legacy dorsal (+110mm) attach">Attach: Tail-Tip</button>
+      <button id="btn-leak" onclick="toggleLeak()">Leak: DRY</button>
+      <button id="btn-buoy" onclick="toggleBuoy()">Trim: +0.7N</button>
+    </div>
+    <div class="slider-row">
+      <div class="top"><span>Lake Cross-Current</span><strong id="curr-lbl">0.00 m/s (0.0 kt)</strong></div>
+      <input type="range" id="sl-curr" min="0" max="1.5" step="0.05" value="0" oninput="setCurrent(this.value)">
+    </div>
+  </div>
+
+  <div class="card keys">
+    <kbd id="k-w">W</kbd>/<kbd id="k-s">S</kbd> Surge &nbsp; <kbd id="k-a">A</kbd>/<kbd id="k-d">D</kbd> Yaw &nbsp; <kbd id="k-up">↑</kbd>/<kbd id="k-dn">↓</kbd> Pitch &nbsp; <kbd id="k-x">X</kbd> Level<br>
+    <kbd id="k-q">Q</kbd>/<kbd id="k-e">E</kbd> Roll &nbsp; <kbd id="k-sp">Spc</kbd>/<kbd id="k-sh">Shf</kbd> Depth &nbsp; <kbd>M</kbd> Arm &nbsp; <kbd>C</kbd> Cam &nbsp; <kbd>L</kbd> Light &nbsp; <kbd>H</kbd> HUD
+  </div>
+</div>
+
+<!-- RIGHT TELEMETRY & TUNING -->
+<div class="hud-right">
+  <div class="card">
+    <div class="sec-hdr"><span>4x F5085 Kort Thrusters</span><span class="tag" id="lbl-alloc">4/4 OK</span></div>
+    <div id="thr-bars"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-hdr">
+      <span>Live Scope (15s)</span>
+      <span style="font-family:var(--mono);font-size:9.5px;">
+        <span style="color:#4ec968;">■Z</span>
+        <span style="color:#f26c1d;margin-left:4px;">■P</span>
+        <span style="color:#e5b53a;margin-left:4px;">■R</span>
+      </span>
+    </div>
+    <canvas id="scope" width="256" height="96"></canvas>
+  </div>
+
+  <div class="card">
+    <div class="sec-hdr"><span>Controller Gains</span><span class="tag">SQID_*</span></div>
+    <div class="btn-row">
+      <button id="btn-cav" class="ok" onclick="toggleTuning('enable_cavitation_guard')">Cav: ON</button>
+      <button id="btn-bgff" class="ok" onclick="toggleTuning('enable_bg_feedforward')">BG FF: ON</button>
+      <button id="btn-tff" class="ok" onclick="toggleTuning('enable_tether_pitch_ff')">Teth FF: ON</button>
+      <button id="btn-btt" onclick="toggleTuning('enable_bank_to_turn')">Bank: OFF</button>
+    </div>
+    <div class="slider-row">
+      <div class="top"><span>Attitude P (Pitch/Yaw)</span><strong id="g-att-lbl">5.2</strong></div>
+      <input type="range" min="1.5" max="9.0" step="0.2" value="5.2" oninput="setGain('kp_att_pitch', this.value, 'g-att-lbl')">
+    </div>
+    <div class="slider-row">
+      <div class="top"><span>Rate P (Damping)</span><strong id="g-rate-lbl">9.2</strong></div>
+      <input type="range" min="2.5" max="15.0" step="0.3" value="9.2" oninput="setGain('kp_rate_pitch', this.value, 'g-rate-lbl')">
+    </div>
+    <div class="slider-row">
+      <div class="top"><span>Depth Hold P</span><strong id="g-dep-lbl">0.72</strong></div>
+      <input type="range" min="0.20" max="1.60" step="0.04" value="0.72" oninput="setGain('kp_depth', this.value, 'g-dep-lbl')">
+    </div>
+    <div class="slider-row">
+      <div class="top"><span>Speed-Sched Gain</span><strong id="g-spd-lbl">0.16</strong></div>
+      <input type="range" min="0.00" max="0.45" step="0.02" value="0.16" oninput="setGain('speed_sched_gain', this.value, 'g-spd-lbl')">
+    </div>
+  </div>
+</div>
+
+<script>
+// =============================================================================
+// 1. STATE, LAKE OPTICS PRESETS & WEBSOCKET TELEMETRY
+// =============================================================================
+const WS_URL = `ws://127.0.0.1:__WS_PORT__`;
+let ws = null;
+let mode = "ANGLE_HOLD";
+let camMode = "chase";
+let showVectors = false;
+let showHoops = true;
+let minimalHud = false;
+let targetDepth = 3.5;
+let leakState = false;
+let bar30State = true;
+let noiseState = true;
+let tetherState = true;
+let attachMode = "axial";
+let heavyBuoy = false;
+let pausedState = false;
+let lightLevel = 1.0; // 1.0 -> 0.5 -> 0.0
+let lakePresetKey = "lake";
+let uvcStreamEnabled = true;
+let uvcBusy = false;
+let uvcLastPushMs = 0;
+const uvcCanvas = document.createElement("canvas");
+uvcCanvas.width = 640;
+uvcCanvas.height = 360;
+const uvcCtx = uvcCanvas.getContext("2d");
+
+const LAKE_PRESETS = {
+  clear: {
+    label: "CLEAR 14M",
+    shallowFog: [0.055, 0.255, 0.285], // Alpine emerald-blue lake
+    deepFog:    [0.012, 0.088, 0.118],
+    fogBase:    0.048,
+    fogDepth:   0.018,
+    turbidity:  0.18,
+    sunStrength: 1.00,
+    siltAlpha:  0.34,
+  },
+  lake: {
+    label: "LAKE 8M",
+    shallowFog: [0.068, 0.205, 0.175], // Authentic freshwater emerald-olive lake
+    deepFog:    [0.014, 0.062, 0.056],
+    fogBase:    0.092,
+    fogDepth:   0.030,
+    turbidity:  0.48,
+    sunStrength: 0.78,
+    siltAlpha:  0.54,
+  },
+  murky: {
+    label: "MURKY 4M",
+    shallowFog: [0.095, 0.145, 0.092], // Turbid olive-silt lake inspection
+    deepFog:    [0.022, 0.042, 0.028],
+    fogBase:    0.185,
+    fogDepth:   0.048,
+    turbidity:  0.86,
+    sunStrength: 0.42,
+    siltAlpha:  0.78,
+  }
+};
+
+let tuningState = {
+  enable_cavitation_guard: true,
+  enable_bg_feedforward: true,
+  enable_tether_pitch_ff: true,
+  enable_bank_to_turn: false
+};
+
+let orbitYaw = -0.78, orbitPitch = 0.24, orbitDist = 2.65;
+let dragging = false, lastMX = 0, lastMY = 0;
+
+let state = {
+  t: 0, pos_ned: [0, 0, 3.5], quat: [1, 0, 0, 0], euler_deg: [0, 0, 0],
+  vel_body: [0, 0, 0], vel_ned: [0, 0, 0], speed_mps: 0, depth_m: 3.5,
+  thrusters_N: [0, 0, 0, 0], thrusters_rpm: [0, 0, 0, 0], dshot_cmd: [0, 0, 0, 0],
+  cav_sigma: [9.9, 9.9, 9.9, 9.9], thruster_health: [1, 1, 1, 1],
+  bilge_leak: false, pack_v: 48.0, pack_a: 0.6, pack_w: 28, soc_pct: 100,
+  current_ned: [0, 0, 0], tether_enabled: true, tether_attach_mode: "axial",
+  tether_tension_N: 0, tether_nodes: [],
+  bar30_installed: true, realistic_sensors: true, net_buoyancy_N: 0.71,
+  mode: "ANGLE_HOLD", target_depth: 3.5, scenario: "FREE_PILOT", paused: false,
+  est: { euler_deg: [0,0,0], depth_m: 3.5, u_est: 0, health_est: [1,1,1,1] },
+  ctrl: { mode: "ANGLE_HOLD", theta_ref_deg: 0, roll_shed: 0, surge_scale: 1, degraded: false, bar30_warn: false }
+};
+
+const trail = [];
+const scopeHist = [];
+const propAngles = [0, 0, 0, 0];
+const propSpinSign = [1, -1, 1, -1];
+const thrNames = ["T1 UR", "T2 UL", "T3 LL", "T4 LR"];
+const thrContainer = document.getElementById("thr-bars");
+thrNames.forEach((nm, i) => {
+  thrContainer.innerHTML += `<div class="thr-row">
+    <span id="tl-${i}">${nm}</span>
+    <div class="bar-bg"><div class="bar-mid"></div><div class="bar-fill" id="tb-${i}" style="left:50%;width:0%"></div></div>
+    <span id="tv-${i}" style="text-align:right">0 N</span>
+  </div>`;
+});
+
+// Shared contoured freshwater lakebed elevation (WebGL Y <= 0, i.e., -depth_m)
+// Shallow gravel/sand shelf behind dock (gz > +5), dropping past dock (gz=0 -> -13.2m) to deep basin (-16.8..-18.2m)
+function lakebedHeightGL(gx, gz) {
+  const shelf = 4.2 / (1.0 + Math.exp(-(gz - 4.5) * 0.24)); // rises behind dock (+gz = South)
+  const bankE = 1.8 * Math.exp(-Math.pow((gx + 16.0) / 11.0, 2.0)); // gentle west cove bank
+  const undul = 0.75 * Math.sin(gx * 0.085 + 0.4) * Math.cos(gz * 0.078)
+              + 0.42 * Math.sin((gx - gz) * 0.16)
+              + 0.16 * Math.cos(gx * 0.37 + gz * 0.29);
+  return Math.min(-4.2, -17.2 + shelf + bankE + undul);
+}
+
+function connectWS() {
+  ws = new WebSocket(WS_URL);
+  ws.onopen = () => {
+    document.getElementById("conn-dot").style.background = "#4ec968";
+    document.getElementById("status-line").textContent = "50 Hz 6-DOF Lake Plant Connected";
+  };
+  ws.onmessage = ev => {
+    state = JSON.parse(ev.data);
+    targetDepth = state.target_depth ?? targetDepth;
+    mode = state.mode || mode;
+    if (state.tuning) tuningState = state.tuning;
+    if (trail.length === 0 || Math.hypot(
+      state.pos_ned[0] - trail[trail.length-1][0],
+      state.pos_ned[1] - trail[trail.length-1][1],
+      state.pos_ned[2] - trail[trail.length-1][2]) > 0.25) {
+      trail.push([...state.pos_ned]);
+      if (trail.length > 260) trail.shift();
+    }
+    scopeHist.push({
+      z: state.depth_m, zt: state.target_depth,
+      p: state.euler_deg[1], pt: state.ctrl ? (state.ctrl.theta_ref_deg || 0) : 0,
+      r: state.euler_deg[0]
+    });
+    if (scopeHist.length > 240) scopeHist.shift();
+    updateHUD();
+  };
+  ws.onclose = () => {
+    document.getElementById("conn-dot").style.background = "#f15b5b";
+    document.getElementById("status-line").textContent = "Disconnected — retrying...";
+    setTimeout(connectWS, 1200);
+  };
+}
+connectWS();
+
+function sendMsg(obj) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); }
+function setMode(m) {
+  mode = m;
+  ["ANGLE_HOLD", "DEPTH_CRUISE", "TRACK_HOLD", "STABILIZE", "ACRO", "MANUAL"].forEach(k => {
+    const el = document.getElementById("m-"+k);
+    if (el) el.classList.toggle("active", k === m);
+  });
+  sendMsg({type: "set_mode", mode: m});
+}
+function levelPitch() { sendMsg({type: "level_pitch"}); }
+function toggleArm() {
+  const nextArm = !state.sitl_armed;
+  sendMsg({type: "arm", arm: nextArm});
+}
+function toggleBackend() {
+  const nextBe = (state.backend === "sitl") ? "surrogate" : "sitl";
+  sendMsg({type: "set_backend", backend: nextBe});
+}
+function setCam(c) {
+  camMode = c;
+  ["chase", "orbit", "side", "fpv"].forEach(k => {
+    const el = document.getElementById("c-"+k);
+    if (el) el.classList.toggle("active", k === c);
+  });
+}
+function setLakePreset(key) {
+  if (!LAKE_PRESETS[key]) return;
+  lakePresetKey = key;
+  ["clear", "lake", "murky"].forEach(k => {
+    const el = document.getElementById("vis-"+k);
+    if (el) el.classList.toggle("active", k === key);
+  });
+  document.getElementById("lbl-lake").textContent = LAKE_PRESETS[key].label;
+}
+function cycleLight() {
+  if (lightLevel > 0.75) lightLevel = 0.5;
+  else if (lightLevel > 0.25) lightLevel = 0.0;
+  else lightLevel = 1.0;
+  const btn = document.getElementById("btn-light");
+  const pct = Math.round(lightLevel * 100);
+  btn.textContent = pct > 0 ? `Lumen: ${pct}% (L)` : "Lumen: OFF (L)";
+  btn.classList.toggle("active", pct > 0);
+}
+function toggleHoops() {
+  showHoops = !showHoops;
+  const btn = document.getElementById("btn-hoops");
+  btn.textContent = showHoops ? "Hoops: ON" : "Hoops: OFF";
+  btn.classList.toggle("active", showHoops);
+}
+function toggleMinimalHud() {
+  minimalHud = !minimalHud;
+  document.body.classList.toggle("hud-minimal", minimalHud);
+  const btn = document.getElementById("btn-hud");
+  btn.classList.toggle("active", minimalHud);
+  btn.textContent = minimalHud ? "HUD: MIN (H)" : "HUD (H)";
+}
+function setFathomX(profile) {
+  sendMsg({type: "fathomx", profile});
+}
+function toggleUvcPush() {
+  uvcStreamEnabled = !uvcStreamEnabled;
+  const b = document.getElementById("btn-uvc");
+  if (b) {
+    b.textContent = uvcStreamEnabled ? "UVC→BlueOS: ON" : "UVC→BlueOS: OFF";
+    b.classList.toggle("active", uvcStreamEnabled);
+  }
+}
+function openBlueosUrl(which) {
+  const url = (which === "cockpit") ? (state.cockpit_url || "http://127.0.0.1:8086/") : (state.blueos_url || "http://127.0.0.1:8085/");
+  window.open(url, "_blank", "noopener");
+}
+function toggleVectors() { showVectors = !showVectors; document.getElementById("btn-vec").classList.toggle("active", showVectors); }
+function togglePause() { pausedState = !pausedState; document.getElementById("btn-pause").classList.toggle("warn", pausedState); sendMsg({type: "fault", paused: pausedState}); }
+function runScenario(name) { trail.length = 0; scopeHist.length = 0; sendMsg({type: "scenario", name}); }
+function toggleThruster(i) { sendMsg({type: "fault", toggle_thruster: i}); }
+function toggleLeak() { leakState = !leakState; sendMsg({type: "fault", bilge_leak: leakState}); }
+function toggleBar30() { bar30State = !bar30State; sendMsg({type: "fault", bar30_installed: bar30State}); }
+function toggleNoise() { noiseState = !noiseState; sendMsg({type: "fault", realistic_sensors: noiseState}); }
+function toggleTether() { tetherState = !tetherState; sendMsg({type: "fault", tether_enabled: tetherState}); }
+function toggleAttach() { attachMode = (attachMode === "dorsal") ? "axial" : "dorsal"; sendMsg({type: "fault", tether_attach_mode: attachMode}); }
+function toggleBuoy() { heavyBuoy = !heavyBuoy; sendMsg({type: "fault", heavy_buoyancy: heavyBuoy}); }
+function toggleTuning(k) { const nv = !tuningState[k]; tuningState[k] = nv; sendMsg({type: "tuning", [k]: nv}); }
+function setGain(k, v, lblId) { document.getElementById(lblId).textContent = parseFloat(v).toFixed(k==='kp_depth'||k==='speed_sched_gain'?2:1); sendMsg({type: "tuning", [k]: parseFloat(v)}); }
+function setCurrent(v) {
+  const f = parseFloat(v);
+  document.getElementById("curr-lbl").textContent = `${f.toFixed(2)} m/s (${(f*1.944).toFixed(1)} kt)`;
+  sendMsg({type: "fault", current_mps: f});
+}
+function resetSim() {
+  trail.length = 0; scopeHist.length = 0; targetDepth = 3.5; leakState = false; pausedState = false;
+  document.getElementById("sl-curr").value = "0"; setCurrent(0);
+  sendMsg({type: "fault", reset: true});
+}
+
+// Keyboard + Gamepad Input (capture phase + auto-blur buttons/sliders + background-tab safe!)
+const keys = {};
+function normKeyName(e) {
+  const k = (e.key || "").toLowerCase();
+  if (e.code === "KeyW" || k === "w") return "w";
+  if (e.code === "KeyS" || k === "s") return "s";
+  if (e.code === "KeyA" || k === "a") return "a";
+  if (e.code === "KeyD" || k === "d") return "d";
+  if (e.code === "KeyQ" || k === "q") return "q";
+  if (e.code === "KeyE" || k === "e") return "e";
+  if (e.code === "KeyX" || k === "x") return "x";
+  if (e.code === "KeyL" || k === "l") return "l";
+  if (e.code === "KeyH" || k === "h") return "h";
+  if (e.code === "KeyM" || k === "m") return "m";
+  if (e.code === "KeyC" || k === "c") return "c";
+  if (e.code === "ArrowUp" || k === "arrowup") return "up";
+  if (e.code === "ArrowDown" || k === "arrowdown") return "dn";
+  if (e.code === "Space" || k === " ") return "sp";
+  if (e.code === "ShiftLeft" || e.code === "ShiftRight" || k === "shift") return "sh";
+  return e.code || k;
+}
+
+function updateKeyLights() {
+  for (const id of ["w","s","a","d","up","dn","q","e","x","sp","sh"]) {
+    const el = document.getElementById("k-" + id);
+    if (el) el.classList.toggle("lit", !!keys[id]);
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target && (e.target.tagName === "BUTTON" || e.target.tagName === "CANVAS")) {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
+});
+document.addEventListener("pointerup", e => {
+  if (e.target && e.target.tagName === "INPUT") e.target.blur();
+});
+
+document.addEventListener("keydown", e => {
+  const nk = normKeyName(e);
+  if (["up","dn","sp","ArrowLeft","ArrowRight"].includes(nk) || ["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code)) {
+    e.preventDefault();
+  }
+  const firstPress = !keys[nk];
+  keys[nk] = true;
+  updateKeyLights();
+  if (!firstPress) return;
+  if (e.code === "Digit1" || e.key === "1") setMode("ANGLE_HOLD");
+  if (e.code === "Digit2" || e.key === "2") setMode("DEPTH_CRUISE");
+  if (e.code === "Digit3" || e.key === "3") setMode("TRACK_HOLD");
+  if (e.code === "Digit4" || e.key === "4") setMode("STABILIZE");
+  if (e.code === "Digit5" || e.key === "5") setMode("ACRO");
+  if (e.code === "Digit6" || e.key === "6") setMode("MANUAL");
+  if (nk === "x") levelPitch();
+  if (nk === "l") cycleLight();
+  if (nk === "h") toggleMinimalHud();
+  if (nk === "m" && state.sitl_configured) toggleArm();
+  if (nk === "c") {
+    const order = ["chase", "orbit", "side", "fpv"];
+    setCam(order[(order.indexOf(camMode) + 1) % order.length]);
+  }
+}, { capture: true });
+
+document.addEventListener("keyup", e => {
+  const nk = normKeyName(e);
+  keys[nk] = false;
+  updateKeyLights();
+}, { capture: true });
+
+function clearKeysAndNotify() {
+  for (const k of Object.keys(keys)) keys[k] = false;
+  updateKeyLights();
+  sendMsg({type: "controls", mode, surge: 0, pitch: 0, yaw: 0, roll: 0, target_depth: targetDepth, focused: false});
+}
+window.addEventListener("blur", clearKeysAndNotify);
+document.addEventListener("visibilitychange", () => { if (document.hidden) clearKeysAndNotify(); });
+
+setInterval(() => {
+  const focused = !document.hidden && document.hasFocus();
+  const anyKey = !!(keys.w || keys.s || keys.a || keys.d || keys.up || keys.dn || keys.q || keys.e || keys.sp || keys.sh);
+  if (!focused && !anyKey) return;
+
+  let surge = (keys.w ? 1 : 0) - (keys.s ? 1 : 0);
+  let yaw   = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
+  let pitch = (keys.dn ? 1 : 0) - (keys.up ? 1 : 0);
+  let roll  = (keys.e ? 1 : 0) - (keys.q ? 1 : 0);
+  if (keys.sp) targetDepth = Math.max(0.3, targetDepth - 0.08);
+  if (keys.sh) targetDepth = Math.min(20.0, targetDepth + 0.08);
+
+  const gps = navigator.getGamepads ? navigator.getGamepads() : [];
+  for (const gp of gps) {
+    if (!gp || !gp.axes) continue;
+    const dz = v => (typeof v === "number" && Math.abs(v) >= 0.10) ? v : 0;
+    if (surge === 0 && gp.axes.length > 1 && dz(gp.axes[1]) !== 0) surge = -dz(gp.axes[1]);
+    if (yaw   === 0 && gp.axes.length > 0 && dz(gp.axes[0]) !== 0) yaw   = dz(gp.axes[0]);
+    if (pitch === 0 && gp.axes.length > 3 && dz(gp.axes[3]) !== 0) pitch = dz(gp.axes[3]);
+    if (roll  === 0 && gp.axes.length > 2 && dz(gp.axes[2]) !== 0) roll  = dz(gp.axes[2]);
+    break;
+  }
+  sendMsg({type: "controls", mode, surge, pitch, yaw, roll, target_depth: targetDepth, focused});
+}, 33);
+
+function updateHUD() {
+  const [rl, pit, yw] = state.euler_deg;
+  const hdg = ((yw % 360) + 360) % 360;
+  document.getElementById("v-depth").textContent = `${state.depth_m.toFixed(2)} m`;
+  const estZ = state.est ? state.est.depth_m : state.depth_m;
+  document.getElementById("v-depth-sub").textContent = `est ${estZ.toFixed(1)} · tgt ${state.target_depth.toFixed(1)}m`;
+
+  const rovGL = nedToGL(state.pos_ned);
+  const bedDepth = -lakebedHeightGL(rovGL[0], rovGL[2]);
+  const altM = Math.max(0.0, bedDepth - state.depth_m);
+  const altEl = document.getElementById("v-alt");
+  altEl.textContent = `${altM.toFixed(1)} m`;
+  altEl.className = "v" + (altM < 0.7 ? " danger" : (altM < 1.6 ? " warn" : ""));
+  document.getElementById("v-bed").textContent = `bed ${bedDepth.toFixed(1)}m`;
+
+  document.getElementById("v-speed").textContent = state.speed_mps.toFixed(2);
+  document.getElementById("v-speed-sub").textContent = `eRPM ${(state.est ? state.est.u_est : 0).toFixed(2)}`;
+  document.getElementById("v-hdg").textContent = `${String(Math.round(hdg)).padStart(3, "0")}°`;
+  document.getElementById("v-att").textContent = `P ${pit>=0?'+':''}${pit.toFixed(1)}° R ${rl>=0?'+':''}${rl.toFixed(1)}°`;
+  document.getElementById("v-batt").textContent = `${state.pack_v.toFixed(1)} V`;
+  document.getElementById("v-soc").textContent = `SoC ${state.soc_pct.toFixed(0)}%`;
+  document.getElementById("v-amps").textContent = `${state.pack_a.toFixed(1)} A`;
+  document.getElementById("v-watts").textContent = `${state.pack_w.toFixed(0)} W`;
+
+  document.getElementById("lbl-scenario").textContent = (state.scenario || "FREE_PILOT").replace("_", " ");
+  const boCard = document.getElementById("blueos-card");
+  if (boCard) {
+    boCard.style.display = state.blueos_active ? "block" : "none";
+    if (state.blueos_active) {
+      const fx = state.fathomx_profile || "nominal";
+      const fxLbl = { nominal: "NOMINAL 75M", degraded: "NOISY 10M", congested: "SEVERE 2.5M", cut: "TETHER CUT!" }[fx] || fx.toUpperCase();
+      const lEl = document.getElementById("lbl-fathomx");
+      lEl.textContent = state.uvc_fps > 0.5 ? `${fxLbl} · ${state.uvc_fps.toFixed(0)}fps` : fxLbl;
+      lEl.style.color = (fx === "cut") ? "#f15b5b" : (fx === "nominal" ? "#4ec968" : "#e5b53a");
+      document.getElementById("fx-nominal").className = (fx === "nominal") ? "ok" : "";
+      document.getElementById("fx-degraded").className = (fx === "degraded") ? "warn" : "";
+      document.getElementById("fx-congested").className = (fx === "congested") ? "warn" : "";
+      document.getElementById("fx-cut").className = (fx === "cut") ? "danger" : "";
+    }
+  }
+  ["ANGLE_HOLD", "DEPTH_CRUISE", "TRACK_HOLD", "STABILIZE", "ACRO", "MANUAL"].forEach(k => {
+    const el = document.getElementById("m-"+k);
+    if (el) el.classList.toggle("active", k === state.mode);
+  });
+
+  // SITL / Surrogate Engine Badge, Arming Controls & ArduSub STATUSTEXT Console
+  const bSitl = document.getElementById("b-sitl");
+  const sitlRow = document.getElementById("sitl-ctrl-row");
+  const sitlLogEl = document.getElementById("sitl-log");
+  if (state.sitl_configured) {
+    sitlRow.style.display = "flex";
+    const btnArm = document.getElementById("btn-arm");
+    const btnBe = document.getElementById("btn-backend");
+    btnBe.textContent = (state.backend === "sitl") ? "Engine: ArduSub SITL" : "Engine: Surrogate";
+    btnBe.className = (state.backend === "sitl") ? "active" : "";
+
+    if (state.backend === "sitl") {
+      if (state.sitl_connected) {
+        const hzTxt = state.sitl_hz ? `${Math.round(state.sitl_hz)}Hz` : "LOCKSTEP";
+        if (!state.esc_armed_ready) {
+          bSitl.textContent = `WAIT LUA NEUTRAL (${(state.sitl_pwms||[0])[0]}us)`;
+          bSitl.className = "badge danger";
+          btnArm.textContent = "WAITING LUA NEUTRAL...";
+          btnArm.className = "danger";
+        } else if (state.sitl_armed) {
+          bSitl.textContent = `ARDUSUB SITL ${hzTxt} · ARMED`;
+          bSitl.className = "badge ok";
+          btnArm.textContent = "ARMED · Click DISARM (M)";
+          btnArm.className = "ok";
+        } else {
+          const anyDrive = !!(keys.w || keys.s || keys.a || keys.d || keys.up || keys.dn || keys.q || keys.e);
+          bSitl.textContent = anyDrive ? "DISARMED — PRESS M TO ARM!" : `ARDUSUB SITL ${hzTxt} · DISARMED`;
+          bSitl.className = anyDrive ? "badge danger" : "badge warn";
+          btnArm.textContent = anyDrive ? "PRESS M OR CLICK TO ARM!" : "DISARMED · Click ARM (M)";
+          btnArm.className = anyDrive ? "danger" : "warn";
+        }
+        const escTag = state.esc_armed_ready ? "ESC OK" : "ESC WAIT";
+        document.getElementById("status-line").textContent =
+          `ArduSub ${hzTxt} | MAV ${state.mavlink_connected ? "OK" : "WAIT"} | ${escTag} | PWM [${(state.sitl_pwms||[1500,1500,1500,1500]).join(",")}]`;
+      } else {
+        bSitl.textContent = `WAIT ARDUSUB SITL (:${state.sitl_udp_port || 9002})`;
+        bSitl.className = "badge danger";
+        btnArm.textContent = "WAITING FOR SITL...";
+        btnArm.className = "";
+        document.getElementById("status-line").textContent =
+          `Waiting for WSL2 ArduSub SITL on UDP :${state.sitl_udp_port || 9002}...`;
+      }
+    } else {
+      bSitl.textContent = "PYTHON SURROGATE 50Hz";
+      bSitl.className = "badge";
+      btnArm.textContent = "SURROGATE ACTIVE";
+      btnArm.className = "";
+    }
+
+    const msgs = state.ardusub_messages || [];
+    if (msgs.length > 0) {
+      sitlLogEl.style.display = "block";
+      sitlLogEl.innerHTML = msgs.slice(-3).map(m => {
+        const sev = (m.sev || "INFO").replace(/[^A-Z]/g, "");
+        const safeTxt = String(m.text || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+        return `<div class="msg-row sev-${sev}">[${sev}] ${safeTxt}</div>`;
+      }).join("");
+      sitlLogEl.scrollTop = sitlLogEl.scrollHeight;
+    } else if (state.backend === "sitl") {
+      sitlLogEl.style.display = "block";
+      sitlLogEl.innerHTML = `<div class="msg-row" style="color:var(--muted);">[MAVLink] Waiting for ArduSub STATUSTEXT...</div>`;
+    } else {
+      sitlLogEl.style.display = "none";
+    }
+  } else {
+    sitlRow.style.display = "none";
+    sitlLogEl.style.display = "none";
+    bSitl.textContent = "PYTHON SURROGATE 50Hz";
+    bSitl.className = "badge";
+  }
+
+  const bBar = document.getElementById("b-bar30");
+  bBar.textContent = state.bar30_installed ? "BAR30 OK" : "BAR30 FAULT";
+  bBar.className = "badge " + (state.bar30_installed ? "ok" : "danger");
+
+  const c = state.ctrl || {};
+  const bCtrl = document.getElementById("b-ctrl");
+  if (state.bilge_leak) { bCtrl.textContent = "BILGE LEAK CUTOFF"; bCtrl.className = "badge danger"; }
+  else if ((c.healthy_count ?? 4) < 3) { bCtrl.textContent = ">=2 MOTORS LOST"; bCtrl.className = "badge danger"; }
+  else if (c.degraded) { bCtrl.textContent = `N-1 CAP ${c.n1_fx_cap_N||27}N`; bCtrl.className = "badge warn"; }
+  else if ((c.roll_shed || 0) > 0.15) { bCtrl.textContent = `ROLL SHED ${(c.roll_shed*100).toFixed(0)}%`; bCtrl.className = "badge warn"; }
+  else { bCtrl.textContent = c.mode || state.mode; bCtrl.className = "badge ok"; }
+
+  const minSig = Math.min(...(state.cav_sigma || [9.9]));
+  const bCav = document.getElementById("b-cav");
+  bCav.textContent = minSig > 5 ? "CAV σ>5" : `CAV σ=${minSig.toFixed(2)}`;
+  bCav.className = "badge " + (minSig < 0.36 ? "danger" : (minSig < 0.50 ? "warn" : "ok"));
+
+  const bTeth = document.getElementById("b-teth");
+  const tPitchNm = state.tether_pitch_torque_Nm || 0;
+  bTeth.textContent = state.tether_enabled
+    ? `TETHER ${state.tether_tension_N.toFixed(0)}N · τy ${tPitchNm>=0?'+':''}${tPitchNm.toFixed(1)}`
+    : "UNTETHERED";
+  bTeth.className = "badge " + (Math.abs(tPitchNm) > 4.0 || state.tether_tension_N > 60 ? "warn" : "");
+
+  bar30State = !!state.bar30_installed;
+  noiseState = !!state.realistic_sensors;
+  tetherState = !!state.tether_enabled;
+  leakState = !!state.bilge_leak;
+  pausedState = !!state.paused;
+
+  document.getElementById("btn-bar30").textContent = `Bar30: ${bar30State ? 'ON' : 'OFF'}`;
+  document.getElementById("btn-bar30").className = bar30State ? "ok" : "danger";
+  document.getElementById("btn-noise").textContent = `IMU: ${noiseState ? 'REAL' : 'IDEAL'}`;
+  document.getElementById("btn-noise").className = noiseState ? "ok" : "";
+  document.getElementById("btn-teth").textContent = `Tether: ${tetherState ? '50m' : 'OFF'}`;
+  document.getElementById("btn-teth").className = tetherState ? "ok" : "";
+  attachMode = state.tether_attach_mode || attachMode;
+  document.getElementById("btn-attach").textContent = attachMode === "axial" ? "Attach: Tail-Tip" : "Attach: Dorsal";
+  document.getElementById("btn-attach").className = attachMode === "axial" ? "ok" : "warn";
+  document.getElementById("btn-leak").textContent = leakState ? "LEAK: CUTOFF" : "Leak: DRY";
+  document.getElementById("btn-leak").className = leakState ? "danger" : "";
+  document.getElementById("btn-pause").classList.toggle("warn", pausedState);
+  document.getElementById("btn-buoy").textContent = `Trim: ${state.net_buoyancy_N >= 0 ? '+' : ''}${state.net_buoyancy_N.toFixed(1)}N`;
+  document.getElementById("btn-buoy").className = state.net_buoyancy_N > 2.5 ? "warn" : "";
+
+  document.getElementById("btn-cav").textContent = `Cav: ${tuningState.enable_cavitation_guard ? 'ON' : 'OFF'}`;
+  document.getElementById("btn-cav").className = tuningState.enable_cavitation_guard ? "ok" : "";
+  document.getElementById("btn-bgff").textContent = `BG FF: ${tuningState.enable_bg_feedforward ? 'ON' : 'OFF'}`;
+  document.getElementById("btn-bgff").className = tuningState.enable_bg_feedforward ? "ok" : "";
+  document.getElementById("btn-tff").textContent = `Teth FF: ${tuningState.enable_tether_pitch_ff ? 'ON' : 'OFF'}`;
+  document.getElementById("btn-tff").className = tuningState.enable_tether_pitch_ff ? "ok" : "";
+  document.getElementById("btn-btt").textContent = `Bank: ${tuningState.enable_bank_to_turn ? 'ON' : 'OFF'}`;
+  document.getElementById("btn-btt").className = tuningState.enable_bank_to_turn ? "active" : "";
+
+  const hEst = (state.est && state.est.health_est) ? state.est.health_est : [1,1,1,1];
+  const healthyCnt = hEst.reduce((a,b)=>a+b, 0);
+  document.getElementById("lbl-alloc").textContent = healthyCnt === 4 ? "4/4 OK" : `FAULT ${healthyCnt}/4`;
+  document.getElementById("lbl-alloc").style.color = healthyCnt === 4 ? "#4ec968" : "#e5b53a";
+
+  state.thrusters_N.forEach((f, i) => {
+    const ok = state.thruster_health[i] === 1;
+    const estOk = hEst[i] === 1;
+    const rpm = state.thrusters_rpm[i] || 0;
+    const sig = state.cav_sigma[i] || 9.9;
+    const frac = Math.max(-1, Math.min(1, f / 195.0));
+    const fill = document.getElementById("tb-"+i);
+    if (frac >= 0) { fill.style.left = "50%"; fill.style.width = `${frac*50}%`; }
+    else { fill.style.left = `${50 + frac*50}%`; fill.style.width = `${-frac*50}%`; }
+    fill.style.background = !ok ? "#f15b5b" : (sig < 0.36 ? "#f4f4f4" : (frac >= 0 ? "#f26c1d" : "#e5b53a"));
+    document.getElementById("tv-"+i).textContent = ok ? `${f.toFixed(0)}N · ${(rpm/1000).toFixed(1)}k` : (estOk ? "STALL" : "DEAD");
+    const fb = document.getElementById("ft-"+i);
+    fb.textContent = `T${i+1}: ${ok ? 'OK' : 'DEAD'}`;
+    fb.classList.toggle("danger", !ok);
+  });
+
+  drawScope();
+}
+
+function drawScope() {
+  const sc = document.getElementById("scope");
+  const g = sc.getContext("2d");
+  const W = sc.width, H = sc.height;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = "#262626"; g.lineWidth = 1;
+  for (let frac of [0.25, 0.5, 0.75]) {
+    g.beginPath(); g.moveTo(0, H * frac); g.lineTo(W, H * frac); g.stroke();
+  }
+  if (scopeHist.length < 2) return;
+  const plot = (fn, col, lw=1.5, dash=[]) => {
+    g.save(); g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath();
+    scopeHist.forEach((pt, idx) => {
+      const x = (idx / (scopeHist.length - 1)) * W;
+      const y = Math.max(3, Math.min(H - 3, fn(pt)));
+      if (idx === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    });
+    g.stroke(); g.restore();
+  };
+  plot(p => (p.zt / 18.0) * H, "rgba(78,201,104,0.45)", 1.0, [3,3]);
+  plot(p => (p.z / 18.0) * H, "#4ec968", 1.7);
+  plot(p => H*0.5 - (p.pt / 60.0) * (H*0.44), "rgba(242,108,29,0.50)", 1.0, [2,2]);
+  plot(p => H*0.5 - (p.p / 60.0) * (H*0.44), "#f26c1d", 1.6);
+  plot(p => H*0.5 - (p.r / 60.0) * (H*0.44), "#e5b53a", 1.4);
+}
+
+// =============================================================================
+// 2. ZERO-DEPENDENCY GPU WEBGL2 3D FRESHWATER LAKE ENGINE
+// =============================================================================
+const glCanvas = document.getElementById("gl");
+const ovCanvas = document.getElementById("overlay");
+const ovCtx = ovCanvas.getContext("2d");
+const gl = glCanvas.getContext("webgl2", { antialias: true, alpha: false });
+
+glCanvas.addEventListener("mousedown", e => {
+  dragging = true; lastMX = e.clientX; lastMY = e.clientY;
+  if (camMode !== "orbit") setCam("orbit");
+});
+window.addEventListener("mouseup", () => { dragging = false; });
+window.addEventListener("mousemove", e => {
+  if (!dragging) return;
+  orbitYaw += (e.clientX - lastMX) * 0.007;
+  orbitPitch = Math.max(-1.25, Math.min(1.25, orbitPitch + (e.clientY - lastMY) * 0.007));
+  lastMX = e.clientX; lastMY = e.clientY;
+});
+glCanvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  orbitDist = Math.max(0.95, Math.min(14.0, orbitDist + e.deltaY * 0.0028));
+}, { passive: false });
+
+function resizeCanvases() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  glCanvas.width = Math.floor(window.innerWidth * dpr);
+  glCanvas.height = Math.floor(window.innerHeight * dpr);
+  ovCanvas.width = window.innerWidth;
+  ovCanvas.height = window.innerHeight;
+  gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+}
+window.addEventListener("resize", resizeCanvases);
+resizeCanvases();
+
+// ---- Matrix & Vector Math (Column-major 4x4 for WebGL) ----
+function mat4Identity() { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]); }
+function mat4Mul(a, b) {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+    o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+  return o;
+}
+function mat4Persp(fovRad, aspect, near, far) {
+  const f = 1.0 / Math.tan(fovRad * 0.5), nf = 1.0 / (near - far);
+  return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+}
+function sub3(a,b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
+function add3(a,b) { return [a[0]+b[0], a[1]+b[1], a[2]+b[2]]; }
+function scale3(a,s) { return [a[0]*s, a[1]*s, a[2]*s]; }
+function cross3(a,b) { return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
+function dot3(a,b) { return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }
+function norm3(a) { const l = Math.hypot(a[0],a[1],a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; }
+function mat4LookAt(eye, target, up) {
+  const z = norm3(sub3(eye, target));
+  const x = norm3(cross3(up, z));
+  const y = cross3(z, x);
+  return new Float32Array([
+    x[0], y[0], z[0], 0,
+    x[1], y[1], z[1], 0,
+    x[2], y[2], z[2], 0,
+    -dot3(x, eye), -dot3(y, eye), -dot3(z, eye), 1
+  ]);
+}
+function mat4Trans(x, y, z) { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]); }
+function mat4RotX(a) { const c=Math.cos(a), s=Math.sin(a); return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]); }
+
+// Proper right-handed NED [N, E, D] -> WebGL [E, -D, -N]
+function nedToGL(p) { return [p[1], -p[2], -p[0]]; }
+function quatToRotMat(q) {
+  const [w,x,y,z] = q;
+  return [
+    [1-2*(y*y+z*z), 2*(x*y-w*z),   2*(x*z+w*y)],
+    [2*(x*y+w*z),   1-2*(x*x+z*z), 2*(y*z-w*x)],
+    [2*(x*z-w*y),   2*(y*z+w*x),   1-2*(x*x+y*y)]
+  ];
+}
+function mulR3(R, v) {
+  return [
+    R[0][0]*v[0]+R[0][1]*v[1]+R[0][2]*v[2],
+    R[1][0]*v[0]+R[1][1]*v[1]+R[1][2]*v[2],
+    R[2][0]*v[0]+R[2][1]*v[1]+R[2][2]*v[2]
+  ];
+}
+function rovModelMatrix(posNed, quat) {
+  const R = quatToRotMat(quat);
+  const gPos = nedToGL(posNed);
+  return new Float32Array([
+    R[1][0], -R[2][0], -R[0][0], 0,
+    R[1][1], -R[2][1], -R[0][1], 0,
+    R[1][2], -R[2][2], -R[0][2], 0,
+    gPos[0],  gPos[1],  gPos[2], 1
+  ]);
+}
+
+// ---- Shaders ----
+function compileShader(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+function makeProg(vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vs));
+  gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+
+const SOLID_VS = `#version 300 es
+precision highp float;
+precision highp int;
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec3 aNorm;
+layout(location=2) in vec4 aCol;
+uniform mat4 uProj, uView, uModel;
+uniform float uTime;
+uniform int uMode;
+uniform vec2 uCurrentXZ;
+out vec3 vWorldPos;
+out vec3 vNorm;
+out vec4 vCol;
+out float vLeafH;
+
+void main() {
+  vec4 wp = uModel * vec4(aPos, 1.0);
+  vLeafH = 0.0;
+  if (uMode == 4) {
+    // Organic freshwater pondweed / kelp sway (aCol.a stores height 0..1 from root to tip)
+    float h = clamp(aCol.a, 0.0, 1.0);
+    vLeafH = h;
+    float ph = wp.x * 0.62 + wp.z * 0.51;
+    float sway = h * h;
+    wp.x += (sin(uTime * 1.35 + ph) * 0.24 + uCurrentXZ.x * 0.55) * sway;
+    wp.z += (cos(uTime * 1.10 + ph * 1.3) * 0.20 + uCurrentXZ.y * 0.55) * sway;
+    vCol = vec4(aCol.rgb, 1.0);
+  } else if (uMode == 3) {
+    // Gentle lake surface ripples
+    float r = sin(wp.x * 0.55 + uTime * 1.7) * 0.055 + cos(wp.z * 0.65 - uTime * 1.35) * 0.045;
+    wp.y += r;
+    vCol = aCol;
+  } else {
+    vCol = aCol;
+  }
+  vWorldPos = wp.xyz;
+  vNorm = normalize(mat3(uModel) * aNorm);
+  gl_Position = uProj * uView * wp;
+}`;
+
+const SOLID_FS = `#version 300 es
+precision highp float;
+precision highp int;
+in vec3 vWorldPos;
+in vec3 vNorm;
+in vec4 vCol;
+in float vLeafH;
+uniform vec3 uCamPos;
+uniform vec3 uFogCol;
+uniform float uFogDensity;
+uniform float uTime;
+uniform vec3 uSpotPos;
+uniform vec3 uSpotDir;
+uniform float uLightLevel;
+uniform float uTurbidity;
+uniform float uSunStrength;
+uniform int uMode; // 0=solid, 1=lakebed, 2=emissive, 3=surface, 4=kelp, 5=glass dome, 6=volumetric beam/godray, 7=ROV CAD hull
+out vec4 fragColor;
+
+float hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float vnoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = hash21(i);
+  float b = hash21(i + vec2(1.0, 0.0));
+  float c = hash21(i + vec2(0.0, 1.0));
+  float d = hash21(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+float causticPattern(vec2 p, float t) {
+  vec2 p1 = p * 0.68 + vec2(t * 0.24, -t * 0.19);
+  vec2 p2 = p * 0.92 + vec2(-t * 0.21, t * 0.26);
+  float a = sin(p1.x * 2.1 + sin(p1.y * 1.9 + t * 1.1));
+  float b = cos(p2.y * 2.2 + cos(p2.x * 1.8 - t * 1.25));
+  float c = sin((p.x + p.y) * 1.15 - t * 0.85);
+  float w = max(0.0, 0.5 + 0.35 * a * b + 0.15 * c);
+  return pow(w, 3.6);
+}
+
+void main() {
+  vec3 N = normalize(vNorm);
+  if (!gl_FrontFacing) N = -N;
+  vec3 V = normalize(uCamPos - vWorldPos);
+  float dist = length(uCamPos - vWorldPos);
+  float depth = max(0.0, -vWorldPos.y);
+
+  // Exponential lake turbidity fog (realistic underwater visibility rolloff)
+  float fog = 1.0 - exp(-uFogDensity * dist * 1.08 - uFogDensity * dist * dist * 0.018);
+  fog = clamp(fog, 0.0, 0.985);
+
+  vec3 col = vCol.rgb;
+  float alpha = vCol.a;
+
+  // Mode 2: Emissive (Lumen R2 lens, training hoops, thruster plumes)
+  if (uMode == 2) {
+    vec3 em = col * (0.9 + 0.25 * uLightLevel);
+    fragColor = vec4(mix(em, uFogCol, fog * 0.62), alpha);
+    return;
+  }
+
+  // Mode 6: Volumetric Light (Lumen R2 headlight backscatter cone & sunlit god-rays)
+  if (uMode == 6) {
+    float edgeFade = pow(abs(dot(N, V)), 1.55);
+    float distFade = exp(-dist * (0.045 + 0.055 * uTurbidity));
+    float a = alpha * edgeFade * distFade;
+    fragColor = vec4(mix(col, uFogCol, fog * 0.35), clamp(a, 0.0, 0.55));
+    return;
+  }
+
+  // Beer-Lambert freshwater spectral attenuation (reds drop fast, green/teal penetrates)
+  vec3 waterAtten = vec3(
+    exp(-depth * (0.16 + 0.10 * uTurbidity)),
+    exp(-depth * (0.065 + 0.05 * uTurbidity)),
+    exp(-depth * (0.085 + 0.07 * uTurbidity))
+  );
+  vec3 sunDir = normalize(vec3(0.32, 0.90, 0.28));
+  float ndl = max(dot(N, sunDir), 0.0);
+  float hemi = 0.5 + 0.5 * N.y;
+
+  vec3 skyTint = mix(vec3(0.30, 0.56, 0.52), vec3(0.24, 0.34, 0.22), uTurbidity) * uSunStrength;
+  vec3 bedBounce = vec3(0.05, 0.09, 0.07);
+  vec3 amb = mix(bedBounce, skyTint, hemi) * (0.42 + 0.58 * waterAtten);
+  vec3 sunCol = vec3(0.86, 0.96, 0.90) * waterAtten * uSunStrength;
+
+  vec3 H = normalize(sunDir + V);
+  float specPow = (uMode == 7) ? 38.0 : (uMode == 5 ? 96.0 : 24.0);
+  float specStr = (uMode == 7) ? 0.52 : (uMode == 5 ? 1.15 : 0.22);
+  float spec = pow(max(dot(N, H), 0.0), specPow) * specStr;
+  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
+
+  // ROV Lumen R2 LED Spotlight (real 1500 lm warm-white/cool-daylight cone)
+  vec3 toFrag = vWorldPos - uSpotPos;
+  float sDist = length(toFrag);
+  vec3 sDir = toFrag / max(sDist, 0.001);
+  float spotAlign = dot(sDir, normalize(uSpotDir));
+  float spotCone = smoothstep(0.66, 0.955, spotAlign);
+  float spotExt = exp(-sDist * (0.09 + 0.16 * uTurbidity));
+  float spotAtten = spotExt / (1.0 + 0.055 * sDist + 0.022 * sDist * sDist);
+  float spotDiff = max(dot(N, -sDir), 0.0);
+  vec3 spotCol = vec3(0.95, 0.98, 0.92);
+  vec3 spotLight = spotCol * uLightLevel * spotCone * spotAtten * (0.20 + 1.55 * spotDiff) * 3.1;
+
+  // Mode 3: Underwater Lake Surface with realistic Snell's Window (~48.6 deg critical angle)
+  if (uMode == 3) {
+    vec2 wp = vWorldPos.xz;
+    float w1 = sin(wp.x * 1.15 + uTime * 2.1 + cos(wp.y * 0.85 - uTime * 1.4));
+    float w2 = cos(wp.y * 1.35 - uTime * 1.85 + sin(wp.x * 0.95 + uTime * 1.2));
+    vec3 wN = normalize(vec3(w1 * 0.14, -1.0, w2 * 0.14));
+    float cosTheta = max(dot(V, -wN), 0.0); // Looking up from below: V points downward toward cam -> -V points up
+    // Wait: V = normalize(uCamPos - vWorldPos). If cam is below surface (y<0), V.y < 0, so -V.y > 0.
+    float upCos = clamp(-dot(V, wN), 0.0, 1.0);
+    float snell = smoothstep(0.58, 0.74, upCos); // cos(48.6 deg) = 0.661
+    vec3 skyWindow = mix(vec3(0.45, 0.72, 0.68), vec3(0.92, 0.98, 0.95), pow(upCos, 2.2)) * (0.55 + 0.45 * uSunStrength);
+    float glint = pow(max(0.0, 0.5 + 0.5 * w1 * w2), 6.0) * snell * 0.65 * uSunStrength;
+    vec3 tirCol = uFogCol * 0.78 + vec3(0.02, 0.06, 0.06) * (0.5 + 0.5 * w1);
+    vec3 surfCol = mix(tirCol, skyWindow + vec3(glint), snell);
+    fragColor = vec4(mix(surfCol, uFogCol, fog * 0.75), mix(0.68, 0.82, snell));
+    return;
+  }
+
+  // Mode 5: Clear Cast-Acrylic Dome on Squid V8.8 nose
+  if (uMode == 5) {
+    vec3 glassRim = mix(vec3(0.42, 0.72, 0.74), vec3(0.88, 0.97, 1.0), fresnel);
+    vec3 litGlass = glassRim * (0.35 + 0.75 * fresnel) + vec3(0.95, 1.0, 1.0) * spec * 1.2;
+    float gAlpha = clamp(0.14 + 0.58 * fresnel + spec * 0.45, 0.12, 0.82);
+    fragColor = vec4(mix(litGlass, uFogCol, fog * 0.80), gAlpha);
+    return;
+  }
+
+  // Mode 1: Contoured Silty/Sandy Lakebed with procedural ripples, silt grain & sunlight caustics
+  if (uMode == 1) {
+    float sandRipple = sin(vWorldPos.x * 2.4 + vWorldPos.z * 0.9 + vnoise(vWorldPos.xz * 0.35) * 4.0);
+    float grain = vnoise(vWorldPos.xz * 2.6) * 0.65 + vnoise(vWorldPos.xz * 8.5) * 0.35;
+    float patchN = vnoise(vWorldPos.xz * 0.18);
+    vec3 siltCol = vec3(0.18, 0.21, 0.15);
+    vec3 sandCol = vec3(0.38, 0.35, 0.25);
+    vec3 gravelCol = vec3(0.28, 0.27, 0.23);
+    col = mix(siltCol, sandCol, smoothstep(0.25, 0.78, patchN));
+    col = mix(col, gravelCol, smoothstep(0.55, 0.92, grain) * 0.45);
+    col *= (0.86 + 0.14 * sandRipple) * (0.85 + 0.28 * grain);
+    float caust = causticPattern(vWorldPos.xz, uTime) * exp(-depth * (0.11 + 0.12 * uTurbidity)) * (1.0 - 0.65 * uTurbidity) * uSunStrength;
+    col += vec3(0.32, 0.50, 0.40) * caust * 0.58;
+  }
+
+  // Mode 4: Freshwater pondweed / lake kelp (subtle backlit leaf translucency)
+  if (uMode == 4) {
+    col = mix(col * 0.72, col * 1.18, vLeafH);
+    float trans = pow(max(dot(-sunDir, V), 0.0), 2.0) * 0.25 * uSunStrength;
+    col += vec3(0.14, 0.28, 0.10) * trans;
+  }
+
+  // Mode 7: Real Squid V8.8 CAD Hull (crisp wet-polymer rim + subtle sunlit caustics so stealth charcoal pops in 3D!)
+  vec3 caustHull = vec3(0.0);
+  if (uMode == 7) {
+    float topMask = smoothstep(0.02, 0.80, N.y);
+    float caust = causticPattern(vWorldPos.xz * 1.55, uTime) * exp(-depth * 0.10) * (1.0 - 0.62 * uTurbidity) * uSunStrength;
+    caustHull = vec3(0.22, 0.38, 0.34) * caust * topMask * 0.56;
+    // Soft fill light from camera direction so close-up CAD inspection never crushes matte black to pure zero
+    float camFill = max(dot(N, V), 0.0) * 0.26;
+    amb += vec3(0.16, 0.22, 0.21) * camFill + vec3(0.04, 0.06, 0.06);
+  }
+
+  vec3 rimCol = mix(vec3(0.42, 0.66, 0.60), vec3(0.55, 0.66, 0.58), uTurbidity);
+  float rimScale = (uMode == 7) ? 0.64 : 0.22;
+  vec3 lit = col * (amb + sunCol * ndl * 0.95) + caustHull + rimCol * (spec + fresnel * rimScale) + col * spotLight;
+  fragColor = vec4(mix(lit, uFogCol, fog), alpha);
+}`;
+
+const LINE_VS = `#version 300 es
+precision highp float;
+precision highp int;
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec4 aCol;
+uniform mat4 uProj, uView;
+uniform vec3 uCamPos;
+uniform vec3 uSpotPos;
+uniform vec3 uSpotDir;
+uniform float uLightLevel;
+uniform int uIsPoints;
+out vec4 vCol;
+out float vDist;
+out float vSpotBoost;
+void main() {
+  vCol = aCol;
+  vDist = length(uCamPos - aPos);
+  vSpotBoost = 0.0;
+  if (uIsPoints == 1 && uLightLevel > 0.01) {
+    vec3 tf = aPos - uSpotPos;
+    float sd = length(tf);
+    float align = dot(tf / max(sd, 0.001), normalize(uSpotDir));
+    float cone = smoothstep(0.70, 0.96, align);
+    vSpotBoost = cone * uLightLevel / (1.0 + 0.18 * sd + 0.04 * sd * sd);
+  }
+  gl_Position = uProj * uView * vec4(aPos, 1.0);
+  gl_PointSize = clamp((20.0 + 16.0 * vSpotBoost) / max(vDist, 0.8), 1.6, 7.5);
+}`;
+
+const LINE_FS = `#version 300 es
+precision highp float;
+precision highp int;
+in vec4 vCol;
+in float vDist;
+in float vSpotBoost;
+uniform vec3 uFogCol;
+uniform float uFogDensity;
+uniform int uIsPoints;
+out vec4 fragColor;
+void main() {
+  float radial = 1.0;
+  if (uIsPoints == 1) {
+    float d = length(gl_PointCoord - vec2(0.5));
+    if (d > 0.5) discard;
+    radial = smoothstep(0.5, 0.08, d);
+  }
+  float fog = clamp(1.0 - exp(-uFogDensity * vDist * 0.92), 0.0, 0.94);
+  vec3 c = vCol.rgb + vec3(0.45, 0.52, 0.42) * vSpotBoost * 0.85;
+  float a = clamp((vCol.a + vSpotBoost * 0.42) * radial * (1.0 - fog * 0.72), 0.0, 0.95);
+  fragColor = vec4(mix(c, uFogCol, fog * 0.55), a);
+}`;
+
+const solidProg = makeProg(SOLID_VS, SOLID_FS);
+const lineProg  = makeProg(LINE_VS, LINE_FS);
+
+// Cache uniform locations once!
+const SU = {
+  uProj: gl.getUniformLocation(solidProg, "uProj"),
+  uView: gl.getUniformLocation(solidProg, "uView"),
+  uModel: gl.getUniformLocation(solidProg, "uModel"),
+  uCamPos: gl.getUniformLocation(solidProg, "uCamPos"),
+  uFogCol: gl.getUniformLocation(solidProg, "uFogCol"),
+  uFogDensity: gl.getUniformLocation(solidProg, "uFogDensity"),
+  uTime: gl.getUniformLocation(solidProg, "uTime"),
+  uSpotPos: gl.getUniformLocation(solidProg, "uSpotPos"),
+  uSpotDir: gl.getUniformLocation(solidProg, "uSpotDir"),
+  uLightLevel: gl.getUniformLocation(solidProg, "uLightLevel"),
+  uTurbidity: gl.getUniformLocation(solidProg, "uTurbidity"),
+  uSunStrength: gl.getUniformLocation(solidProg, "uSunStrength"),
+  uCurrentXZ: gl.getUniformLocation(solidProg, "uCurrentXZ"),
+  uMode: gl.getUniformLocation(solidProg, "uMode"),
+};
+const LU = {
+  uProj: gl.getUniformLocation(lineProg, "uProj"),
+  uView: gl.getUniformLocation(lineProg, "uView"),
+  uCamPos: gl.getUniformLocation(lineProg, "uCamPos"),
+  uFogCol: gl.getUniformLocation(lineProg, "uFogCol"),
+  uFogDensity: gl.getUniformLocation(lineProg, "uFogDensity"),
+  uSpotPos: gl.getUniformLocation(lineProg, "uSpotPos"),
+  uSpotDir: gl.getUniformLocation(lineProg, "uSpotDir"),
+  uLightLevel: gl.getUniformLocation(lineProg, "uLightLevel"),
+  uIsPoints: gl.getUniformLocation(lineProg, "uIsPoints"),
+};
+
+function uploadInterleaved(floatArr) {
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  const vbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+  gl.bufferData(gl.ARRAY_BUFFER, floatArr, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 40, 0);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 40, 12);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 40, 24);
+  gl.bindVertexArray(null);
+  return { vao, vbo, count: floatArr.length / 10 };
+}
+
+// ---- Procedural Shaded Mesh Builder ----
+class MeshBuilder {
+  constructor() { this.verts = []; }
+  tri(p0, p1, p2, col, nOverride=null) {
+    const n = nOverride || norm3(cross3(sub3(p1, p0), sub3(p2, p0)));
+    for (const p of [p0, p1, p2]) {
+      this.verts.push(p[0], p[1], p[2], n[0], n[1], n[2], col[0], col[1], col[2], col[3]);
+    }
+  }
+  quad(p0, p1, p2, p3, col, smoothNorms=null, cols=null) {
+    const pts = [p0, p1, p2, p3];
+    const idx = [0,1,2, 0,2,3];
+    if (smoothNorms) {
+      for (const k of idx) {
+        const p = pts[k], n = smoothNorms[k], c = cols ? cols[k] : col;
+        this.verts.push(p[0],p[1],p[2], n[0],n[1],n[2], c[0],c[1],c[2],c[3]);
+      }
+    } else {
+      const n1 = norm3(cross3(sub3(p1, p0), sub3(p2, p0)));
+      const n2 = norm3(cross3(sub3(p2, p0), sub3(p3, p0)));
+      const triN = [n1, n1, n1, n2, n2, n2];
+      idx.forEach((k, j) => {
+        const p = pts[k], n = triN[j], c = cols ? cols[k] : col;
+        this.verts.push(p[0],p[1],p[2], n[0],n[1],n[2], c[0],c[1],c[2],c[3]);
+      });
+    }
+  }
+  // Cylinder along X axis (FRD)
+  addXCyl(x0, x1, r0, r1, yc, zc, segs, col, cap0=true, cap1=true, col1=null) {
+    const cEnd = col1 || col;
+    for (let i = 0; i < segs; i++) {
+      const a0 = 2*Math.PI*i/segs, a1 = 2*Math.PI*(i+1)/segs;
+      const c0=Math.cos(a0), s0=Math.sin(a0), c1=Math.cos(a1), s1=Math.sin(a1);
+      const p00 = [x0, yc + r0*c0, zc + r0*s0];
+      const p01 = [x0, yc + r0*c1, zc + r0*s1];
+      const p10 = [x1, yc + r1*c0, zc + r1*s0];
+      const p11 = [x1, yc + r1*c1, zc + r1*s1];
+      const slope = (r0 - r1) / Math.max(Math.abs(x1 - x0), 1e-4);
+      const n0 = norm3([slope, c0, s0]), n1 = norm3([slope, c1, s1]);
+      this.quad(p00, p10, p11, p01, col, [n0, n0, n1, n1], [col, cEnd, cEnd, col]);
+      if (cap0 && r0 > 1e-4) this.tri([x0, yc, zc], p01, p00, col, [-1,0,0]);
+      if (cap1 && r1 > 1e-4) this.tri([x1, yc, zc], p10, p11, cEnd, [1,0,0]);
+    }
+  }
+  // Vertical cylinder along WebGL Y (for wooden dock pilings, concrete piers, buoys, god-rays)
+  addYCyl(cx, cz, y0, y1, r0, r1, segs, col0, col1=null, cap0=false, cap1=false) {
+    const cTop = col1 || col0;
+    for (let i = 0; i < segs; i++) {
+      const a0 = 2*Math.PI*i/segs, a1 = 2*Math.PI*(i+1)/segs;
+      const c0=Math.cos(a0), s0=Math.sin(a0), c1=Math.cos(a1), s1=Math.sin(a1);
+      const p00 = [cx + r0*c0, y0, cz + r0*s0];
+      const p01 = [cx + r0*c1, y0, cz + r0*s1];
+      const p10 = [cx + r1*c0, y1, cz + r1*s0];
+      const p11 = [cx + r1*c1, y1, cz + r1*s1];
+      const slope = (r0 - r1) / Math.max(Math.abs(y1 - y0), 1e-4);
+      const n0 = norm3([c0, slope, s0]), n1 = norm3([c1, slope, s1]);
+      this.quad(p00, p01, p11, p10, col0, [n0, n1, n1, n0], [col0, col0, cTop, cTop]);
+      if (cap0 && r0 > 1e-4) this.tri([cx, y0, cz], p00, p01, col0, [0,-1,0]);
+      if (cap1 && r1 > 1e-4) this.tri([cx, y1, cz], p11, p10, cTop, [0,1,0]);
+    }
+  }
+  // Arbitrary oriented smooth cylinder between 3D points A and B (logs, intake pipes, slanted shafts)
+  addCylAB(pA, pB, r0, r1, segs, col0, col1=null, cap0=true, cap1=true) {
+    const c1 = col1 || col0;
+    const axis = sub3(pB, pA);
+    const len = Math.hypot(axis[0], axis[1], axis[2]);
+    if (len < 1e-5) return;
+    const T = scale3(axis, 1 / len);
+    const ref = Math.abs(T[1]) < 0.9 ? [0,1,0] : [1,0,0];
+    const U = norm3(cross3(T, ref));
+    const V = cross3(T, U);
+    for (let i = 0; i < segs; i++) {
+      const a0 = 2*Math.PI*i/segs, a1 = 2*Math.PI*(i+1)/segs;
+      const d0 = add3(scale3(U, Math.cos(a0)), scale3(V, Math.sin(a0)));
+      const d1 = add3(scale3(U, Math.cos(a1)), scale3(V, Math.sin(a1)));
+      const q00 = add3(pA, scale3(d0, r0)), q01 = add3(pA, scale3(d1, r0));
+      const q10 = add3(pB, scale3(d0, r1)), q11 = add3(pB, scale3(d1, r1));
+      this.quad(q00, q10, q11, q01, col0, [d0, d0, d1, d1], [col0, c1, c1, col0]);
+      if (cap0 && r0 > 1e-4) this.tri(pA, q01, q00, col0, scale3(T, -1));
+      if (cap1 && r1 > 1e-4) this.tri(pB, q10, q11, c1, T);
+    }
+  }
+  // Organic rounded boulder / rock ellipsoid with deterministic surface displacement
+  addBoulder(cx, cy, cz, rx, ry, rz, seed, colTop, colSide) {
+    const latN = 7, lonN = 10;
+    const deform = (nx, ny, nz) => {
+      const k = 1.0
+        + 0.16 * Math.sin(nx * 3.1 + seed) * Math.cos(nz * 2.8 - seed * 0.7)
+        + 0.10 * Math.cos((nx + ny) * 4.7 + seed * 1.9);
+      return [cx + nx * rx * k, cy + ny * ry * k, cz + nz * rz * k];
+    };
+    for (let j = 0; j < latN; j++) {
+      const t0 = -Math.PI*0.48 + (j / latN) * Math.PI * 0.96;
+      const t1 = -Math.PI*0.48 + ((j+1) / latN) * Math.PI * 0.96;
+      for (let i = 0; i < lonN; i++) {
+        const p0 = 2*Math.PI*i/lonN, p1 = 2*Math.PI*(i+1)/lonN;
+        const n00 = [Math.cos(t0)*Math.cos(p0), Math.sin(t0), Math.cos(t0)*Math.sin(p0)];
+        const n01 = [Math.cos(t0)*Math.cos(p1), Math.sin(t0), Math.cos(t0)*Math.sin(p1)];
+        const n10 = [Math.cos(t1)*Math.cos(p0), Math.sin(t1), Math.cos(t1)*Math.sin(p0)];
+        const n11 = [Math.cos(t1)*Math.cos(p1), Math.sin(t1), Math.cos(t1)*Math.sin(p1)];
+        const v00 = deform(...n00), v01 = deform(...n01), v10 = deform(...n10), v11 = deform(...n11);
+        const mixC = n => {
+          const m = Math.max(0, Math.min(1, n[1] * 0.9 + 0.2));
+          return [colSide[0]*(1-m)+colTop[0]*m, colSide[1]*(1-m)+colTop[1]*m, colSide[2]*(1-m)+colTop[2]*m, 1.0];
+        };
+        this.quad(v00, v01, v11, v10, colSide, [n00, n01, n11, n10], [mixC(n00), mixC(n01), mixC(n11), mixC(n10)]);
+      }
+    }
+  }
+  addBox(x0, x1, y0, y1, z0, z1, col) {
+    const v = [
+      [x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],
+      [x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]
+    ];
+    this.quad(v[0],v[3],v[2],v[1], col);
+    this.quad(v[4],v[5],v[6],v[7], col);
+    this.quad(v[1],v[2],v[6],v[5], col);
+    this.quad(v[0],v[4],v[7],v[3], col);
+    this.quad(v[2],v[3],v[7],v[6], col);
+    this.quad(v[0],v[1],v[5],v[4], col);
+  }
+  // 3D Torus facing North-South (WebGL Z) for realistic dive hoops
+  addTorusZ(cx, cy, cz, R, r, majSegs, minSegs, col) {
+    for (let i = 0; i < majSegs; i++) {
+      const u0 = 2*Math.PI*i/majSegs, u1 = 2*Math.PI*(i+1)/majSegs;
+      const cu0=Math.cos(u0), su0=Math.sin(u0), cu1=Math.cos(u1), su1=Math.sin(u1);
+      for (let j = 0; j < minSegs; j++) {
+        const v0 = 2*Math.PI*j/minSegs, v1 = 2*Math.PI*(j+1)/minSegs;
+        const pt = (cu, su, v) => {
+          const cv=Math.cos(v), sv=Math.sin(v);
+          const rad = R + r*cv;
+          return { p: [cx + rad*cu, cy + rad*su, cz + r*sv], n: [cv*cu, cv*su, sv] };
+        };
+        const a=pt(cu0,su0,v0), b=pt(cu1,su1,v0), c=pt(cu1,su1,v1), d=pt(cu0,su0,v1);
+        this.quad(a.p, b.p, c.p, d.p, col, [a.n, b.n, c.n, d.n]);
+      }
+    }
+  }
+  upload() { return uploadInterleaved(new Float32Array(this.verts)); }
+}
+
+// =============================================================================
+// 3. REAL SQUID V8.8 CAD MESH LOADER + EXACT PROPELLERS & HEADLIGHT CONE
+// =============================================================================
+// Exact Squid V8.8 CAD FRD coordinates (relative to CG [-0.1508, 0, +0.0116] m)
+// Kort shroud throat X spans [-0.115, +0.015] -> props seated flush at X = -0.068 m!
+const tPosFRD = [
+  [-0.068, -0.0933, -0.105], // T1_UR
+  [-0.068, +0.0933, -0.105], // T2_UL
+  [-0.068, +0.0933, +0.082], // T3_LL
+  [-0.068, -0.0933, +0.082], // T4_LR
+];
+const LUMEN_FRD = [+0.296, 0.0, -0.095];
+const FPV_EYE_FRD = [+0.370, 0.0, -0.012];
+const TAIL_ATTACH_FRD = [-0.578, 0.0, -0.0116];
+const DORSAL_ATTACH_FRD = [-0.318, 0.0, -0.110];
+
+function buildFallbackAndSharedRovMeshes() {
+  // Compact V8.8-proportioned fallback shown only for ~100ms while /mesh/squid_v88_cad.bin streams in
+  const solid = new MeshBuilder();
+  const C_HULL = [0.16, 0.18, 0.21, 1.0];
+  solid.addXCyl(-0.18, +0.33, 0.058, 0.058, 0, -0.012, 20, [0.24, 0.27, 0.31, 1.0]);
+  solid.addXCyl(+0.328, +0.340, 0.061, 0.061, 0, -0.012, 20, [0.92, 0.42, 0.11, 1.0]);
+  solid.addXCyl(-0.545, -0.18, 0.012, 0.072, 0, -0.012, 18, C_HULL);
+  for (const tp of tPosFRD) {
+    solid.addXCyl(tp[0]-0.058, tp[0]+0.058, 0.066, 0.066, tp[1], tp[2], 18, C_HULL, false, false);
+  }
+  const lens = new MeshBuilder();
+  lens.addXCyl(LUMEN_FRD[0]-0.005, LUMEN_FRD[0]+0.006, 0.018, 0.018, LUMEN_FRD[1], LUMEN_FRD[2], 14, [0.55, 0.90, 1.0, 1.0]);
+
+  const glass = new MeshBuilder();
+  // Hemisphere dome centered at +0.369
+  const segs = 18, rings = 8, xc = 0.369, r = 0.056, zc = -0.012;
+  for (let j = 0; j < rings; j++) {
+    const p0 = (j / rings) * (Math.PI * 0.5), p1 = ((j + 1) / rings) * (Math.PI * 0.5);
+    const x0 = xc + r * Math.sin(p0), r0 = r * Math.cos(p0);
+    const x1 = xc + r * Math.sin(p1), r1 = r * Math.cos(p1);
+    for (let i = 0; i < segs; i++) {
+      const a0 = 2*Math.PI*i/segs, a1 = 2*Math.PI*(i+1)/segs;
+      const c0=Math.cos(a0), s0=Math.sin(a0), c1=Math.cos(a1), s1=Math.sin(a1);
+      glass.quad(
+        [x0,r0*c0,zc+r0*s0], [x1,r1*c0,zc+r1*s0], [x1,r1*c1,zc+r1*s1], [x0,r0*c1,zc+r0*s1],
+        [0.75,0.92,0.98,0.28],
+        [norm3([Math.sin(p0),c0*Math.cos(p0),s0*Math.cos(p0)]),
+         norm3([Math.sin(p1),c0*Math.cos(p1),s0*Math.cos(p1)]),
+         norm3([Math.sin(p1),c1*Math.cos(p1),s1*Math.cos(p1)]),
+         norm3([Math.sin(p0),c1*Math.cos(p0),s1*Math.cos(p0)])]
+      );
+    }
+  }
+
+  // Smooth volumetric Lumen R2 headlight backscatter cone (origin at exact CAD lens!)
+  const beam = new MeshBuilder();
+  beam.addXCyl(LUMEN_FRD[0] + 0.01, LUMEN_FRD[0] + 7.2, 0.020, 1.50, LUMEN_FRD[1], LUMEN_FRD[2], 24,
+    [0.82, 0.94, 0.86, 0.11], false, false, [0.40, 0.62, 0.52, 0.0]);
+
+  // Authentic 3-blade Kaplan-profile shrouded thruster propeller (102mm dia seated cleanly inside Kort duct!)
+  const prop = new MeshBuilder();
+  const C_HUB = [0.28, 0.31, 0.35, 1.0];
+  const C_BLADE = [0.76, 0.79, 0.82, 1.0];
+  prop.addXCyl(-0.012, +0.012, 0.023, 0.021, 0, 0, 12, C_HUB);
+  for (let b = 0; b < 3; b++) {
+    const a = b * (2 * Math.PI / 3);
+    const c1 = Math.cos(a + 0.42), s1 = Math.sin(a + 0.42);
+    const c2 = Math.cos(a - 0.18), s2 = Math.sin(a - 0.18);
+    const cm = Math.cos(a + 0.12), sm = Math.sin(a + 0.12);
+    const rRoot = 0.022, rMid = 0.037, rTip = 0.051;
+    const pR1 = [0.006, rRoot*c2, rRoot*s2];
+    const pR2 = [-0.006, rRoot*c1, rRoot*s1];
+    const pM1 = [0.012, rMid*c2, rMid*s2];
+    const pM2 = [-0.011, rMid*c1, rMid*s1];
+    const pT1 = [0.009, rTip*cm, rTip*sm];
+    const pT2 = [-0.009, rTip*c1, rTip*s1];
+    prop.quad(pR1, pM1, pM2, pR2, C_BLADE);
+    prop.quad(pM1, pT1, pT2, pM2, C_BLADE);
+  }
+
+  // Soft thruster wash plume cone along -X (fades to zero alpha at tail)
+  const plume = new MeshBuilder();
+  plume.addXCyl(-1.0, 0.0, 0.012, 0.052, 0, 0, 14, [0.55, 0.82, 0.78, 0.0], false, false, [0.75, 0.94, 0.90, 0.28]);
+
+  return {
+    hull: solid.upload(),
+    lens: lens.upload(),
+    glass: glass.upload(),
+    beam: beam.upload(),
+    prop: prop.upload(),
+    plume: plume.upload(),
+    isRealCad: false,
+    cadTris: 0,
+  };
+}
+
+const squidMesh = buildFallbackAndSharedRovMeshes();
+window.__SQUID_CAD_LOADED__ = false;
+
+async function loadRealCadMesh() {
+  const bCad = document.getElementById("b-cad");
+  try {
+    const resp = await fetch("/mesh/squid_v88_cad.bin", { cache: "no-store" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const buf = await resp.arrayBuffer();
+    const dv = new DataView(buf);
+    const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
+    if (magic !== "SQ3D") throw new Error(`Bad magic ${magic}`);
+    const nOp = dv.getUint32(4, true);
+    const nLn = dv.getUint32(8, true);
+    const nGl = dv.getUint32(12, true);
+    let off = 16;
+    const opArr = new Float32Array(buf, off, nOp * 10); off += nOp * 40;
+    const lnArr = new Float32Array(buf, off, nLn * 10); off += nLn * 40;
+    const glArr = new Float32Array(buf, off, nGl * 10);
+
+    squidMesh.hull = uploadInterleaved(opArr);
+    if (nLn > 0) squidMesh.lens = uploadInterleaved(lnArr);
+    if (nGl > 0) squidMesh.glass = uploadInterleaved(glArr);
+    squidMesh.isRealCad = true;
+    squidMesh.cadTris = Math.round((nOp + nLn + nGl) / 3);
+    window.__SQUID_CAD_LOADED__ = true;
+    window.__SQUID_CAD_TRIS__ = squidMesh.cadTris;
+    bCad.textContent = `CAD · ${(squidMesh.cadTris/1000).toFixed(1)}k TRIS`;
+    bCad.className = "badge ok";
+  } catch (err) {
+    console.warn("Real CAD mesh load fell back to procedural mesh:", err);
+    bCad.textContent = "CAD FALLBACK";
+    bCad.className = "badge warn";
+  }
+}
+loadRealCadMesh();
+
+// =============================================================================
+// 4. REALISTIC FRESHWATER LAKE ENVIRONMENT (BED, DOCK, PIER, LOGS, KELP, HOOPS)
+// =============================================================================
+const HOOPS = [
+  { pos: [8.0,   0.0,  4.5], r: 1.45, col: [0.95, 0.44, 0.12, 0.92] },
+  { pos: [17.0,  4.0,  8.5], r: 1.50, col: [0.22, 0.80, 0.62, 0.92] },
+  { pos: [26.0, -2.0, 12.0], r: 1.60, col: [0.96, 0.72, 0.16, 0.92] },
+  { pos: [16.0,-11.0,  6.5], r: 1.50, col: [0.92, 0.48, 0.18, 0.92] },
+];
+
+function buildLakeEnvironment() {
+  // 1. Contoured 72x72 Silty/Sandy Lakebed with smooth analytical normals
+  const bed = new MeshBuilder();
+  const N = 72, span = 144;
+  const eps = 0.45;
+  const bedNorm = (x, z) => {
+    const hL = lakebedHeightGL(x - eps, z), hR = lakebedHeightGL(x + eps, z);
+    const hD = lakebedHeightGL(x, z - eps), hU = lakebedHeightGL(x, z + eps);
+    return norm3([hL - hR, 2.0 * eps, hD - hU]);
+  };
+  const bedBaseCol = [0.28, 0.30, 0.22, 1.0];
+  for (let ix = 0; ix < N; ix++) {
+    for (let iz = 0; iz < N; iz++) {
+      const x0 = -span/2 + (ix/N)*span, x1 = -span/2 + ((ix+1)/N)*span;
+      const z0 = -span/2 + (iz/N)*span, z1 = -span/2 + ((iz+1)/N)*span;
+      const p00=[x0, lakebedHeightGL(x0,z0), z0], p10=[x1, lakebedHeightGL(x1,z0), z0];
+      const p11=[x1, lakebedHeightGL(x1,z1), z1], p01=[x0, lakebedHeightGL(x0,z1), z1];
+      bed.quad(p00, p01, p11, p10, bedBaseCol, [bedNorm(x0,z0), bedNorm(x0,z1), bedNorm(x1,z1), bedNorm(x1,z0)]);
+    }
+  }
+
+  // 2. Realistic Freshwater Lake Structures & Natural Features
+  const props = new MeshBuilder();
+
+  // 2a. Wooden Boat Launch Dock on Port-Aft side of spawn (gx: -5.8..-2.2, gz: -2.2..+7.5)
+  const C_WOOD_DRY = [0.46, 0.35, 0.23, 1.0];
+  const C_WOOD_WET = [0.24, 0.22, 0.16, 1.0];
+  const C_WOOD_ALGAE = [0.20, 0.29, 0.16, 1.0];
+  const dockPilings = [
+    [-5.4, -1.8], [-2.5, -1.8],
+    [-5.4,  1.2], [-2.5,  1.2],
+    [-5.4,  4.2], [-2.5,  4.2],
+    [-5.4,  7.2], [-2.5,  7.2],
+  ];
+  for (const [px, pz] of dockPilings) {
+    const by = lakebedHeightGL(px, pz) - 0.5;
+    // Submerged weathered timber piling with algae collar near waterline
+    props.addYCyl(px, pz, by, -2.2, 0.16, 0.15, 12, C_WOOD_WET, C_WOOD_WET, false, false);
+    props.addYCyl(px, pz, -2.2, 0.05, 0.155, 0.155, 12, C_WOOD_WET, C_WOOD_ALGAE, false, false);
+    props.addYCyl(px, pz, 0.05, 1.05, 0.15, 0.145, 12, C_WOOD_DRY, C_WOOD_DRY, false, true);
+  }
+  // Cross-beams & deck planks above waterline
+  props.addBox(-5.6, -2.3, 0.28, 0.44, -2.1, 7.6, C_WOOD_WET);
+  for (let z = -2.1; z <= 7.4; z += 0.34) {
+    props.addBox(-5.75, -2.15, 0.44, 0.52, z, z + 0.27, C_WOOD_DRY);
+  }
+  // Submerged cross-bracing timbers between dock pilings for cool underwater geometry!
+  props.addCylAB([-5.4, -3.6, -1.8], [-2.5, -1.4, -1.8], 0.065, 0.065, 8, C_WOOD_ALGAE);
+  props.addCylAB([-2.5, -3.6, -1.8], [-5.4, -1.4, -1.8], 0.065, 0.065, 8, C_WOOD_ALGAE);
+  props.addCylAB([-2.5, -3.2, -1.8], [-2.5, -1.2,  1.2], 0.065, 0.065, 8, C_WOOD_ALGAE);
+
+  // 2b. Submerged Concrete Dam/Bridge Inspection Pier (N=12.5, E=+5.6 -> gx=+5.6, gz=-12.5)
+  const pierX = 5.6, pierZ = -12.5;
+  const pierBed = lakebedHeightGL(pierX, pierZ) - 0.6;
+  const C_CONC_DARK = [0.30, 0.33, 0.29, 1.0];
+  const C_CONC_LIGHT = [0.46, 0.48, 0.44, 1.0];
+  // Footing pad + octagonal concrete column rising to -1.2m
+  props.addYCyl(pierX, pierZ, pierBed, pierBed + 1.6, 1.45, 1.25, 8, C_CONC_DARK, C_CONC_DARK, false, true);
+  props.addYCyl(pierX, pierZ, pierBed + 1.6, -1.2, 0.92, 0.86, 8, C_CONC_DARK, C_CONC_LIGHT, false, true);
+  // Painted orange/white 1m depth staff ticks mounted along the West face of the pier
+  for (let d = 2; d <= 14; d++) {
+    const col = (d % 2 === 0) ? [0.92, 0.44, 0.12, 1.0] : [0.86, 0.88, 0.86, 1.0];
+    props.addBox(pierX - 0.94, pierX - 0.82, -d - 0.95, -d, pierZ - 0.14, pierZ + 0.14, col);
+  }
+  // Rusted steel inspection flange + zinc anode plate bolted at 6.5m depth on pier
+  props.addCylAB([pierX - 0.85, -6.5, pierZ], [pierX - 1.25, -6.5, pierZ], 0.34, 0.34, 14, [0.48, 0.28, 0.16, 1.0]);
+  props.addCylAB([pierX - 1.25, -6.5, pierZ], [pierX - 1.38, -6.5, pierZ], 0.22, 0.22, 14, [0.68, 0.72, 0.75, 1.0]);
+
+  // 2c. Submerged Reservoir Intake Culvert Pipe (N=19m -> gz=-19m, running East-West)
+  const pipeZ = -19.0;
+  for (let x = -16; x < 14; x += 4.0) {
+    const yA = lakebedHeightGL(x, pipeZ) + 0.58;
+    const yB = lakebedHeightGL(x + 4.0, pipeZ) + 0.58;
+    props.addCylAB([x, yA, pipeZ], [x + 4.0, yB, pipeZ], 0.52, 0.52, 14, [0.44, 0.36, 0.28, 1.0], [0.40, 0.34, 0.27, 1.0], false, false);
+    // Flanged pipe collar + concrete saddle block
+    props.addCylAB([x - 0.10, yA, pipeZ], [x + 0.10, yA, pipeZ], 0.62, 0.62, 14, [0.34, 0.30, 0.26, 1.0]);
+    props.addBox(x - 0.30, x + 0.30, yA - 0.85, yA - 0.35, pipeZ - 0.72, pipeZ + 0.72, C_CONC_DARK);
+  }
+  // Concrete intake bellmouth box at x = +14
+  const bellY = lakebedHeightGL(14.5, pipeZ);
+  props.addBox(13.8, 15.6, bellY - 0.3, bellY + 1.55, pipeZ - 1.1, pipeZ + 1.1, C_CONC_LIGHT);
+  props.addBox(15.5, 15.72, bellY + 0.1, bellY + 1.2, pipeZ - 0.72, pipeZ + 0.72, [0.06, 0.08, 0.08, 1.0]);
+
+  // 2d. Submerged Fallen Tree Logs (authentic freshwater lake structure!)
+  const logs = [
+    { a: [-3.5, -7.8], b: [1.8, -9.6], r0: 0.24, r1: 0.13 },
+    { a: [-11.5, -13.0], b: [-6.8, -16.2], r0: 0.28, r1: 0.16 },
+    { a: [8.5, -6.2], b: [13.2, -8.8], r0: 0.22, r1: 0.12 },
+    { a: [-8.0, 2.5], b: [-4.0, -0.5], r0: 0.20, r1: 0.11 },
+    { a: [2.0, -24.5], b: [8.2, -26.8], r0: 0.26, r1: 0.14 },
+  ];
+  const C_BARK = [0.27, 0.22, 0.16, 1.0];
+  const C_BARK_MOSS = [0.24, 0.28, 0.17, 1.0];
+  for (const lg of logs) {
+    const yA = lakebedHeightGL(lg.a[0], lg.a[1]) + lg.r0 * 0.55;
+    const yB = lakebedHeightGL(lg.b[0], lg.b[1]) + lg.r1 * 0.65;
+    props.addCylAB([lg.a[0], yA, lg.a[1]], [lg.b[0], yB, lg.b[1]], lg.r0, lg.r1, 10, C_BARK, C_BARK_MOSS);
+    // Broken branch stub
+    const mx = 0.55*lg.a[0] + 0.45*lg.b[0], mz = 0.55*lg.a[1] + 0.45*lg.b[1];
+    const my = 0.55*yA + 0.45*yB;
+    props.addCylAB([mx, my, mz], [mx + 0.55, my + 0.85, mz - 0.45], lg.r1 * 0.55, 0.03, 7, C_BARK_MOSS);
+  }
+
+  // 2e. 40 Organic Rounded Mossy Lake Boulders & Cobble Clusters
+  const C_ROCK_TOP = [0.25, 0.31, 0.20, 1.0];
+  const C_ROCK_SIDE = [0.24, 0.25, 0.23, 1.0];
+  for (let i = 0; i < 40; i++) {
+    const ang = i * 2.39996;
+    const rad = 3.8 + i * 0.92;
+    const gx = Math.cos(ang) * rad;
+    const gz = -Math.sin(ang) * rad - 8.5;
+    const rx = 0.42 + (i % 5) * 0.28;
+    const ry = 0.28 + (i % 4) * 0.22;
+    const rz = 0.38 + ((i + 2) % 5) * 0.25;
+    const by = lakebedHeightGL(gx, gz) + ry * 0.22;
+    props.addBoulder(gx, by, gz, rx, ry, rz, i * 1.37, C_ROCK_TOP, C_ROCK_SIDE);
+  }
+
+  // 2f. Subtle Shoreline Depth Reference Stakes (weathered wood/orange cap buoys at perimeter)
+  const markerLocs = [[12, -10], [24, -10], [24, 10], [8, 12]];
+  for (const [pn, pe] of markerLocs) {
+    const [gx, , gz] = nedToGL([pn, pe, 0]);
+    const by = lakebedHeightGL(gx, gz);
+    // Anchor block + thin mooring line + floating spar buoy
+    props.addBox(gx-0.25, gx+0.25, by-0.1, by+0.28, gz-0.25, gz+0.25, C_CONC_DARK);
+    props.addYCyl(gx, gz, by + 0.25, -0.35, 0.014, 0.014, 6, [0.35, 0.38, 0.34, 1.0]);
+    props.addYCyl(gx, gz, -0.35, 0.32, 0.14, 0.13, 10, [0.92, 0.92, 0.90, 1.0], [0.92, 0.42, 0.11, 1.0], true, true);
+  }
+
+  // 3. Swaying Freshwater Pondweed / Kelp Clusters (uMode == 4, vertex alpha = normalized height 0..1!)
+  const kelp = new MeshBuilder();
+  const C_KELP_BASE = [0.14, 0.24, 0.11];
+  const C_KELP_TIP  = [0.24, 0.42, 0.17];
+  for (let i = 0; i < 60; i++) {
+    const ang = i * 2.39996 + 0.85;
+    const rad = 2.8 + (i * 0.58);
+    const cx = Math.cos(ang) * rad - 1.5;
+    const cz = -Math.sin(ang) * rad - 6.5;
+    const baseY = lakebedHeightGL(cx, cz) - 0.05;
+    const nBlades = 3 + (i % 3);
+    for (let b = 0; b < nBlades; b++) {
+      const ba = b * (Math.PI * 2 / nBlades) + i * 0.7;
+      const bx = cx + Math.cos(ba) * 0.22;
+      const bz = cz + Math.sin(ba) * 0.22;
+      const hTot = 1.6 + ((i * 7 + b * 3) % 9) * 0.34;
+      const wBase = 0.085 + (b % 2) * 0.03;
+      const dirX = Math.cos(ba + 0.4), dirZ = Math.sin(ba + 0.4);
+      const normBlade = [-dirZ, 0.18, dirX];
+      const segs = 5;
+      for (let s = 0; s < segs; s++) {
+        const f0 = s / segs, f1 = (s + 1) / segs;
+        const y0 = baseY + f0 * hTot, y1 = baseY + f1 * hTot;
+        const w0 = wBase * (1.0 - 0.65 * f0), w1 = wBase * (1.0 - 0.65 * f1);
+        const curl0 = Math.sin(f0 * 3.1 + b) * 0.12;
+        const curl1 = Math.sin(f1 * 3.1 + b) * 0.12;
+        const p00 = [bx - dirX*w0 + curl0, y0, bz - dirZ*w0];
+        const p01 = [bx + dirX*w0 + curl0, y0, bz + dirZ*w0];
+        const p10 = [bx - dirX*w1 + curl1, y1, bz - dirZ*w1];
+        const p11 = [bx + dirX*w1 + curl1, y1, bz + dirZ*w1];
+        const c0 = [
+          C_KELP_BASE[0]*(1-f0)+C_KELP_TIP[0]*f0,
+          C_KELP_BASE[1]*(1-f0)+C_KELP_TIP[1]*f0,
+          C_KELP_BASE[2]*(1-f0)+C_KELP_TIP[2]*f0,
+          f0 // height encoded in alpha for GLSL quadratic sway!
+        ];
+        const c1 = [
+          C_KELP_BASE[0]*(1-f1)+C_KELP_TIP[0]*f1,
+          C_KELP_BASE[1]*(1-f1)+C_KELP_TIP[1]*f1,
+          C_KELP_BASE[2]*(1-f1)+C_KELP_TIP[2]*f1,
+          f1
+        ];
+        kelp.quad(p00, p01, p11, p10, c0, [normBlade, normBlade, normBlade, normBlade], [c0, c0, c1, c1]);
+      }
+    }
+  }
+
+  // 4. Bobbing Surface Tether Tender Buoy (drawn with dynamic wave-bob model matrix at (0,0,0)!)
+  const buoy = new MeshBuilder();
+  buoy.addYCyl(0, 0, -0.34, -0.05, 0.08, 0.24, 16, [0.22, 0.24, 0.26, 1.0], [0.90, 0.90, 0.88, 1.0], true, false);
+  buoy.addYCyl(0, 0, -0.05, 0.16, 0.26, 0.24, 16, [0.92, 0.92, 0.90, 1.0], [0.95, 0.42, 0.10, 1.0], false, true);
+  buoy.addYCyl(0, 0, 0.16, 0.52, 0.05, 0.04, 10, [0.95, 0.42, 0.10, 1.0], [0.95, 0.42, 0.10, 1.0], false, true);
+
+  // 5. Realistic 3D Tubular Training Dive Hoops + Sinker Anchors (toggleable!)
+  const hoops = new MeshBuilder();
+  const hoopAnchors = new MeshBuilder();
+  for (const hp of HOOPS) {
+    const [cx, cy, cz] = nedToGL(hp.pos);
+    hoops.addTorusZ(cx, cy, cz, hp.r, 0.055, 32, 10, hp.col);
+    const by = lakebedHeightGL(cx, cz);
+    hoopAnchors.addYCyl(cx, cz, by, cy - hp.r, 0.012, 0.012, 6, [0.45, 0.48, 0.44, 1.0]);
+    hoopAnchors.addBox(cx-0.22, cx+0.22, by-0.08, by+0.22, cz-0.22, cz+0.22, C_CONC_DARK);
+  }
+
+  // 6. Volumetric Sunlight God-Ray Shafts angling down from water surface
+  const godrays = new MeshBuilder();
+  for (let i = 0; i < 14; i++) {
+    const ang = i * 2.399 + 0.3;
+    const rad = 3.5 + i * 1.9;
+    const tx = Math.cos(ang) * rad;
+    const tz = -Math.sin(ang) * rad - 8.0;
+    const len = 8.5 + (i % 4) * 2.2;
+    const pTop = [tx, -0.08, tz];
+    const pBot = [tx - len * 0.30, -len, tz - len * 0.25];
+    godrays.addCylAB(pTop, pBot, 0.55 + (i % 3)*0.28, 1.45 + (i % 3)*0.45, 12,
+      [0.68, 0.90, 0.80, 0.11], [0.25, 0.48, 0.42, 0.0], false, false);
+  }
+
+  // 7. Subdivided Rippled Lake Water Surface (y = 0)
+  const surf = new MeshBuilder();
+  const sN = 36, sSpan = 140;
+  for (let ix = 0; ix < sN; ix++) {
+    for (let iz = 0; iz < sN; iz++) {
+      const x0 = -sSpan/2 + (ix/sN)*sSpan, x1 = -sSpan/2 + ((ix+1)/sN)*sSpan;
+      const z0 = -sSpan/2 + (iz/sN)*sSpan, z1 = -sSpan/2 + ((iz+1)/sN)*sSpan;
+      surf.quad([x0,0,z0], [x1,0,z0], [x1,0,z1], [x0,0,z1], [0.3,0.65,0.6,0.55], [[0,-1,0],[0,-1,0],[0,-1,0],[0,-1,0]]);
+    }
+  }
+
+  return {
+    seabed: bed.upload(),
+    props: props.upload(),
+    kelp: kelp.upload(),
+    buoy: buoy.upload(),
+    hoops: hoops.upload(),
+    hoopAnchors: hoopAnchors.upload(),
+    godrays: godrays.upload(),
+    surface: surf.upload(),
+  };
+}
+
+const envMesh = buildLakeEnvironment();
+
+// =============================================================================
+// 5. SILKY SMOOTH CATMULL-ROM + BISHOP PARALLEL-TRANSPORT 3D TETHER TUBE
+// =============================================================================
+const tethVao = gl.createVertexArray();
+const tethVbo = gl.createBuffer();
+gl.bindVertexArray(tethVao);
+gl.bindBuffer(gl.ARRAY_BUFFER, tethVbo);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 40, 0);
+gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 40, 12);
+gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 40, 24);
+gl.bindVertexArray(null);
+
+const TETH_SIDES = 8;
+const TETH_SUBDIV = 4; // 50 segments * 4 = 200 smooth curved segments!
+let tethFloatBuf = new Float32Array(260 * TETH_SIDES * 6 * 10);
+
+function catmullRomSample(p0, p1, p2, p3, t) {
+  const t2 = t * t, t3 = t2 * t;
+  return [
+    0.5 * ((2*p1[0]) + (-p0[0]+p2[0])*t + (2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2 + (-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+    0.5 * ((2*p1[1]) + (-p0[1]+p2[1])*t + (2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2 + (-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3),
+    0.5 * ((2*p1[2]) + (-p0[2]+p2[2])*t + (2*p0[2]-5*p1[2]+4*p2[2]-p3[2])*t2 + (-p0[2]+3*p1[2]-3*p2[2]+p3[2])*t3),
+  ];
+}
+
+function drawSmoothTether3D(nodesNed, tensionN, anchorGL, rovAttachGL) {
+  if (!nodesNed || nodesNed.length < 2) return;
+  const rawAll = nodesNed.map(nedToGL);
+  rawAll[0] = anchorGL;
+  rawAll[rawAll.length - 1] = rovAttachGL;
+
+  // Deduplicate ultra-close bunched slack nodes so spline tangents never spike!
+  let ctrl = [rawAll[0]];
+  for (let i = 1; i < rawAll.length - 1; i++) {
+    const prev = ctrl[ctrl.length - 1];
+    const p = rawAll[i];
+    if (Math.hypot(p[0]-prev[0], p[1]-prev[1], p[2]-prev[2]) > 0.06) {
+      ctrl.push([p[0], p[1], p[2]]);
+    }
+  }
+  ctrl.push(rawAll[rawAll.length - 1]);
+
+  // 4-pass Laplacian flexural smoothing (pins anchor & ROV tailboom, eliminates any slack kink/elbow!)
+  for (let pass = 0; pass < 4; pass++) {
+    const next = ctrl.map(p => [p[0], p[1], p[2]]);
+    for (let i = 1; i < ctrl.length - 1; i++) {
+      const a = ctrl[i - 1], b = ctrl[i], c = ctrl[i + 1];
+      next[i][0] = 0.25 * a[0] + 0.50 * b[0] + 0.25 * c[0];
+      next[i][1] = Math.min(-0.04, 0.25 * a[1] + 0.50 * b[1] + 0.25 * c[1]);
+      next[i][2] = 0.25 * a[2] + 0.50 * b[2] + 0.25 * c[2];
+    }
+    ctrl = next;
+  }
+
+  // 1. Subdivide with smooth Catmull-Rom cubic spline
+  const pts = [];
+  const nRaw = ctrl.length;
+  for (let i = 0; i < nRaw - 1; i++) {
+    const p0 = ctrl[Math.max(0, i - 1)];
+    const p1 = ctrl[i];
+    const p2 = ctrl[i + 1];
+    const p3 = ctrl[Math.min(nRaw - 1, i + 2)];
+    for (let s = 0; s < TETH_SUBDIV; s++) {
+      pts.push(catmullRomSample(p0, p1, p2, p3, s / TETH_SUBDIV));
+    }
+  }
+  pts.push(ctrl[nRaw - 1]);
+
+  const nPts = pts.length;
+  const neededFloats = (nPts - 1) * TETH_SIDES * 6 * 10;
+  if (tethFloatBuf.length < neededFloats) tethFloatBuf = new Float32Array(neededFloats);
+
+  // 2. Twist-free Bishop parallel-transport frames along spline
+  const tangents = new Array(nPts);
+  for (let i = 0; i < nPts; i++) {
+    const a = pts[Math.max(0, i - 1)];
+    const b = pts[Math.min(nPts - 1, i + 1)];
+    tangents[i] = norm3(sub3(b, a));
+  }
+  const framesN = new Array(nPts);
+  const framesB = new Array(nPts);
+  const t0 = tangents[0];
+  const initRef = Math.abs(t0[1]) < 0.88 ? [0, 1, 0] : [1, 0, 0];
+  framesN[0] = norm3(cross3(t0, initRef));
+  framesB[0] = cross3(t0, framesN[0]);
+  for (let i = 1; i < nPts; i++) {
+    const ti = tangents[i];
+    const prevN = framesN[i - 1];
+    // Parallel transport: remove component along new tangent and renormalize
+    const d = dot3(prevN, ti);
+    let nx = prevN[0] - d * ti[0];
+    let ny = prevN[1] - d * ti[1];
+    let nz = prevN[2] - d * ti[2];
+    const nl = Math.hypot(nx, ny, nz);
+    const ni = nl > 1e-6 ? [nx / nl, ny / nl, nz / nl] : norm3(cross3(ti, Math.abs(ti[1]) < 0.88 ? [0,1,0] : [1,0,0]));
+    framesN[i] = ni;
+    framesB[i] = cross3(ti, ni);
+  }
+
+  // 3. Extrude smooth-normal 8-sided cylindrical yellow Fathom subsea cable
+  const tensFrac = Math.min(1.0, Math.max(0.0, (tensionN - 20.0) / 110.0));
+  const cr = 0.96;
+  const cg = 0.80 - 0.42 * tensFrac;
+  const cb = 0.14 - 0.06 * tensFrac;
+  const radius = 0.015; // Realistic sleek 30mm visual dia (crisp at 2-15m without looking chunky)
+
+  const cosA = [], sinA = [];
+  for (let k = 0; k < TETH_SIDES; k++) {
+    const ang = (2 * Math.PI * k) / TETH_SIDES;
+    cosA.push(Math.cos(ang)); sinA.push(Math.sin(ang));
+  }
+
+  let ptr = 0;
+  const writeV = (px, py, pz, nx, ny, nz) => {
+    tethFloatBuf[ptr++] = px; tethFloatBuf[ptr++] = py; tethFloatBuf[ptr++] = pz;
+    tethFloatBuf[ptr++] = nx; tethFloatBuf[ptr++] = ny; tethFloatBuf[ptr++] = nz;
+    tethFloatBuf[ptr++] = cr; tethFloatBuf[ptr++] = cg; tethFloatBuf[ptr++] = cb; tethFloatBuf[ptr++] = 1.0;
+  };
+
+  for (let i = 0; i < nPts - 1; i++) {
+    const p0 = pts[i], p1 = pts[i + 1];
+    const N0 = framesN[i], B0 = framesB[i];
+    const N1 = framesN[i + 1], B1 = framesB[i + 1];
+    for (let k = 0; k < TETH_SIDES; k++) {
+      const kn = (k + 1) % TETH_SIDES;
+      const n00x = cosA[k]*N0[0] + sinA[k]*B0[0], n00y = cosA[k]*N0[1] + sinA[k]*B0[1], n00z = cosA[k]*N0[2] + sinA[k]*B0[2];
+      const n01x = cosA[kn]*N0[0] + sinA[kn]*B0[0], n01y = cosA[kn]*N0[1] + sinA[kn]*B0[1], n01z = cosA[kn]*N0[2] + sinA[kn]*B0[2];
+      const n10x = cosA[k]*N1[0] + sinA[k]*B1[0], n10y = cosA[k]*N1[1] + sinA[k]*B1[1], n10z = cosA[k]*N1[2] + sinA[k]*B1[2];
+      const n11x = cosA[kn]*N1[0] + sinA[kn]*B1[0], n11y = cosA[kn]*N1[1] + sinA[kn]*B1[1], n11z = cosA[kn]*N1[2] + sinA[kn]*B1[2];
+
+      const p00x = p0[0] + radius*n00x, p00y = p0[1] + radius*n00y, p00z = p0[2] + radius*n00z;
+      const p01x = p0[0] + radius*n01x, p01y = p0[1] + radius*n01y, p01z = p0[2] + radius*n01z;
+      const p10x = p1[0] + radius*n10x, p10y = p1[1] + radius*n10y, p10z = p1[2] + radius*n10z;
+      const p11x = p1[0] + radius*n11x, p11y = p1[1] + radius*n11y, p11z = p1[2] + radius*n11z;
+
+      writeV(p00x,p00y,p00z, n00x,n00y,n00z);
+      writeV(p10x,p10y,p10z, n10x,n10y,n10z);
+      writeV(p11x,p11y,p11z, n11x,n11y,n11z);
+      writeV(p00x,p00y,p00z, n00x,n00y,n00z);
+      writeV(p11x,p11y,p11z, n11x,n11y,n11z);
+      writeV(p01x,p01y,p01z, n01x,n01y,n01z);
+    }
+  }
+
+  gl.uniformMatrix4fv(SU.uModel, false, mat4Identity());
+  gl.uniform1i(SU.uMode, 0);
+  gl.bindVertexArray(tethVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, tethVbo);
+  gl.bufferData(gl.ARRAY_BUFFER, tethFloatBuf.subarray(0, ptr), gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.TRIANGLES, 0, ptr / 10);
+}
+
+// Dynamic buffer for lines, lake silt & thruster bubbles
+const dynVao = gl.createVertexArray();
+const dynVbo = gl.createBuffer();
+gl.bindVertexArray(dynVao);
+gl.bindBuffer(gl.ARRAY_BUFFER, dynVbo);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0);
+gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12);
+gl.bindVertexArray(null);
+
+// Suspended freshwater lake silt / organic detritus particles (wrapped in 18m cube around camera)
+const SILT_N = 420;
+const siltPts = Array.from({length: SILT_N}, () => [
+  (Math.random()-0.5)*18, (Math.random()-0.5)*14, (Math.random()-0.5)*18,
+  (Math.random()-0.5)*0.04, 0.7 + Math.random()*0.6
+]);
+const bubbles = [];
+
+let camPosSmooth = [-2.2, -2.8, 2.3];
+let camTgtSmooth = [0, -3.5, 0];
+let lastFrameMs = performance.now();
+
+function drawSolid(mesh, modelMat, modeInt) {
+  if (!mesh || mesh.count === 0) return;
+  gl.uniformMatrix4fv(SU.uModel, false, modelMat);
+  gl.uniform1i(SU.uMode, modeInt);
+  gl.bindVertexArray(mesh.vao);
+  gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
+}
+
+function drawDyn(arr, prim, isPoints) {
+  if (arr.length === 0) return;
+  gl.uniform1i(LU.uIsPoints, isPoints ? 1 : 0);
+  gl.bindVertexArray(dynVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, dynVbo);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.DYNAMIC_DRAW);
+  gl.drawArrays(prim, 0, arr.length / 7);
+}
+
+// =============================================================================
+// 6. 2D AVIATION HUD & NOSE FPV DOME OPTICS OVERLAY (MINIMAL DARK + ORANGE)
+// =============================================================================
+function drawOverlayHUD() {
+  const W = ovCanvas.width, H = ovCanvas.height;
+  ovCtx.clearRect(0, 0, W, H);
+  const [rl, pit, yw] = state.euler_deg;
+  const hdg = ((yw % 360) + 360) % 360;
+  const preset = LAKE_PRESETS[lakePresetKey];
+
+  // Nose FPV optical dome vignette + subtle Lumen R2 forward backscatter haze
+  if (camMode === "fpv") {
+    const vig = ovCtx.createRadialGradient(W*0.5, H*0.5, Math.min(W,H)*0.36, W*0.5, H*0.5, Math.max(W,H)*0.72);
+    vig.addColorStop(0, "rgba(0,0,0,0)");
+    vig.addColorStop(0.75, "rgba(6,12,10,0.16)");
+    vig.addColorStop(1, "rgba(4,8,7,0.58)");
+    ovCtx.fillStyle = vig;
+    ovCtx.fillRect(0, 0, W, H);
+
+    if (lightLevel > 0.01) {
+      const glowA = (0.04 + 0.11 * preset.turbidity) * lightLevel;
+      const lg = ovCtx.createRadialGradient(W*0.5, H*0.36, 10, W*0.5, H*0.48, Math.min(W,H)*0.52);
+      lg.addColorStop(0, `rgba(210,235,215,${glowA.toFixed(3)})`);
+      lg.addColorStop(1, "rgba(210,235,215,0)");
+      ovCtx.fillStyle = lg;
+      ovCtx.fillRect(0, 0, W, H);
+    }
+
+    // Minimal FPV camera OSD stamp (bottom-center above edge)
+    const rovGL = nedToGL(state.pos_ned);
+    const altM = Math.max(0.0, -lakebedHeightGL(rovGL[0], rovGL[2]) - state.depth_m);
+    ovCtx.save();
+    ovCtx.font = "600 11px Consolas, ui-monospace, monospace";
+    ovCtx.textAlign = "center";
+    const osd = `NOSE DOME UVC · ${preset.label} · LUMEN ${Math.round(lightLevel*100)}% · ALT ${altM.toFixed(1)}m`;
+    ovCtx.fillStyle = "rgba(18,18,18,0.72)";
+    ovCtx.fillRect(W*0.5 - 210, H - 30, 420, 20);
+    ovCtx.strokeStyle = "#363636";
+    ovCtx.strokeRect(W*0.5 - 210, H - 30, 420, 20);
+    ovCtx.fillStyle = altM < 1.0 ? "#f15b5b" : "#d8d8d8";
+    ovCtx.fillText(osd, W*0.5, H - 16);
+    ovCtx.restore();
+  }
+
+  // Top-center Compass Tape (sharp 2px minimal dark engineering frame; drops cleanly below top strip on <=1520px!)
+  const cw = 224, cx = W * 0.5, ty = (W < 1520) ? 62 : 8;
+  ovCtx.save();
+  ovCtx.fillStyle = "rgba(20, 20, 20, 0.86)";
+  ovCtx.strokeStyle = "#363636";
+  ovCtx.lineWidth = 1;
+  ovCtx.fillRect(cx - cw/2, ty, cw, 26);
+  ovCtx.strokeRect(cx - cw/2, ty, cw, 26);
+  ovCtx.fillStyle = "#f26c1d";
+  ovCtx.fillRect(cx - cw/2, ty, cw, 2);
+  ovCtx.beginPath(); ovCtx.rect(cx - cw/2 + 4, ty + 2, cw - 8, 24); ovCtx.clip();
+  ovCtx.font = "700 10px Consolas, ui-monospace, monospace";
+  ovCtx.textAlign = "center";
+  const pxPerDeg = 2.5;
+  const labels = {0:"N", 45:"NE", 90:"E", 135:"SE", 180:"S", 225:"SW", 270:"W", 315:"NW"};
+  for (let d = -60; d <= 60; d += 15) {
+    const deg = Math.round((hdg + d) / 15) * 15;
+    const diff = ((deg - hdg + 540) % 360) - 180;
+    const x = cx + diff * pxPerDeg;
+    const normDeg = ((deg % 360) + 360) % 360;
+    ovCtx.strokeStyle = "#525252";
+    ovCtx.beginPath(); ovCtx.moveTo(x, ty + 21); ovCtx.lineTo(x, ty + 26); ovCtx.stroke();
+    ovCtx.fillStyle = labels[normDeg] ? "#f26c1d" : "#a0a0a0";
+    ovCtx.fillText(labels[normDeg] || String(normDeg).padStart(3,"0"), x, ty + 17);
+  }
+  ovCtx.restore();
+  // Actual heading caret (burnt orange)
+  ovCtx.fillStyle = "#f26c1d";
+  ovCtx.beginPath(); ovCtx.moveTo(cx, ty + 27); ovCtx.lineTo(cx-5, ty + 33); ovCtx.lineTo(cx+5, ty + 33); ovCtx.closePath(); ovCtx.fill();
+
+  // Angle-Hold Target Heading Bug (cyan triangle above tape)
+  const ctrlD = state.ctrl || {};
+  if (ctrlD.yaw_ref_deg !== undefined && state.mode !== "ACRO" && state.mode !== "MANUAL") {
+    const tgtHdg = ((ctrlD.yaw_ref_deg % 360) + 360) % 360;
+    const hDiff = ((tgtHdg - hdg + 540) % 360) - 180;
+    const bx = cx + Math.max(-cw*0.46, Math.min(cw*0.46, hDiff * pxPerDeg));
+    ovCtx.fillStyle = "#38bdf8";
+    ovCtx.beginPath(); ovCtx.moveTo(bx, ty); ovCtx.lineTo(bx-5, ty - 6); ovCtx.lineTo(bx+5, ty - 6); ovCtx.closePath(); ovCtx.fill();
+  }
+
+  // Center Pitch Ladder (prominent in Nose FPV, clean & understated in Chase/Orbit)
+  const midX = W * 0.5, midY = H * 0.5;
+  const ladderAlpha = camMode === "fpv" ? 0.82 : 0.24;
+  ovCtx.save();
+  ovCtx.globalAlpha = ladderAlpha;
+  ovCtx.translate(midX, midY);
+  ovCtx.rotate(-rl * Math.PI / 180);
+  const pxPerPit = 4.0;
+  ovCtx.strokeStyle = "#e6e6e6"; ovCtx.fillStyle = "#e6e6e6";
+  ovCtx.font = "600 10px Consolas, ui-monospace, monospace";
+  for (let p = -60; p <= 60; p += 15) {
+    const y = (pit - p) * pxPerPit;
+    if (Math.abs(y) > 130) continue;
+    const w = p === 0 ? 52 : 24;
+    ovCtx.lineWidth = p === 0 ? 1.6 : 1.0;
+    ovCtx.setLineDash(p < 0 ? [4, 3] : []);
+    ovCtx.beginPath();
+    ovCtx.moveTo(-w, y); ovCtx.lineTo(-10, y);
+    ovCtx.moveTo(10, y); ovCtx.lineTo(w, y);
+    ovCtx.stroke();
+    if (p !== 0) ovCtx.fillText(`${p > 0 ? '+' : ''}${p}°`, w + 5, y + 3);
+  }
+  ovCtx.restore();
+
+  // Live Target Attitude Marker (Cyan ring showing locked Angle-Hold pitch/yaw target!)
+  if (ctrlD.theta_ref_deg !== undefined && state.mode !== "ACRO" && state.mode !== "MANUAL") {
+    const pitErr = ctrlD.theta_ref_deg - pit;
+    const ty = midY - Math.max(-128, Math.min(128, pitErr * 4.0));
+    const tgtHdg = (((ctrlD.yaw_ref_deg ?? yw) % 360) + 360) % 360;
+    const yErr = ((tgtHdg - hdg + 540) % 360) - 180;
+    const tx = midX + Math.max(-148, Math.min(148, yErr * 2.8));
+    ovCtx.save();
+    ovCtx.globalAlpha = camMode === "fpv" ? 0.90 : 0.58;
+    ovCtx.strokeStyle = "#38bdf8"; ovCtx.lineWidth = 1.8;
+    ovCtx.beginPath(); ovCtx.arc(tx, ty, 8.5, 0, Math.PI * 2); ovCtx.stroke();
+    ovCtx.fillStyle = "#38bdf8";
+    ovCtx.font = "700 10px Consolas, ui-monospace, monospace";
+    ovCtx.fillText(`TGT P:${ctrlD.theta_ref_deg >= 0 ? '+' : ''}${ctrlD.theta_ref_deg.toFixed(0)}°`, tx + 12, ty + 3);
+    ovCtx.restore();
+  }
+
+  // Center aircraft/ROV bore reticle (burnt engineering orange)
+  ovCtx.save();
+  ovCtx.globalAlpha = camMode === "fpv" ? 0.92 : 0.34;
+  ovCtx.strokeStyle = "#f26c1d"; ovCtx.lineWidth = 1.9;
+  ovCtx.beginPath();
+  ovCtx.moveTo(midX - 22, midY); ovCtx.lineTo(midX - 6, midY); ovCtx.lineTo(midX - 6, midY + 5);
+  ovCtx.moveTo(midX + 22, midY); ovCtx.lineTo(midX + 6, midY); ovCtx.lineTo(midX + 6, midY + 5);
+  ovCtx.stroke();
+  ovCtx.restore();
+}
+
+// =============================================================================
+// 7. MAIN 60 FPS RENDER LOOP
+// =============================================================================
+function render(nowMs) {
+  const dt = Math.min(0.05, (nowMs - lastFrameMs) / 1000.0);
+  lastFrameMs = nowMs;
+  const timeSec = nowMs * 0.001;
+
+  for (let i = 0; i < 4; i++) {
+    const rpm = state.thrusters_rpm[i] || 0;
+    propAngles[i] += propSpinSign[i] * (rpm / 60.0) * 2.0 * Math.PI * dt * 0.28;
+  }
+
+  const preset = LAKE_PRESETS[lakePresetKey];
+  const dFrac = Math.min(1.0, Math.max(0.0, state.depth_m / 18.0));
+  const fogCol = [
+    preset.shallowFog[0] * (1 - dFrac) + preset.deepFog[0] * dFrac,
+    preset.shallowFog[1] * (1 - dFrac) + preset.deepFog[1] * dFrac,
+    preset.shallowFog[2] * (1 - dFrac) + preset.deepFog[2] * dFrac,
+  ];
+  const fogDensity = preset.fogBase + preset.fogDepth * dFrac;
+
+  gl.clearColor(fogCol[0], fogCol[1], fogCol[2], 1.0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+  const R = quatToRotMat(state.quat);
+  const rovPosGL = nedToGL(state.pos_ned);
+  const fwdGL = nedToGL(mulR3(R, [1, 0, 0]));
+  const upBodyGL = nedToGL(mulR3(R, [0, 0, -1]));
+
+  // Camera placement
+  let camPos, camTgt, camUp = [0, 1, 0];
+  if (camMode === "fpv") {
+    camPos = add3(rovPosGL, nedToGL(mulR3(R, FPV_EYE_FRD)));
+    camTgt = add3(camPos, fwdGL);
+    camUp = upBodyGL;
+    camPosSmooth = camPos; camTgtSmooth = camTgt;
+  } else if (camMode === "chase") {
+    const desiredPos = add3(rovPosGL, nedToGL(mulR3(R, [-2.25, 0.22, -0.68])));
+    const desiredTgt = add3(rovPosGL, nedToGL(mulR3(R, [0.95, 0, 0])));
+    const k = Math.min(1.0, dt * 6.5);
+    camPosSmooth = [0,1,2].map(i => camPosSmooth[i] + k*(desiredPos[i] - camPosSmooth[i]));
+    camTgtSmooth = [0,1,2].map(i => camTgtSmooth[i] + k*(desiredTgt[i] - camTgtSmooth[i]));
+    camPos = camPosSmooth; camTgt = camTgtSmooth;
+  } else if (camMode === "side") {
+    const desiredPos = [rovPosGL[0] + 4.4, rovPosGL[1] + 0.5, rovPosGL[2]];
+    const k = Math.min(1.0, dt * 8.0);
+    camPosSmooth = [0,1,2].map(i => camPosSmooth[i] + k*(desiredPos[i] - camPosSmooth[i]));
+    camTgtSmooth = [0,1,2].map(i => camTgtSmooth[i] + k*(rovPosGL[i] - camTgtSmooth[i]));
+    camPos = camPosSmooth; camTgt = camTgtSmooth;
+  } else {
+    camPos = [
+      rovPosGL[0] + orbitDist * Math.cos(orbitPitch) * Math.sin(orbitYaw),
+      rovPosGL[1] + orbitDist * Math.sin(orbitPitch),
+      rovPosGL[2] + orbitDist * Math.cos(orbitPitch) * Math.cos(orbitYaw),
+    ];
+    camTgt = rovPosGL;
+    camPosSmooth = camPos; camTgtSmooth = camTgt;
+  }
+
+  const aspect = glCanvas.width / Math.max(glCanvas.height, 1);
+  const proj = mat4Persp(camMode === "fpv" ? 1.15 : 0.88, aspect, 0.06, 135.0);
+  const view = mat4LookAt(camPos, camTgt, camUp);
+
+  const spotPos = add3(rovPosGL, nedToGL(mulR3(R, LUMEN_FRD)));
+  const spotDir = norm3(fwdGL);
+  const cFlow = nedToGL(state.current_ned || [0,0,0]);
+  const buoyBobY = 0.06 * Math.sin(timeSec * 2.15);
+
+  // ---- Pass 1: Opaque World, Kelp, Real Squid V8.8 CAD Hull & Smooth Tether ----
+  gl.useProgram(solidProg);
+  gl.uniformMatrix4fv(SU.uProj, false, proj);
+  gl.uniformMatrix4fv(SU.uView, false, view);
+  gl.uniform3fv(SU.uCamPos, camPos);
+  gl.uniform3fv(SU.uFogCol, fogCol);
+  gl.uniform1f(SU.uFogDensity, fogDensity);
+  gl.uniform1f(SU.uTime, timeSec);
+  gl.uniform3fv(SU.uSpotPos, spotPos);
+  gl.uniform3fv(SU.uSpotDir, spotDir);
+  gl.uniform1f(SU.uLightLevel, lightLevel);
+  gl.uniform1f(SU.uTurbidity, preset.turbidity);
+  gl.uniform1f(SU.uSunStrength, preset.sunStrength);
+  gl.uniform2f(SU.uCurrentXZ, cFlow[0], cFlow[2]);
+
+  const I4 = mat4Identity();
+  drawSolid(envMesh.seabed, I4, 1);
+  drawSolid(envMesh.props, I4, 0);
+  drawSolid(envMesh.kelp, I4, 4);
+  drawSolid(envMesh.buoy, mat4Trans(0, buoyBobY, 0), 0);
+  if (showHoops) {
+    drawSolid(envMesh.hoopAnchors, I4, 0);
+    drawSolid(envMesh.hoops, I4, 0);
+  }
+
+  const mRov = rovModelMatrix(state.pos_ned, state.quat);
+  if (camMode !== "fpv") {
+    drawSolid(squidMesh.hull, mRov, 7);
+    if (lightLevel > 0.01) {
+      drawSolid(squidMesh.lens, mRov, 2);
+    } else {
+      drawSolid(squidMesh.lens, mRov, 0);
+    }
+    for (let i = 0; i < 4; i++) {
+      const tp = tPosFRD[i];
+      const mProp = mat4Mul(mRov, mat4Mul(mat4Trans(tp[0], tp[1], tp[2]), mat4RotX(propAngles[i])));
+      drawSolid(squidMesh.prop, mProp, 7);
+    }
+  }
+
+  // Smooth Catmull-Rom + Bishop-Frame 8-sided Fathom Tether Tube!
+  if (state.tether_enabled && state.tether_nodes && state.tether_nodes.length > 1) {
+    const attachFRD = (attachMode === "axial") ? TAIL_ATTACH_FRD : DORSAL_ATTACH_FRD;
+    const rovAttachGL = add3(rovPosGL, nedToGL(mulR3(R, attachFRD)));
+    const anchorGL = [0, buoyBobY - 0.32, 0];
+    drawSmoothTether3D(state.tether_nodes, state.tether_tension_N || 0, anchorGL, rovAttachGL);
+  }
+
+  // ---- Pass 2: Dynamic Lines, Lake Silt Particles & Thruster Bubbles ----
+  gl.useProgram(lineProg);
+  gl.uniformMatrix4fv(LU.uProj, false, proj);
+  gl.uniformMatrix4fv(LU.uView, false, view);
+  gl.uniform3fv(LU.uCamPos, camPos);
+  gl.uniform3fv(LU.uFogCol, fogCol);
+  gl.uniform1f(LU.uFogDensity, fogDensity);
+  gl.uniform3fv(LU.uSpotPos, spotPos);
+  gl.uniform3fv(LU.uSpotDir, spotDir);
+  gl.uniform1f(LU.uLightLevel, lightLevel);
+
+  const lineVerts = [];
+  const pushLine = (a, b, col) => {
+    lineVerts.push(a[0],a[1],a[2],col[0],col[1],col[2],col[3], b[0],b[1],b[2],col[0],col[1],col[2],col[3]);
+  };
+
+  if (showVectors) {
+    for (let i = 1; i < trail.length; i++) {
+      const al = (i / trail.length) * 0.65;
+      pushLine(nedToGL(trail[i-1]), nedToGL(trail[i]), [0.95, 0.42, 0.11, al]);
+    }
+    const vGL = nedToGL(state.vel_ned || [0,0,0]);
+    if (Math.hypot(...vGL) > 0.08) {
+      pushLine(rovPosGL, add3(rovPosGL, vGL.map(c => c * 0.55)), [0.30, 0.85, 0.45, 0.92]);
+    }
+    const cur = state.current_ned || [0,0,0];
+    if (Math.hypot(...cur) > 0.05) {
+      const cGL = nedToGL(cur);
+      const base = [rovPosGL[0], rovPosGL[1] + 0.50, rovPosGL[2]];
+      pushLine(base, add3(base, cGL.map(c => c * 1.4)), [0.95, 0.68, 0.18, 0.92]);
+    }
+  }
+  if (state.mode === "DEPTH_CRUISE" || state.mode === "TRACK_HOLD") {
+    const ry = -state.target_depth;
+    const nSeg = 28, rad = 0.82;
+    for (let i = 0; i < nSeg; i++) {
+      const a0 = 2*Math.PI*i/nSeg, a1 = 2*Math.PI*(i+1)/nSeg;
+      pushLine([rovPosGL[0]+rad*Math.cos(a0), ry, rovPosGL[2]+rad*Math.sin(a0)],
+               [rovPosGL[0]+rad*Math.cos(a1), ry, rovPosGL[2]+rad*Math.sin(a1)], [0.30, 0.80, 0.45, 0.55]);
+    }
+  }
+  drawDyn(lineVerts, gl.LINES, false);
+
+  // Suspended Freshwater Lake Silt / Detritus + Thruster Wash Bubbles
+  const ptVerts = [];
+  for (let i = 0; i < SILT_N; i++) {
+    const p = siltPts[i];
+    p[0] += (cFlow[0] * 0.75 + p[3]) * dt;
+    p[1] += (-0.018 + 0.015 * Math.sin(timeSec * 0.7 + i)) * dt;
+    p[2] += (cFlow[2] * 0.75 - p[3] * 0.6) * dt;
+    for (let k = 0; k < 3; k++) {
+      const sp = (k === 1) ? 14 : 18;
+      while (p[k] - camPos[k] > sp * 0.5) p[k] -= sp;
+      while (p[k] - camPos[k] < -sp * 0.5) p[k] += sp;
+    }
+    const bedY = lakebedHeightGL(p[0], p[2]);
+    if (p[1] < -0.15 && p[1] > bedY + 0.08) {
+      // Slightly greener/ochre silt tint in realistic lake water
+      ptVerts.push(p[0], p[1], p[2], 0.62, 0.68, 0.54, preset.siltAlpha * p[4]);
+    }
+  }
+
+  for (let i = 0; i < 4; i++) {
+    const f = state.thrusters_N[i] || 0;
+    const sig = state.cav_sigma[i] || 9.9;
+    if (Math.abs(f) > 5.0 && Math.random() < Math.min(0.92, Math.abs(f)/58.0)) {
+      const tp = tPosFRD[i];
+      const spawnFRD = [tp[0] + (f > 0 ? -0.07 : 0.07), tp[1] + (Math.random()-0.5)*0.05, tp[2] + (Math.random()-0.5)*0.05];
+      const wPos = add3(rovPosGL, nedToGL(mulR3(R, spawnFRD)));
+      const jetVel = nedToGL(mulR3(R, [-(f / 46.0), (Math.random()-0.5)*0.35, (Math.random()-0.5)*0.35]));
+      bubbles.push({ p: wPos, v: jetVel, life: 0.70 + Math.random()*0.45, cav: sig < 0.38 });
+    }
+  }
+  for (let i = bubbles.length - 1; i >= 0; i--) {
+    const b = bubbles[i];
+    b.life -= dt;
+    if (b.life <= 0) { bubbles.splice(i, 1); continue; }
+    b.p[0] += (b.v[0] + cFlow[0]) * dt;
+    b.p[1] += (b.v[1] + 0.34) * dt;
+    b.p[2] += (b.v[2] + cFlow[2]) * dt;
+    b.v[0] *= 0.94; b.v[1] *= 0.94; b.v[2] *= 0.94;
+    const a = Math.min(0.82, b.life);
+    if (b.cav) ptVerts.push(b.p[0], b.p[1], b.p[2], 1.0, 1.0, 1.0, a);
+    else ptVerts.push(b.p[0], b.p[1], b.p[2], 0.74, 0.90, 0.88, a * 0.68);
+  }
+  drawDyn(ptVerts, gl.POINTS, true);
+
+  // ---- Pass 3: Translucent Meshes (Snell's Surface, God-Rays, Acrylic Dome, Headlight Cone, Plumes) ----
+  gl.depthMask(false);
+  gl.useProgram(solidProg);
+  drawSolid(envMesh.surface, I4, 3);
+  if (preset.sunStrength > 0.35) {
+    drawSolid(envMesh.godrays, I4, 6);
+  }
+  if (camMode !== "fpv") {
+    drawSolid(squidMesh.glass, mRov, 5);
+    if (lightLevel > 0.01) {
+      drawSolid(squidMesh.beam, mRov, 6);
+    }
+    for (let i = 0; i < 4; i++) {
+      const f = state.thrusters_N[i] || 0;
+      if (Math.abs(f) < 2.5) continue;
+      const tp = tPosFRD[i];
+      const len = Math.min(0.95, Math.abs(f) / 145.0);
+      const sx = f > 0 ? len : -len;
+      const mS = new Float32Array([sx,0,0,0, 0,1,0,0, 0,0,1,0, tp[0] + (f>0?-0.062:0.062), tp[1], tp[2], 1]);
+      drawSolid(squidMesh.plume, mat4Mul(mRov, mS), 2);
+    }
+  }
+  gl.depthMask(true);
+
+  drawOverlayHUD();
+
+  // Stream live 3D frame into BlueOS emulated USB UVC camera -> GStreamer x264enc H.264 / WebRTC!
+  if (state.blueos_active && uvcStreamEnabled && !uvcBusy && (nowMs - uvcLastPushMs) >= 75) {
+    uvcBusy = true;
+    uvcLastPushMs = nowMs;
+    uvcCtx.drawImage(glCanvas, 0, 0, uvcCanvas.width, uvcCanvas.height);
+    uvcCanvas.toBlob(blob => {
+      if (!blob) { uvcBusy = false; return; }
+      fetch("/uvc_frame", { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: blob })
+        .catch(() => {})
+        .finally(() => { uvcBusy = false; });
+    }, "image/jpeg", 0.72);
+  }
+
+  requestAnimationFrame(render);
+}
+
+requestAnimationFrame(render);
+</script>
+</body>
+</html>

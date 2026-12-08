@@ -1,0 +1,59 @@
+{
+  "sc_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\cad\\parts\\06_hull_cables_fasteners.sc",
+  "pass": true,
+  "elapsed_s": 0.71,
+  "summary": {
+    "components_audited": 2,
+    "sketches_audited": 74,
+    "offending_sketches": 0,
+    "bad_fixed_pts": 0,
+    "nonzero_dof_sketches": 0,
+    "custom_planes": 0,
+    "axis_aligned_custom_planes": 0,
+    "compound_custom_planes_allowed": 0,
+    "root_sketches": 0,
+    "visible_dims": 804,
+    "edge_or_local_dims": 182,
+    "origin_dims": 622,
+    "proj_curves": 1
+  },
+  "per_component": {
+    "Internal_Boards_Conns_Comp": {
+      "sketches_total": 9,
+      "sketches_audited": 9,
+      "procedural_sketches_skipped": 0,
+      "custom_planes": 0,
+      "axis_aligned_custom_planes": 0,
+      "bad_fixed_sketches": 0,
+      "bad_fixed_pts": 0,
+      "nonzero_dof_sketches": 0,
+      "bad_status_sketches": 0,
+      "zero_dim_no_proj_sketches": 0,
+      "visible_dims": 180,
+      "edge_or_local_dims": 60,
+      "origin_dims": 120,
+      "proj_curves": 0,
+      "proj_pts": 0
+    },
+    "Hull_Cables_Comp": {
+      "sketches_total": 65,
+      "sketches_audited": 65,
+      "procedural_sketches_skipped": 0,
+      "custom_planes": 0,
+      "axis_aligned_custom_planes": 0,
+      "bad_fixed_sketches": 0,
+      "bad_fixed_pts": 0,
+      "nonzero_dof_sketches": 0,
+      "bad_status_sketches": 0,
+      "zero_dim_no_proj_sketches": 0,
+      "visible_dims": 624,
+      "edge_or_local_dims": 122,
+      "origin_dims": 502,
+      "proj_curves": 1,
+      "proj_pts": 2
+    }
+  },
+  "offenders": [],
+  "custom_plane_offenders": [],
+  "compound_custom_planes_allowed": []
+}

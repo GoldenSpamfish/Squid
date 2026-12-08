@@ -1,0 +1,1724 @@
+{
+  "status": "WARN",
+  "elapsed_s": 0.44,
+  "policy": {
+    "n_samples": 6000,
+    "crit_wall_mm": 0.8,
+    "fail_wall_mm": 1.5,
+    "warn_wall_mm": 2.0,
+    "fail_min_hits": 4,
+    "warn_min_hits": 12,
+    "opposing_cos_min": 0.6,
+    "knife_edge_deg": 55.0,
+    "knife_edge_fail_len_mm": 12.0,
+    "knife_edge_warn_len_mm": 2.0,
+    "sharp_corner_min_deg": 65.0,
+    "sharp_corner_max_deg": 125.0,
+    "min_sharp_cluster_mm": 28.0,
+    "sharp_corner_warn_len_mm": 450.0,
+    "stl_quality": "standard"
+  },
+  "summary": {
+    "parts_audited": 22,
+    "fail_parts": 0,
+    "warn_parts": 17,
+    "min_wall_mm": 1.408,
+    "total_knife_edge_mm": 46.7,
+    "max_part_knife_edge_mm": 11.8,
+    "total_major_sharp_edge_mm": 30855.3
+  },
+  "parts": [
+    {
+      "body": "Sled_Aft",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 149336,
+      "min_wall_mm": 1.5,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 2,
+        "warn_count": 130
+      },
+      "thin_wall_hotspots": [
+        {
+          "min_val": 1.5,
+          "count": 2,
+          "xyz_mm": [
+            -165.5,
+            22.4,
+            -17.5
+          ]
+        }
+      ],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 3879.1,
+      "major_sharp_edge_len_mm": 6514.9,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 257.2,
+          "max_angle_deg": 92.4,
+          "xyz_mm": [
+            -132.7,
+            -36.5,
+            -1.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 235.9,
+          "max_angle_deg": 92.4,
+          "xyz_mm": [
+            -38.7,
+            -36.5,
+            -1.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 230.0,
+          "max_angle_deg": 92.4,
+          "xyz_mm": [
+            -85.7,
+            -36.5,
+            -1.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 214.8,
+          "max_angle_deg": 93.3,
+          "xyz_mm": [
+            -136.6,
+            -2.2,
+            -43.8
+          ]
+        },
+        {
+          "total_edge_len_mm": 189.7,
+          "max_angle_deg": 93.5,
+          "xyz_mm": [
+            -132.7,
+            42.9,
+            -1.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 172.8,
+          "max_angle_deg": 92.4,
+          "xyz_mm": [
+            -114.7,
+            -42.9,
+            -9.7
+          ]
+        }
+      ],
+      "source_file": "01_internal_sled.sc"
+    },
+    {
+      "body": "Battery_Rear_Stop",
+      "status": "PASS",
+      "watertight": true,
+      "triangles": 36644,
+      "min_wall_mm": null,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 170.8,
+      "major_sharp_edge_len_mm": 235.9,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 63.1,
+          "max_angle_deg": 91.5,
+          "xyz_mm": [
+            -131.1,
+            -2.7,
+            -43.4
+          ]
+        },
+        {
+          "total_edge_len_mm": 46.4,
+          "max_angle_deg": 91.5,
+          "xyz_mm": [
+            -131.1,
+            -14.8,
+            0.2
+          ]
+        },
+        {
+          "total_edge_len_mm": 44.9,
+          "max_angle_deg": 91.5,
+          "xyz_mm": [
+            -131.1,
+            14.8,
+            3.1
+          ]
+        },
+        {
+          "total_edge_len_mm": 44.1,
+          "max_angle_deg": 91.5,
+          "xyz_mm": [
+            -131.1,
+            3.1,
+            -12.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 37.4,
+          "max_angle_deg": 91.5,
+          "xyz_mm": [
+            -131.1,
+            17.4,
+            -39.6
+          ]
+        }
+      ],
+      "source_file": "01_internal_sled.sc"
+    },
+    {
+      "body": "Sled_Fore",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 133670,
+      "min_wall_mm": 1.7,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 13
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 4410.7,
+      "major_sharp_edge_len_mm": 8329.4,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 171.5,
+          "max_angle_deg": 111.0,
+          "xyz_mm": [
+            180.5,
+            8.4,
+            11.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 166.3,
+          "max_angle_deg": 106.4,
+          "xyz_mm": [
+            180.5,
+            -27.4,
+            3.3
+          ]
+        },
+        {
+          "total_edge_len_mm": 152.4,
+          "max_angle_deg": 111.0,
+          "xyz_mm": [
+            194.5,
+            -2.3,
+            16.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 149.3,
+          "max_angle_deg": 92.6,
+          "xyz_mm": [
+            51.3,
+            -42.9,
+            -9.7
+          ]
+        },
+        {
+          "total_edge_len_mm": 147.9,
+          "max_angle_deg": 117.3,
+          "xyz_mm": [
+            180.5,
+            -27.4,
+            -20.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 145.8,
+          "max_angle_deg": 117.3,
+          "xyz_mm": [
+            180.5,
+            27.4,
+            -20.0
+          ]
+        }
+      ],
+      "source_file": "01_internal_sled.sc"
+    },
+    {
+      "body": "QuadShroud_Quadrant",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 148108,
+      "min_wall_mm": 2.457,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 11.8,
+      "knife_edge_hotspots": [
+        {
+          "min_val": 44.245,
+          "count": 3,
+          "xyz_mm": [
+            -218.2,
+            54.0,
+            0.5
+          ]
+        },
+        {
+          "min_val": 44.269,
+          "count": 3,
+          "xyz_mm": [
+            -218.2,
+            0.5,
+            54.0
+          ]
+        },
+        {
+          "min_val": 47.373,
+          "count": 12,
+          "xyz_mm": [
+            -201.3,
+            69.8,
+            75.7
+          ]
+        }
+      ],
+      "exposed_sharp_total_len_mm": 1178.2,
+      "major_sharp_edge_len_mm": 1914.4,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 228.1,
+          "max_angle_deg": 100.6,
+          "xyz_mm": [
+            -210.0,
+            98.4,
+            99.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 221.2,
+          "max_angle_deg": 100.6,
+          "xyz_mm": [
+            -198.5,
+            94.4,
+            82.2
+          ]
+        },
+        {
+          "total_edge_len_mm": 192.0,
+          "max_angle_deg": 100.6,
+          "xyz_mm": [
+            -198.5,
+            84.3,
+            100.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 142.9,
+          "max_angle_deg": 120.5,
+          "xyz_mm": [
+            -198.5,
+            68.7,
+            86.2
+          ]
+        },
+        {
+          "total_edge_len_mm": 133.6,
+          "max_angle_deg": 100.6,
+          "xyz_mm": [
+            -210.0,
+            75.3,
+            111.7
+          ]
+        },
+        {
+          "total_edge_len_mm": 133.0,
+          "max_angle_deg": 100.6,
+          "xyz_mm": [
+            -210.0,
+            111.7,
+            75.3
+          ]
+        }
+      ],
+      "source_file": "02_quad_shroud_module.sc"
+    },
+    {
+      "body": "Spinner_NoseBackplate",
+      "status": "PASS",
+      "watertight": true,
+      "triangles": 15688,
+      "min_wall_mm": null,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 62.0,
+      "major_sharp_edge_len_mm": 62.0,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 62.0,
+          "max_angle_deg": 94.1,
+          "xyz_mm": [
+            -99.5,
+            98.4,
+            87.8
+          ]
+        }
+      ],
+      "source_file": "02_quad_shroud_module.sc"
+    },
+    {
+      "body": "Motor_NoseCone",
+      "status": "PASS",
+      "watertight": true,
+      "triangles": 41272,
+      "min_wall_mm": null,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 34.5,
+      "major_sharp_edge_len_mm": 34.5,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 34.5,
+          "max_angle_deg": 94.5,
+          "xyz_mm": [
+            -89.5,
+            93.6,
+            96.1
+          ]
+        }
+      ],
+      "source_file": "02_quad_shroud_module.sc"
+    },
+    {
+      "body": "Motor_AftSpinner",
+      "status": "PASS",
+      "watertight": true,
+      "triangles": 27206,
+      "min_wall_mm": null,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 0.0,
+      "major_sharp_edge_len_mm": 0,
+      "major_exposed_sharp_edges": [],
+      "source_file": "02_quad_shroud_module.sc"
+    },
+    {
+      "body": "ForeBlend_Lower_L",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 79866,
+      "min_wall_mm": null,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 7.3,
+      "knife_edge_hotspots": [
+        {
+          "min_val": 18.386,
+          "count": 1,
+          "xyz_mm": [
+            -5.5,
+            -74.0,
+            -0.2
+          ]
+        },
+        {
+          "min_val": 18.386,
+          "count": 1,
+          "xyz_mm": [
+            -5.5,
+            -0.2,
+            -74.0
+          ]
+        },
+        {
+          "min_val": 44.147,
+          "count": 5,
+          "xyz_mm": [
+            -76.4,
+            -87.2,
+            -11.6
+          ]
+        },
+        {
+          "min_val": 44.753,
+          "count": 6,
+          "xyz_mm": [
+            -76.5,
+            -11.9,
+            -87.2
+          ]
+        }
+      ],
+      "exposed_sharp_total_len_mm": 399.0,
+      "major_sharp_edge_len_mm": 337.2,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 55.8,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -168.0,
+            -21.0,
+            -73.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 55.8,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -168.0,
+            -73.0,
+            -21.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 36.1,
+          "max_angle_deg": 90.2,
+          "xyz_mm": [
+            35.0,
+            -41.0,
+            -40.1
+          ]
+        },
+        {
+          "total_edge_len_mm": 35.2,
+          "max_angle_deg": 90.2,
+          "xyz_mm": [
+            35.0,
+            -51.5,
+            -25.2
+          ]
+        },
+        {
+          "total_edge_len_mm": 33.1,
+          "max_angle_deg": 118.7,
+          "xyz_mm": [
+            -74.0,
+            -14.5,
+            -84.2
+          ]
+        },
+        {
+          "total_edge_len_mm": 30.6,
+          "max_angle_deg": 96.1,
+          "xyz_mm": [
+            -186.8,
+            -14.1,
+            -92.3
+          ]
+        }
+      ],
+      "source_file": "02b_fairings_lower.sc"
+    },
+    {
+      "body": "ForeBlend_Lower_R",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 79132,
+      "min_wall_mm": null,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 7.3,
+      "knife_edge_hotspots": [
+        {
+          "min_val": 18.386,
+          "count": 1,
+          "xyz_mm": [
+            -5.5,
+            74.0,
+            -0.2
+          ]
+        },
+        {
+          "min_val": 18.386,
+          "count": 1,
+          "xyz_mm": [
+            -5.5,
+            0.2,
+            -74.0
+          ]
+        },
+        {
+          "min_val": 44.147,
+          "count": 5,
+          "xyz_mm": [
+            -76.4,
+            11.6,
+            -87.2
+          ]
+        },
+        {
+          "min_val": 44.753,
+          "count": 6,
+          "xyz_mm": [
+            -76.5,
+            87.2,
+            -11.9
+          ]
+        }
+      ],
+      "exposed_sharp_total_len_mm": 399.0,
+      "major_sharp_edge_len_mm": 344.9,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 57.2,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -168.0,
+            24.0,
+            -73.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 55.8,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -168.0,
+            73.0,
+            -21.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 39.4,
+          "max_angle_deg": 124.3,
+          "xyz_mm": [
+            -72.3,
+            10.2,
+            -83.2
+          ]
+        },
+        {
+          "total_edge_len_mm": 36.1,
+          "max_angle_deg": 90.2,
+          "xyz_mm": [
+            35.0,
+            40.1,
+            -41.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 35.2,
+          "max_angle_deg": 90.2,
+          "xyz_mm": [
+            35.0,
+            25.2,
+            -51.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 30.6,
+          "max_angle_deg": 96.1,
+          "xyz_mm": [
+            -186.8,
+            97.0,
+            -14.1
+          ]
+        }
+      ],
+      "source_file": "02b_fairings_lower.sc"
+    },
+    {
+      "body": "Tailboom_Mid_Lower_L",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 53424,
+      "min_wall_mm": null,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 436.0,
+      "major_sharp_edge_len_mm": 599.6,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 74.5,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -281.0,
+            -17.2,
+            -55.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 72.5,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -277.2,
+            -69.5,
+            -22.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 63.2,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -281.0,
+            -55.5,
+            -7.8
+          ]
+        },
+        {
+          "total_edge_len_mm": 56.2,
+          "max_angle_deg": 91.5,
+          "xyz_mm": [
+            -487.0,
+            -15.4,
+            -17.1
+          ]
+        },
+        {
+          "total_edge_len_mm": 53.5,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -269.8,
+            -22.0,
+            -69.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 52.4,
+          "max_angle_deg": 99.2,
+          "xyz_mm": [
+            -487.0,
+            -16.1,
+            -35.5
+          ]
+        }
+      ],
+      "source_file": "02b_fairings_lower.sc"
+    },
+    {
+      "body": "Tailboom_Mid_Lower_R",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 53878,
+      "min_wall_mm": null,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 436.0,
+      "major_sharp_edge_len_mm": 576.1,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 73.7,
+          "max_angle_deg": 91.5,
+          "xyz_mm": [
+            -281.0,
+            69.5,
+            -7.8
+          ]
+        },
+        {
+          "total_edge_len_mm": 59.5,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -281.0,
+            7.8,
+            -55.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 56.2,
+          "max_angle_deg": 91.5,
+          "xyz_mm": [
+            -487.0,
+            17.1,
+            -15.4
+          ]
+        },
+        {
+          "total_edge_len_mm": 53.5,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -269.8,
+            22.0,
+            -55.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 53.5,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -269.8,
+            69.5,
+            -22.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 52.4,
+          "max_angle_deg": 99.2,
+          "xyz_mm": [
+            -487.0,
+            35.5,
+            -16.1
+          ]
+        }
+      ],
+      "source_file": "02b_fairings_lower.sc"
+    },
+    {
+      "body": "ForeBlend_Upper_R",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 86010,
+      "min_wall_mm": null,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 8.1,
+      "knife_edge_hotspots": [
+        {
+          "min_val": 18.385,
+          "count": 1,
+          "xyz_mm": [
+            -5.5,
+            0.2,
+            74.0
+          ]
+        },
+        {
+          "min_val": 18.386,
+          "count": 1,
+          "xyz_mm": [
+            -5.5,
+            74.0,
+            0.2
+          ]
+        },
+        {
+          "min_val": 24.72,
+          "count": 16,
+          "xyz_mm": [
+            -25.4,
+            2.4,
+            57.3
+          ]
+        }
+      ],
+      "exposed_sharp_total_len_mm": 569.9,
+      "major_sharp_edge_len_mm": 536.9,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 55.8,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -168.0,
+            73.0,
+            21.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 55.8,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -168.0,
+            21.0,
+            73.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 47.2,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -164.8,
+            4.2,
+            57.2
+          ]
+        },
+        {
+          "total_edge_len_mm": 44.8,
+          "max_angle_deg": 115.0,
+          "xyz_mm": [
+            -39.7,
+            4.2,
+            57.2
+          ]
+        },
+        {
+          "total_edge_len_mm": 36.1,
+          "max_angle_deg": 90.1,
+          "xyz_mm": [
+            35.0,
+            41.0,
+            40.1
+          ]
+        },
+        {
+          "total_edge_len_mm": 35.2,
+          "max_angle_deg": 84.9,
+          "xyz_mm": [
+            -145.2,
+            4.2,
+            57.2
+          ]
+        }
+      ],
+      "source_file": "02c_fairings_upper.sc"
+    },
+    {
+      "body": "ForeBlend_Upper_L",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 84738,
+      "min_wall_mm": null,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 7.0,
+      "knife_edge_hotspots": [
+        {
+          "min_val": 18.385,
+          "count": 1,
+          "xyz_mm": [
+            -5.5,
+            -0.2,
+            74.0
+          ]
+        },
+        {
+          "min_val": 18.386,
+          "count": 1,
+          "xyz_mm": [
+            -5.5,
+            -74.0,
+            0.2
+          ]
+        },
+        {
+          "min_val": 24.72,
+          "count": 10,
+          "xyz_mm": [
+            -25.4,
+            -2.4,
+            57.3
+          ]
+        }
+      ],
+      "exposed_sharp_total_len_mm": 573.5,
+      "major_sharp_edge_len_mm": 695.9,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 64.9,
+          "max_angle_deg": 123.7,
+          "xyz_mm": [
+            -20.3,
+            -0.9,
+            65.4
+          ]
+        },
+        {
+          "total_edge_len_mm": 55.8,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -168.0,
+            -73.0,
+            21.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 55.8,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -168.0,
+            -21.0,
+            73.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 52.5,
+          "max_angle_deg": 115.0,
+          "xyz_mm": [
+            -39.7,
+            -4.2,
+            57.2
+          ]
+        },
+        {
+          "total_edge_len_mm": 50.5,
+          "max_angle_deg": 94.1,
+          "xyz_mm": [
+            -59.2,
+            -4.2,
+            57.2
+          ]
+        },
+        {
+          "total_edge_len_mm": 47.2,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -164.8,
+            -4.2,
+            57.2
+          ]
+        }
+      ],
+      "source_file": "02c_fairings_upper.sc"
+    },
+    {
+      "body": "Tailboom_Mid_Upper_R",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 81258,
+      "min_wall_mm": 1.757,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 6
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 628.0,
+      "major_sharp_edge_len_mm": 970.5,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 72.5,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -277.2,
+            22.0,
+            55.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 72.5,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -277.2,
+            69.5,
+            22.0
+          ]
+        },
+        {
+          "total_edge_len_mm": 71.1,
+          "max_angle_deg": 100.6,
+          "xyz_mm": [
+            -282.7,
+            24.1,
+            88.7
+          ]
+        },
+        {
+          "total_edge_len_mm": 70.7,
+          "max_angle_deg": 93.7,
+          "xyz_mm": [
+            -369.5,
+            24.0,
+            72.2
+          ]
+        },
+        {
+          "total_edge_len_mm": 69.7,
+          "max_angle_deg": 95.0,
+          "xyz_mm": [
+            -302.7,
+            22.9,
+            86.8
+          ]
+        },
+        {
+          "total_edge_len_mm": 69.2,
+          "max_angle_deg": 95.0,
+          "xyz_mm": [
+            -324.6,
+            24.5,
+            83.1
+          ]
+        }
+      ],
+      "source_file": "02c_fairings_upper.sc"
+    },
+    {
+      "body": "Tailboom_Mid_Upper_L",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 88534,
+      "min_wall_mm": 1.408,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 1,
+        "warn_count": 11
+      },
+      "thin_wall_hotspots": [
+        {
+          "min_val": 1.408,
+          "count": 1,
+          "xyz_mm": [
+            -318.2,
+            -24.9,
+            87.8
+          ]
+        }
+      ],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 628.0,
+      "major_sharp_edge_len_mm": 965.5,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 78.2,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -281.0,
+            -17.2,
+            55.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 71.2,
+          "max_angle_deg": 100.6,
+          "xyz_mm": [
+            -282.8,
+            -24.1,
+            88.6
+          ]
+        },
+        {
+          "total_edge_len_mm": 70.5,
+          "max_angle_deg": 94.1,
+          "xyz_mm": [
+            -358.8,
+            -24.3,
+            75.1
+          ]
+        },
+        {
+          "total_edge_len_mm": 70.2,
+          "max_angle_deg": 94.6,
+          "xyz_mm": [
+            -340.6,
+            -24.5,
+            79.6
+          ]
+        },
+        {
+          "total_edge_len_mm": 69.7,
+          "max_angle_deg": 95.0,
+          "xyz_mm": [
+            -302.7,
+            -22.9,
+            86.8
+          ]
+        },
+        {
+          "total_edge_len_mm": 68.7,
+          "max_angle_deg": 95.0,
+          "xyz_mm": [
+            -320.6,
+            -24.5,
+            83.9
+          ]
+        }
+      ],
+      "source_file": "02c_fairings_upper.sc"
+    },
+    {
+      "body": "Dorsal_Spine_Aft",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 107880,
+      "min_wall_mm": null,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 577.4,
+      "major_sharp_edge_len_mm": 824.3,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 56.9,
+          "max_angle_deg": 107.1,
+          "xyz_mm": [
+            -58.4,
+            4.0,
+            90.3
+          ]
+        },
+        {
+          "total_edge_len_mm": 44.6,
+          "max_angle_deg": 109.5,
+          "xyz_mm": [
+            -38.9,
+            9.5,
+            84.3
+          ]
+        },
+        {
+          "total_edge_len_mm": 44.6,
+          "max_angle_deg": 109.5,
+          "xyz_mm": [
+            -38.9,
+            -9.5,
+            84.3
+          ]
+        },
+        {
+          "total_edge_len_mm": 43.6,
+          "max_angle_deg": 94.1,
+          "xyz_mm": [
+            -61.2,
+            -9.2,
+            157.6
+          ]
+        },
+        {
+          "total_edge_len_mm": 43.6,
+          "max_angle_deg": 94.1,
+          "xyz_mm": [
+            -61.2,
+            9.2,
+            157.6
+          ]
+        },
+        {
+          "total_edge_len_mm": 37.5,
+          "max_angle_deg": 92.3,
+          "xyz_mm": [
+            -39.2,
+            11.2,
+            158.2
+          ]
+        }
+      ],
+      "source_file": "03_dorsal_light_cowl.sc"
+    },
+    {
+      "body": "Dorsal_Light_Cowl",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 87080,
+      "min_wall_mm": 1.471,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 1,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [
+        {
+          "min_val": 1.471,
+          "count": 1,
+          "xyz_mm": [
+            115.6,
+            -54.0,
+            23.0
+          ]
+        }
+      ],
+      "knife_edge_total_len_mm": 5.2,
+      "knife_edge_hotspots": [
+        {
+          "min_val": 54.981,
+          "count": 1,
+          "xyz_mm": [
+            60.5,
+            -10.8,
+            56.3
+          ]
+        },
+        {
+          "min_val": 54.989,
+          "count": 1,
+          "xyz_mm": [
+            60.5,
+            10.8,
+            56.3
+          ]
+        }
+      ],
+      "exposed_sharp_total_len_mm": 2179.5,
+      "major_sharp_edge_len_mm": 3130.2,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 132.6,
+          "max_angle_deg": 94.5,
+          "xyz_mm": [
+            148.0,
+            -61.5,
+            35.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 118.6,
+          "max_angle_deg": 94.5,
+          "xyz_mm": [
+            134.0,
+            -61.5,
+            48.2
+          ]
+        },
+        {
+          "total_edge_len_mm": 105.9,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            148.0,
+            61.5,
+            26.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 104.3,
+          "max_angle_deg": 94.5,
+          "xyz_mm": [
+            122.0,
+            61.5,
+            48.2
+          ]
+        },
+        {
+          "total_edge_len_mm": 102.2,
+          "max_angle_deg": 94.5,
+          "xyz_mm": [
+            144.1,
+            61.5,
+            44.9
+          ]
+        },
+        {
+          "total_edge_len_mm": 101.1,
+          "max_angle_deg": 94.5,
+          "xyz_mm": [
+            126.0,
+            54.0,
+            22.0
+          ]
+        }
+      ],
+      "source_file": "03_dorsal_light_cowl.sc"
+    },
+    {
+      "body": "Cowl_TubeClamp_Lower",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 38978,
+      "min_wall_mm": 2.523,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 689.6,
+      "major_sharp_edge_len_mm": 997.6,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 143.2,
+          "max_angle_deg": 93.2,
+          "xyz_mm": [
+            132.9,
+            -61.8,
+            43.7
+          ]
+        },
+        {
+          "total_edge_len_mm": 120.2,
+          "max_angle_deg": 93.2,
+          "xyz_mm": [
+            144.0,
+            -54.0,
+            29.4
+          ]
+        },
+        {
+          "total_edge_len_mm": 97.3,
+          "max_angle_deg": 93.2,
+          "xyz_mm": [
+            144.0,
+            54.0,
+            41.3
+          ]
+        },
+        {
+          "total_edge_len_mm": 96.8,
+          "max_angle_deg": 93.2,
+          "xyz_mm": [
+            112.0,
+            -54.0,
+            41.3
+          ]
+        },
+        {
+          "total_edge_len_mm": 96.8,
+          "max_angle_deg": 93.2,
+          "xyz_mm": [
+            112.0,
+            54.0,
+            41.3
+          ]
+        },
+        {
+          "total_edge_len_mm": 70.9,
+          "max_angle_deg": 91.5,
+          "xyz_mm": [
+            144.0,
+            54.0,
+            22.6
+          ]
+        }
+      ],
+      "source_file": "03_dorsal_light_cowl.sc"
+    },
+    {
+      "body": "Nose_Bezel_Fairing",
+      "status": "PASS",
+      "watertight": true,
+      "triangles": 80810,
+      "min_wall_mm": 2.683,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 0.0,
+      "major_sharp_edge_len_mm": 0,
+      "major_exposed_sharp_edges": [],
+      "source_file": "03_dorsal_light_cowl.sc"
+    },
+    {
+      "body": "Tailboom_Aft",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 75272,
+      "min_wall_mm": null,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 542.8,
+      "major_sharp_edge_len_mm": 893.1,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 80.7,
+          "max_angle_deg": 106.4,
+          "xyz_mm": [
+            -487.8,
+            -29.1,
+            26.3
+          ]
+        },
+        {
+          "total_edge_len_mm": 80.7,
+          "max_angle_deg": 106.2,
+          "xyz_mm": [
+            -487.8,
+            -26.3,
+            -29.1
+          ]
+        },
+        {
+          "total_edge_len_mm": 80.7,
+          "max_angle_deg": 107.0,
+          "xyz_mm": [
+            -487.8,
+            26.3,
+            29.1
+          ]
+        },
+        {
+          "total_edge_len_mm": 79.0,
+          "max_angle_deg": 107.6,
+          "xyz_mm": [
+            -487.8,
+            25.5,
+            -29.8
+          ]
+        },
+        {
+          "total_edge_len_mm": 63.0,
+          "max_angle_deg": 106.4,
+          "xyz_mm": [
+            -474.9,
+            -33.4,
+            38.7
+          ]
+        },
+        {
+          "total_edge_len_mm": 63.0,
+          "max_angle_deg": 106.2,
+          "xyz_mm": [
+            -474.9,
+            -38.7,
+            -33.4
+          ]
+        }
+      ],
+      "source_file": "04_tailboom_modules.sc"
+    },
+    {
+      "body": "Ventral_Keel_Aft",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 27332,
+      "min_wall_mm": 1.605,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 5
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 882.4,
+      "major_sharp_edge_len_mm": 1331.8,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 94.3,
+          "max_angle_deg": 105.2,
+          "xyz_mm": [
+            -292.9,
+            3.5,
+            -125.1
+          ]
+        },
+        {
+          "total_edge_len_mm": 85.5,
+          "max_angle_deg": 93.6,
+          "xyz_mm": [
+            -209.7,
+            11.9,
+            -128.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 78.9,
+          "max_angle_deg": 93.6,
+          "xyz_mm": [
+            -199.0,
+            -2.2,
+            -124.3
+          ]
+        },
+        {
+          "total_edge_len_mm": 73.7,
+          "max_angle_deg": 99.6,
+          "xyz_mm": [
+            -295.8,
+            6.2,
+            -100.8
+          ]
+        },
+        {
+          "total_edge_len_mm": 73.4,
+          "max_angle_deg": 105.2,
+          "xyz_mm": [
+            -294.0,
+            -10.6,
+            -113.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 59.3,
+          "max_angle_deg": 91.5,
+          "xyz_mm": [
+            -209.7,
+            -16.6,
+            -128.5
+          ]
+        }
+      ],
+      "source_file": "07_keel_ballast.sc"
+    },
+    {
+      "body": "Ventral_Keel_Fore",
+      "status": "WARN",
+      "watertight": true,
+      "triangles": 34216,
+      "min_wall_mm": null,
+      "thin_samples": {
+        "crit_lt_mm": 0.8,
+        "fail_lt_mm": 1.5,
+        "warn_lt_mm": 2.0,
+        "crit_count": 0,
+        "fail_count": 0,
+        "warn_count": 0
+      },
+      "thin_wall_hotspots": [],
+      "knife_edge_total_len_mm": 0.0,
+      "knife_edge_hotspots": [],
+      "exposed_sharp_total_len_mm": 1072.9,
+      "major_sharp_edge_len_mm": 1560.6,
+      "major_exposed_sharp_edges": [
+        {
+          "total_edge_len_mm": 95.4,
+          "max_angle_deg": 112.2,
+          "xyz_mm": [
+            -69.7,
+            2.4,
+            -128.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 80.2,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -130.7,
+            7.1,
+            -128.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 77.4,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -128.3,
+            -11.9,
+            -128.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 60.5,
+          "max_angle_deg": 90.0,
+          "xyz_mm": [
+            -117.6,
+            21.2,
+            -128.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 59.9,
+          "max_angle_deg": 111.8,
+          "xyz_mm": [
+            -69.7,
+            -16.6,
+            -128.5
+          ]
+        },
+        {
+          "total_edge_len_mm": 55.8,
+          "max_angle_deg": 112.2,
+          "xyz_mm": [
+            -62.4,
+            7.8,
+            -111.0
+          ]
+        }
+      ],
+      "source_file": "07_keel_ballast.sc"
+    }
+  ]
+}

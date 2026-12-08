@@ -1,0 +1,76 @@
+{
+  "pdu_1board_components_usd": 108.66,
+  "pdu_with_5pcbs_usd": 140.66,
+  "categories": {
+    "1. Watertight Enclosure & Subsea Hardware": {
+      "low": 1008.0,
+      "exp": 1087.0,
+      "high": 1194.0
+    },
+    "2. Propulsion System (4x 12S Thrusters + ESC)": {
+      "low": 461.0,
+      "exp": 595.0,
+      "high": 797.0
+    },
+    "3. Avionics & Onboard Compute": {
+      "low": 159.0,
+      "exp": 221.99,
+      "high": 249.0
+    },
+    "4. Custom 4-Layer Carrier PDU v3 (PCBA + Parts)": {
+      "low": 136.2,
+      "exp": 156.55,
+      "high": 190.0
+    },
+    "5. 12S Battery & Off-Board 100A Wiring Harness": {
+      "low": 272.0,
+      "exp": 336.0,
+      "high": 402.0
+    },
+    "6. Custom Metal Fabrication (SendCutSend)": {
+      "low": 29.0,
+      "exp": 35.0,
+      "high": 123.0
+    },
+    "7. 3D Printing Filament & Buoyancy Pour Foam": {
+      "low": 270.0,
+      "exp": 322.0,
+      "high": 420.0
+    },
+    "8. SS316 Marine Fasteners, Inserts & Hardware": {
+      "low": 76.0,
+      "exp": 104.0,
+      "high": 148.0
+    },
+    "9. Assembly Consumables, Thermal Pads & Sealants": {
+      "low": 46.0,
+      "exp": 65.0,
+      "high": 88.0
+    },
+    "10. Topside Tether, Control & 12S Charging (GSE)": {
+      "low": 650.0,
+      "exp": 1080.0,
+      "high": 1305.0
+    }
+  },
+  "rov_only": {
+    "low": 2457.2,
+    "exp": 2922.54,
+    "high": 3611.0
+  },
+  "gse_only": {
+    "low": 650.0,
+    "exp": 1080.0,
+    "high": 1305.0
+  },
+  "turnkey_50m": {
+    "low": 3107.2,
+    "exp": 4002.54,
+    "high": 4916.0
+  },
+  "turnkey_50m_with_10pct_ship_tax": {
+    "low": 3417.92,
+    "exp": 4402.79,
+    "high": 5407.6
+  }
+}

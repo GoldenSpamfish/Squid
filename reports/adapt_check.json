@@ -1,0 +1,27 @@
+{
+  "sc_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\cad\\parts\\02_quad_shroud_module.sc",
+  "pass": true,
+  "elapsed_s": 52.13,
+  "cases": [
+    {
+      "param": "tube_od",
+      "expression": "116.3",
+      "pass": true,
+      "elapsed_s": 25.76,
+      "errors": [],
+      "failures": [],
+      "gaps": [],
+      "fixed": []
+    },
+    {
+      "param": "tube_od",
+      "expression": "112.3",
+      "pass": true,
+      "elapsed_s": 22.7,
+      "errors": [],
+      "failures": [],
+      "gaps": [],
+      "fixed": []
+    }
+  ]
+}

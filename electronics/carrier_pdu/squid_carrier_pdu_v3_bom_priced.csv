@@ -1,0 +1,51 @@
+Reference,Qty,Value,MPN,Footprint,Unit_USD,Ext_USD,Description
+C1,1,1.0uF_100V,TDK CGA6M3X7S2A105K,Capacitor_SMD:C_1210_3225Metric,0.42,0.42,Entry X-Cap C_X0 (5th-Order Double-Pi EMI Filter)
+"C2,C4",2,4.7uF_100V,TDK C3225X7S2A475K,Capacitor_SMD:C_1210_3225Metric,0.55,1.10,"Mid-Stage X-Cap C_X1,U1 Input HF Bypass MLCC"
+C3,1,100uF_63V,Panasonic EEU-FR1J101,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,0.65,0.65,Middlebrook Bulk Damper Cap (Zout < 0.98 Ohm)
+C5,1,100nF_100V,Murata GCM188R72A104KA64D,Capacitor_SMD:C_0603_1608Metric,0.12,0.12,U1 Input VHF Bypass MLCC
+"C6,C7",2,1nF_2kV_Y,Murata GR331AD72J102KW01D,Capacitor_SMD:C_1206_3216Metric,0.35,0.70,"Primary-to-Secondary CM Bypass Y-Cap (+Vin to GND),Primary-to-Secondary CM Bypass Y-Cap (PGND_CM to GND)"
+C8,1,470uF_25V,Panasonic EEU-FR1E471,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,0.55,0.55,
+"C9,C12,C13",3,10uF_25V,Murata GRM31CR71E106KA12L,Capacitor_SMD:C_1206_3216Metric,0.25,0.75,
+"C10,C14",2,100nF_25V,Murata GRM188R71E104KA01D,Capacitor_SMD:C_0603_1608Metric,0.08,0.16,
+C15,1,470uF_16V_Poly,Panasonic 16SEPF470M,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,1.65,1.65,
+"C16,C17",2,22uF_16V,Murata GRM31CR61C226KE15L,Capacitor_SMD:C_1206_3216Metric,0.30,0.60,
+C18,1,100nF_16V,Murata GRM188R71E104KA01D,Capacitor_SMD:C_0603_1608Metric,0.08,0.08,
+C19,1,10nF_100V,Murata GRM188R72A103KA01D,Capacitor_SMD:C_0603_1608Metric,0.10,0.10,
+C20-C22,3,100nF,Murata GRM188R71E104KA01D,Capacitor_SMD:C_0603_1608Metric,0.08,0.24,
+D1,1,SMBJ58A,Littelfuse SMBJ58A,Diode_SMD:D_SMB,0.45,0.45,58V Standoff 600W TVS Surge Clamp (68V Regen -> <67.7V)
+F1,1,5A_MiniBlade,Keystone 3568 + Littelfuse 0297005,Fuse:Fuseholder_Blade_Mini_Keystone_3568,1.85,1.85,5A 58V Mini-Blade Aux Fuse
+FB1,1,60R_6A,Wuerth 742792112,Inductor_SMD:L_1206_3216Metric,0.38,0.38,6A High-Current 5V Output EMI Ferrite Bead
+J1,1,XT30PW-M_12S_AUX,Amass XT30PW-M,Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,0.95,0.95,"12S Aux Input (<1.2A): Pin 2=+, Pin 1=-"
+J2,1,MicroFit_12P_Umbilical,Molex 0430451200,Connector_Molex:Molex_Micro-Fit_3.0_43045-1200_2x06_P3.00mm_Horizontal,3.45,3.45,"Rear Split-Sled Umbilical: Pins 6/5=TETHER_P/N (top quiet), 4=GND shield, 3/2/1/7=DShot, 8=Telem, 10=+12V, 12=LumenPWM"
+J3,1,JST-SH_8P_FC_ESC,JST SM08B-SRSS-TB,Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal,0.72,0.72,FC ESC/DShot/Telem/LumenPWM (PIN 1 VBAT = NC!)
+J4,1,JST-GH_2P_FC_12V,JST SM02B-GHS-TB,Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal,0.48,0.48,Flight Controller 12V Regulated Power
+J5,1,JST-XH_4P_FathomX,JST B4B-XH-A,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,0.38,0.38,Fathom-X Quiet 12V + 100-Ohm Faraday-Guarded TETHER_P/N
+J6,1,HDR_2x3_Pi5_5V_5A,Amphenol 68001-106HLF,Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical,0.55,0.55,"Raspberry Pi 5 Dual-Redundant 5V 5A Power (Pins 1,3,5=+5V; 2,4,6=GND)"
+J7,1,JST-XH_2P_Bilge,JST B2B-XH-A,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,0.28,0.28,Bilge Water-Ingress Probe Input
+J8,1,JST-GH_5P_I2C_Leak,JST SM05B-GHS-TB,Connector_JST:JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal,0.62,0.62,"FC I2C Bus (+3V3, SCL, SDA) + Active-LOW Bilge Leak Interrupt"
+L1,1,WE-SL2_2.2mH,Wuerth 744227,Inductor_SMD:L_CommonMode_Wuerth_WE-SL2,4.25,4.25,2.2mH 1.5A Common-Mode Choke (22uH DM leakage)
+L2,1,22uH_2.5A,Wuerth 744777122,Inductor_SMD:L_Wuerth_WE-PD-Typ-7345,2.95,2.95,22uH 2.5A Shielded DM Filter Inductor
+L3,1,4.7uH_4.2A,Wuerth 744777004,Inductor_SMD:L_Wuerth_WE-PD-Typ-7345,2.90,2.90,"Inter-Stage 12V EMI Barrier (-55 dB @ 500kHz, -76 dB @ 10MHz)"
+LED1,1,RED_12S,Lite-On LTST-C191,LED_SMD:LED_0603_1608Metric,0.15,0.15,
+LED2,1,BLU_12V,Lite-On LTST-C191,LED_SMD:LED_0603_1608Metric,0.15,0.15,
+LED3,1,GRN_5V,Lite-On LTST-C191,LED_SMD:LED_0603_1608Metric,0.15,0.15,
+MH1,1,"M2.5_19.5,3.7",M2.5 NPTH,MountingHole:MountingHole_2.7mm_M2.5,0.00,0.00,
+MH2,1,"M2.5_75.5,3.7",M2.5 NPTH,MountingHole:MountingHole_2.7mm_M2.5,0.00,0.00,
+MH3,1,"M2.5_19.5,34.3",M2.5 NPTH,MountingHole:MountingHole_2.7mm_M2.5,0.00,0.00,
+MH4,1,"M2.5_75.5,34.3",M2.5 NPTH,MountingHole:MountingHole_2.7mm_M2.5,0.00,0.00,
+R1,1,50mR_1%_1W,Bourns CRM1206-FX-R050ELF,Resistor_SMD:R_1206_3216Metric,0.45,0.45,12S Aux Current Sense Shunt (Kelvin)
+"R2,R3",2,10R,Yageo RC0603FR-0710RL,Resistor_SMD:R_0603_1608Metric,0.05,0.10,
+R4,1,0.82R_1206,Yageo RC1206FR-070R82L,Resistor_SMD:R_1206_3216Metric,0.12,0.12,Middlebrook Damping Resistor (+30.4 dB stability margin)
+"R5,R10-R12",4,100k,Yageo RC0603FR-07100KL,Resistor_SMD:R_0603_1608Metric,0.05,0.20,
+"R8,R9",2,4.7k,Yageo RC0603FR-074K7L,Resistor_SMD:R_0603_1608Metric,0.05,0.10,
+R13,1,1M,Yageo RC0603FR-071ML,Resistor_SMD:R_0603_1608Metric,0.05,0.05,
+R14,1,10k,Yageo RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,0.05,0.05,
+R15,1,22k_1206,Yageo,Resistor_SMD:R_1206_3216Metric,0.08,0.08,
+R16,1,4.7k,Yageo,Resistor_SMD:R_0603_1608Metric,0.05,0.05,
+R17,1,1.5k,Yageo,Resistor_SMD:R_0603_1608Metric,0.05,0.05,
+R18,1,0R_STAR_TIE,Yageo RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,0.08,0.08,Single-Point Star Ground Bridge (PGND_CM <-> GND at U1 for INA238 & DShot Ref)
+U1,1,THL40-4812WI,TRACO Power THL 40-4812WI,Converter_DCDC:Converter_DCDC_TRACO_THL40-xxxxWI_THT,65.55,65.55,18-75Vin -> 12V 3.35A 40W 6-Sided Metal-Shielded EN 55032 Class B
+U2,1,RPM5.0-6.0,RECOM RPM5.0-6.0,Converter_DCDC:Converter_DCDC_RECOM_RPMx.x-x.0,9.35,9.35,4-15Vin -> 5.0V 6.0A 6-Sided Shielded PoL Buck (EN 55032 Class B)
+U3,1,INA238AIDGSR,TI INA238AIDGSR,Package_SO:MSOP-10_3x3mm_P0.5mm,4.20,4.20,85V 16-Bit I2C High-Side Power Monitor (Addr 0x40)
+U4,1,LM393DR,TI LM393DR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,0.45,0.45,Dual Comparator — Bilge Leak Detector w/ Hysteresis
+PCB,5,Squid_Carrier_PDU_v3 (90x38mm 4L ENIG),JLCPCB JLC04161H-7628 1.6mm 1oz,90.0 x 38.0 mm,6.40,32.00,5x 4-layer ENIG PCBs incl. air shipping (minimum lot)

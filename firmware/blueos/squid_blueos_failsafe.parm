@@ -1,0 +1,15 @@
+# ============================================================================
+# Project Squid — Lake-Day Failsafe Overlay for Real BlueOS + Fathom-X Stack
+# ============================================================================
+# Loaded on top of `squid_sitl.parm` when launching with `--blueos`.
+# Verified against ArduSub Parameters.cpp:
+#   FS_GCS_ENABLE:  0=Disabled, 1=Warn only, 2=Disarm, 3=Depth Hold, 4=Surface
+#   FS_PILOT_INPUT: 0=Disabled, 1=Warn only, 2=Disarm
+# Cutting the emulated Fathom-X tether (`fathomx_link.sh cut`) triggers real
+# onboard disarming after 5.0 s so Squid's positive buoyancy surfaces safely!
+# ============================================================================
+
+FS_GCS_ENABLE    2
+FS_GCS_TIMEOUT   5.0
+FS_PILOT_INPUT   2
+FS_PILOT_TIMEOUT 3.0

@@ -1,0 +1,67 @@
+{
+  "name": "Project Squid V8 — Physical Retention & Load-Path Config",
+  "ground_bodies": [
+    "Ref_WTE_Tube",
+    "Ref_WTE_Flange_Fore",
+    "Ref_WTE_EndCap_Aft",
+    "Ref_WTE_Dome"
+  ],
+  "ignore_prefixes": [
+    "Cable_",
+    "Wire_",
+    "Conn_",
+    "Dowel_",
+    "Ref_Fuse_",
+    "Ref_Propeller_Blade_"
+  ],
+  "fastener_prefixes": [
+    "Screw_",
+    "Bolt_",
+    "Pin_"
+  ],
+  "insert_prefixes": [
+    "Insert_"
+  ],
+  "declared_joints": [
+    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_M14_UR", "mechanism": "factory_thread", "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"},
+    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_M14_UL", "mechanism": "factory_thread", "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"},
+    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_M14_LL", "mechanism": "factory_thread", "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"},
+    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_M14_LR", "mechanism": "factory_thread", "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"},
+    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_Lumen",  "mechanism": "factory_thread", "note": "M10 WetLink penetrator threaded + O-ring into rear aluminum endcap"},
+    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_Tether", "mechanism": "factory_thread", "note": "M10 WetLink penetrator threaded + O-ring into rear aluminum endcap"},
+    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_Bar30",  "mechanism": "factory_thread", "note": "Blue Robotics Bar30 300m MS5837-30BA wet depth sensor threaded + O-ring into 8th M10 port on rear aluminum endcap"},
+    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_Vent",   "mechanism": "factory_thread", "note": "M10 vacuum vent plug threaded + O-ring into rear aluminum endcap"},
+    {"a": "Sled_Fore",          "b": "Ref_Compass_IST8310", "mechanism": "vhb_nonmagnetic_mount", "note": "External I2C IST8310 compass mounted forward of 12S battery on Sled_Fore via non-magnetic 3M VHB foam pad"},
+    {"a": "Ref_Lumen_R2",       "b": "Ref_Lumen_R2_Lens", "mechanism": "factory_seal", "note": "Factory-sealed Blue Robotics Lumen R2 bezel & acrylic lens"},
+    {"a": "Sled_Aft",           "b": "Ref_LiPo_12S_Stick", "mechanism": "captive_chute_and_bolted_stop", "note": "Positive 6-DOF retention: ±Y captive guide walls & walled -Y 10AWG partition (0.4mm slip), +X Sled_Fore bulkhead, -X bolted Battery_Rear_Stop U-gate (2x M3 SHCS), and 3mm closed-cell EPDM preload pads"},
+    {"a": "Ref_WTE_EndCap_Aft", "b": "Sled_Aft",           "mechanism": "dowel_and_flange_compression", "note": "Tool-free Option B slide-out drawer: 2x SS316 rear alignment dowel pins (Y=±21.5, Z=-39.2) + 3mm 360-deg EPDM pad pockets + axial front bumper compression"},
+    {"a": "Ref_WTE_Flange_Fore","b": "Nose_Bezel_Fairing", "mechanism": "flange_clamped", "note": "Aerodynamic ogive nose bezel fairing clamped coaxially to front aluminum locking flange (pops off with dome for 5-second battery swap)"},
+    {"a": "Ref_F5085_Motor",    "b": "Ref_Propeller_Hub", "mechanism": "prop_shaft_pin_and_nut", "note": "Real 3-blade Ø120mm Kaplan ROV propeller hub keyed onto Ø8mm rear-output motor shaft with cross-drive pin & M8 prop locknut"},
+    {"a": "Ref_F5085_Motor (Asm_Quad_UR_000:2)", "b": "Ref_Propeller_Hub (Asm_Quad_UR_000:2)", "mechanism": "prop_shaft_pin_and_nut", "note": "UL 3-blade Ø120mm Kaplan propeller hub keyed onto Ø8mm rear-output motor shaft"},
+    {"a": "Ref_F5085_Motor (Asm_Quad_UR_000:3)", "b": "Ref_Propeller_Hub (Asm_Quad_UR_000:3)", "mechanism": "prop_shaft_pin_and_nut", "note": "LL 3-blade Ø120mm Kaplan propeller hub keyed onto Ø8mm rear-output motor shaft"},
+    {"a": "Ref_F5085_Motor (Asm_Quad_UR_000:4)", "b": "Ref_Propeller_Hub (Asm_Quad_UR_000:4)", "mechanism": "prop_shaft_pin_and_nut", "note": "LR 3-blade Ø120mm Kaplan propeller hub keyed onto Ø8mm rear-output motor shaft"},
+    {"a": "Ref_Propeller_Hub", "b": "Motor_AftSpinner",   "mechanism": "prop_nut_clamped", "note": "Streamlined 11.5-deg boat-tail aft spinner cap seated dead-flush behind propeller hub (X=-245.5) over M8 prop nut"},
+    {"a": "Ref_Propeller_Hub (Asm_Quad_UR_000:2)", "b": "Motor_AftSpinner (Asm_Quad_UR_000:2)", "mechanism": "prop_nut_clamped", "note": "UL boat-tail aft spinner cap seated behind propeller hub over M8 prop nut"},
+    {"a": "Ref_Propeller_Hub (Asm_Quad_UR_000:3)", "b": "Motor_AftSpinner (Asm_Quad_UR_000:3)", "mechanism": "prop_nut_clamped", "note": "LL boat-tail aft spinner cap seated behind propeller hub over M8 prop nut"},
+    {"a": "Ref_Propeller_Hub (Asm_Quad_UR_000:4)", "b": "Motor_AftSpinner (Asm_Quad_UR_000:4)", "mechanism": "prop_nut_clamped", "note": "LR boat-tail aft spinner cap seated behind propeller hub over M8 prop nut"}
+  ],
+  "keyed_or_captured_bodies": [
+    "Ref_Ballast_Aft_1",
+    "Ref_Ballast_Mid_Bot",
+    "Ref_Ballast_Fore_Bot",
+    "Motor_NoseCone",
+    "Motor_NoseCone (Asm_Quad_UR_000:2)",
+    "Motor_NoseCone (Asm_Quad_UR_000:3)",
+    "Motor_NoseCone (Asm_Quad_UR_000:4)"
+  ],
+  "declared_open_holes": [
+    {"center": [-74.0, -12.0, -88.0], "tol_mm": 12.0, "note": "ForeBlend_Lower (LL) belly water-drain vent"},
+    {"center": [-74.0, -88.0, -12.0], "tol_mm": 12.0, "note": "ForeBlend_Lower (LL) port air-bleed vent"},
+    {"center": [-74.0,  12.0, -88.0], "tol_mm": 12.0, "note": "ForeBlend_Lower (LR) belly water-drain vent"},
+    {"center": [-74.0,  88.0, -12.0], "tol_mm": 12.0, "note": "ForeBlend_Lower (LR) starboard air-bleed vent"},
+    {"center": [-378.0, -16.0, -68.0], "tol_mm": 15.0, "note": "Tailboom_Mid_Lower (LL) belly water-drain vent"},
+    {"center": [-378.0, -68.0, -16.0], "tol_mm": 15.0, "note": "Tailboom_Mid_Lower (LL) port air-bleed vent"},
+    {"center": [-378.0,  16.0, -68.0], "tol_mm": 15.0, "note": "Tailboom_Mid_Lower (LR) belly water-drain vent"},
+    {"center": [-378.0,  68.0, -16.0], "tol_mm": 15.0, "note": "Tailboom_Mid_Lower (LR) starboard air-bleed vent"}
+  ]
+}

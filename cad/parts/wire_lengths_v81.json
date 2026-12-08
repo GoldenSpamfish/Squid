@@ -1,0 +1,218 @@
+{
+  "Cable_Motor_PhaseA": {
+    "cad_length_mm": 166.57,
+    "diameter_mm": 2.4,
+    "awg": "14AWG",
+    "desc": "External wet phase lead (station. motor -> M14 penetrator)"
+  },
+  "Cable_Motor_PhaseB": {
+    "cad_length_mm": 166.57,
+    "diameter_mm": 2.4,
+    "awg": "14AWG",
+    "desc": "External wet phase lead (station. motor -> M14 penetrator)"
+  },
+  "Cable_Motor_PhaseC": {
+    "cad_length_mm": 166.57,
+    "diameter_mm": 2.4,
+    "awg": "14AWG",
+    "desc": "External wet phase lead (station. motor -> M14 penetrator)"
+  },
+  "Cable_Lumen_R2": {
+    "cad_length_mm": 359.72,
+    "diameter_mm": 5.6,
+    "awg": "18AWG\u00d73",
+    "desc": "Exterior Lumen R2 wet cable (Lumen -> M10 penetrator)"
+  },
+  "Cable_Fathom_Tether": {
+    "cad_length_mm": 387.78,
+    "diameter_mm": 7.4,
+    "awg": "26AWG 4pr",
+    "desc": "Exterior Fathom tether tail whip (M10 penetrator -> strain shackle)"
+  },
+  "Wire_IntMotor_UR_A": {
+    "cad_length_mm": 37.2,
+    "diameter_mm": 1.2,
+    "awg": "14AWG",
+    "desc": "Internal UR motor phase A (M14 pen -> Rear ESC)"
+  },
+  "Wire_IntMotor_UR_B": {
+    "cad_length_mm": 42.2,
+    "diameter_mm": 1.2,
+    "awg": "14AWG",
+    "desc": "Internal UR motor phase B (M14 pen -> Rear ESC)"
+  },
+  "Wire_IntMotor_UR_C": {
+    "cad_length_mm": 47.2,
+    "diameter_mm": 1.2,
+    "awg": "14AWG",
+    "desc": "Internal UR motor phase C (M14 pen -> Rear ESC)"
+  },
+  "Wire_IntMotor_UL_A": {
+    "cad_length_mm": 37.2,
+    "diameter_mm": 1.2,
+    "awg": "14AWG",
+    "desc": "Internal UL motor phase A (M14 pen -> Rear ESC)"
+  },
+  "Wire_IntMotor_UL_B": {
+    "cad_length_mm": 42.2,
+    "diameter_mm": 1.2,
+    "awg": "14AWG",
+    "desc": "Internal UL motor phase B (M14 pen -> Rear ESC)"
+  },
+  "Wire_IntMotor_UL_C": {
+    "cad_length_mm": 47.2,
+    "diameter_mm": 1.2,
+    "awg": "14AWG",
+    "desc": "Internal UL motor phase C (M14 pen -> Rear ESC)"
+  },
+  "Wire_IntMotor_LR_A": {
+    "cad_length_mm": 107.78,
+    "diameter_mm": 1.2,
+    "awg": "14AWG",
+    "desc": "Internal LR motor phase A (M14 pen -> Rear ESC)"
+  },
+  "Wire_IntMotor_LR_B": {
+    "cad_length_mm": 112.08,
+    "diameter_mm": 1.2,
+    "awg": "14AWG",
+    "desc": "Internal LR motor phase B (M14 pen -> Rear ESC)"
+  },
+  "Wire_IntMotor_LR_C": {
+    "cad_length_mm": 116.38,
+    "diameter_mm": 1.2,
+    "awg": "14AWG",
+    "desc": "Internal LR motor phase C (M14 pen -> Rear ESC)"
+  },
+  "Wire_IntMotor_LL_A": {
+    "cad_length_mm": 107.78,
+    "diameter_mm": 1.2,
+    "awg": "14AWG",
+    "desc": "Internal LL motor phase A (M14 pen -> Rear ESC)"
+  },
+  "Wire_IntMotor_LL_B": {
+    "cad_length_mm": 112.08,
+    "diameter_mm": 1.2,
+    "awg": "14AWG",
+    "desc": "Internal LL motor phase B (M14 pen -> Rear ESC)"
+  },
+  "Wire_IntMotor_LL_C": {
+    "cad_length_mm": 116.38,
+    "diameter_mm": 1.2,
+    "awg": "14AWG",
+    "desc": "Internal LL motor phase C (M14 pen -> Rear ESC)"
+  },
+  "Cable_12S_Series_Red": {
+    "cad_length_mm": 20.28,
+    "diameter_mm": 3.0,
+    "awg": "10AWG",
+    "desc": "12S series bridge (XT60 Aft + -> XT60 Fore -)"
+  },
+  "Cable_12S_ToFuse_Red": {
+    "cad_length_mm": 9.67,
+    "diameter_mm": 3.0,
+    "awg": "10AWG",
+    "desc": "12S pack + to 100A MIDI fuse input"
+  },
+  "Cable_12S_DrawerPos_Red": {
+    "cad_length_mm": 25.68,
+    "diameter_mm": 3.0,
+    "awg": "10AWG",
+    "desc": "100A fuse output through deck slot -> XT90-S (+) drawer half"
+  },
+  "Cable_12S_DrawerNeg_Blk": {
+    "cad_length_mm": 48.18,
+    "diameter_mm": 3.0,
+    "awg": "10AWG",
+    "desc": "12S pack - (XT60 Aft) through deck slot -> XT90-S (-) drawer half"
+  },
+  "Cable_12S_SplitLoop_Red": {
+    "cad_length_mm": 383.17,
+    "diameter_mm": 2.8,
+    "awg": "10AWG",
+    "desc": "12S (+) ESC-to-XT90-S service loop (reaches 35mm outside tube mouth!)"
+  },
+  "Cable_12S_SplitLoop_Blk": {
+    "cad_length_mm": 383.17,
+    "diameter_mm": 2.8,
+    "awg": "10AWG",
+    "desc": "12S (-) ESC-to-XT90-S service loop (reaches 35mm outside tube mouth!)"
+  },
+  "Wire_IntESC_DShot": {
+    "cad_length_mm": 383.97,
+    "diameter_mm": 2.4,
+    "awg": "26AWG\u00d76",
+    "desc": "ESC 4xDShot+GND+Telem service loop (VBAT depinned! -> Micro-Fit)"
+  },
+  "Wire_IntLumen_Pwr": {
+    "cad_length_mm": 459.43,
+    "diameter_mm": 1.6,
+    "awg": "18AWG\u00d72",
+    "desc": "Internal Lumen 12V+GND service loop (M10 pen -> Micro-Fit)"
+  },
+  "Wire_IntTether_Yel": {
+    "cad_length_mm": 459.43,
+    "diameter_mm": 1.6,
+    "awg": "26AWG 1pr",
+    "desc": "Internal Fathom HomePlug pair service loop (M10 pen -> Micro-Fit)"
+  },
+  "Wire_IntLumen_PWM": {
+    "cad_length_mm": 459.43,
+    "diameter_mm": 1.2,
+    "awg": "24AWG",
+    "desc": "Internal Lumen PWM dimming signal service loop (M10 pen -> Micro-Fit)"
+  },
+  "Wire_12S_ToBuck": {
+    "cad_length_mm": 2.6,
+    "diameter_mm": 2.0,
+    "awg": "18AWG\u00d72",
+    "desc": "12S tap (XT90-S drawer bus -> 12S->12V Buck input)"
+  },
+  "Wire_12V_BuckToBEC": {
+    "cad_length_mm": 18.6,
+    "diameter_mm": 1.8,
+    "awg": "18AWG\u00d72",
+    "desc": "12V regulated rail (12V Buck -> 5V BEC input)"
+  },
+  "Wire_12V_ToFC_FathomX": {
+    "cad_length_mm": 86.0,
+    "diameter_mm": 1.8,
+    "awg": "20AWG\u00d72",
+    "desc": "12V regulated bus (12V Buck -> Lucid H7 FC + Fathom-X + Micro-Fit Lumen tap)"
+  },
+  "Wire_5V_BECToPi": {
+    "cad_length_mm": 186.5,
+    "diameter_mm": 2.0,
+    "awg": "18AWG\u00d72",
+    "desc": "5V 5A BEC rail along +Y raceway (5V BEC -> Pi Zero 2W)"
+  },
+  "Wire_MicroFit_ToFC_DShot": {
+    "cad_length_mm": 14.6,
+    "diameter_mm": 2.2,
+    "awg": "26AWG\u00d77",
+    "desc": "Drawer-side ESC DShot+Telem+Lumen PWM (Micro-Fit -> Lucid H7 JST-SH)"
+  },
+  "Wire_MicroFit_ToFathomX_Teth": {
+    "cad_length_mm": 57.8,
+    "diameter_mm": 2.0,
+    "awg": "26AWG 1pr",
+    "desc": "Drawer-side HomePlug tether pair (Micro-Fit -> Fathom-X terminal)"
+  },
+  "Wire_FC_ToPi_USB": {
+    "cad_length_mm": 97.3,
+    "diameter_mm": 2.0,
+    "awg": "28AWG\u00d74",
+    "desc": "MAVLink telemetry USB/UART (Lucid H7 FC -> Pi Zero 2W)"
+  },
+  "Wire_FathomX_ToPi_Eth": {
+    "cad_length_mm": 10.4,
+    "diameter_mm": 2.8,
+    "awg": "Cat5e+OTG",
+    "desc": "Short Ethernet patch + USB-OTG (Fathom-X RJ45 -> Pi Zero 2W)"
+  },
+  "Wire_IntCam_USB": {
+    "cad_length_mm": 37.8,
+    "diameter_mm": 2.4,
+    "awg": "28AWG\u00d74",
+    "desc": "Shielded USB 2.0 camera cable (Pi Zero 2W -> USB Cam JST-PH)"
+  }
+}

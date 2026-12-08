@@ -1,0 +1,19 @@
+{
+  "m1_top_speed_mps": 4.9,
+  "m1_min_pack_v": 47.37,
+  "m1_min_cav_sigma": 0.42,
+  "m2_dive_12m_final_err_m": 0.02,
+  "m2_dive_12m_overshoot_m": 0.72,
+  "m3_yaw90_err_deg": 0.3,
+  "m3_max_roll_deg": 8.2,
+  "m4_ilos_max_drift_m": 1.15,
+  "m4_ilos_final_drift_m": 0.03,
+  "m5_t1_out_detect_latency_s": 0.32,
+  "m5_t1_out_surfaced": true,
+  "m5_t1_out_final_depth_m": 0.45,
+  "m5_t1_out_max_roll_deg": 35.0,
+  "m6_reverse_depth_hold_err_m": 0.02,
+  "m6_reverse_min_u_mps": -3.66,
+  "m7_leak_final_depth_m": 0.16,
+  "m7_leak_upright": true
+}
