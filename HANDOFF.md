@@ -129,3 +129,50 @@ env-grade system.yaml --live-cad --force
 # 5. Launch Requirements Studio (human edit/lock UI):
 env-reqs system.yaml
 ```
+
+---
+
+## 5. Live 3D Lake Simulator, ArduSub 4.7.3 SITL & BlueOS 1.4.7 + Cockpit Stack
+
+All interactive launchers auto-detect `SQUID_ROOT` and locate Python in order: `$env:SQUID_PYTHON` → `..\VeriMent\.venv` → `..\Environment\.venv` → `.\.venv` → `PATH`.
+
+### Quick Launch Commands (Windows PowerShell from `Squid/`)
+```powershell
+# 1. Full Emulated Companion Stack (3D Orbit Sim + 1080p30 Nose FPV + ArduSub 4.7 SITL + BlueOS 1.4.7 + Cockpit GCS)
+.\firmware\blueos\launch_blueos_sitl.cmd
+
+# 2. ArduSub 4.7.3 SITL + 3D Sim only (no Docker / BlueOS)
+.\firmware\ardusub\launch_sitl_wsl.cmd
+
+# 3. Standalone Python Surrogate 3D Sim (zero WSL2 / Docker needed)
+..\VeriMent\.venv\Scripts\python.exe sim\squid_pilot.py
+```
+
+### WSL2 Prerequisites on the New PC (for Modes 1 & 2)
+1. **ArduSub SITL (one-time build inside WSL2 Ubuntu 24.04):**
+   ```bash
+   git clone --recurse-submodules https://github.com/ArduPilot/ardupilot.git ~/ardupilot
+   cd ~/ardupilot && Tools/environment_install/install-prereqs-ubuntu.sh -y
+   ./waf configure --board sitl && ./waf sub
+   ```
+2. **Docker CE inside WSL2 (for Mode 1 — BlueOS + Cockpit):** Official images (`bluerobotics/blueos-core:1.4.7`, `bluerobotics/cockpit:v1.19.0`) pull automatically on first run of `launch_blueos_sitl.cmd`.
+
+### Hard-Won BlueOS / WebRTC Video Invariants (DO NOT REGRESS!)
+- **Dual-View Architecture (`sim/cockpit_3d.html` + `sim/squid_pilot.py`):** The 3D sim defaults to **Orbit** (`http://127.0.0.1:8766/`), while a dedicated offscreen **4× MSAA `1920×1080` Starvis Nose Dome FPV** WebGL2 pass (`FPV_EYE_FRD`, double-buffered async PBO, Starvis low-light tone curve + 1-LSB anti-banding dither) always streams Nose FPV into BlueOS independently of your sim camera. `squid_pilot.py` enforces single-owner `X-UVC-Client` arbitration so two open sim tabs never strobe `/uvc_frame`.
+- **WebRTC Signaling Proxy (`firmware/blueos/webrtc_signaling_proxy.py`, `:6021 → 127.0.0.1:6022`):** Essential on WSL2 — injects RFC 6184 Constrained Baseline Level 4.0 `a=fmtp:96` (`42e028`, required by Firefox), buffers server ICE until browser SDP Answer (fixes Cockpit v1.19.0 `addIceCandidate` race), strips unreachable Linux Docker bridge IPs (`172.17/30/31.x`, `10.255.x`), and rewrites browser `.local` mDNS candidates to the peer IPv4 to punch Windows 11's WSL2 Hyper-V Firewall.
+- **Flicker-Free 1080p30 H.264:** Keep `firmware/blueos/fathomx_link.sh` strictly FIFO (`delay 4ms rate 75mbit`, no random `netem` jitter that scrambles RTP bursts) and keep `firmware/blueos/rtsp_uvc_bridge.py` single-slice (`threads=1 speed-preset=superfast`, `8000 kbps`, `aq-mode=2`, `mtu=1200`).
+- **Browser Tip:** Open the printed WSL2 Cockpit URL (`http://172.x.x.x:8086/`) in **Firefox** or **Chrome**. If Chrome stalls while Firefox streams cleanly, disable WebRTC local-IP hiding in Chrome extensions (e.g., uBlock Origin).
+- **Optional Future Sync:** `sim/squid_v88_cad.bin` and `sim/squid_plant.py` currently reflect the V9.5 hull & OpenFOAM run (`108.04 N @ 3.5 m/s`); re-running `sim/build_cad_mesh_blender.py` and pointing `squid_plant.py` at `reports/prop_lab/cfd_rov_v98_fine_report.json` (`793k` cells) will sync the 3D cockpit visuals & drag to V9.9.
+- **Pre-Wet-Dive Firmware Note:** Before flashing the physical TBS Lucid H7, restore hardware safety `.parm` overrides (`BRD_SAFETY_DEFLT`, `FS_GCS_ENABLE`, battery failsafes, live Bar30/IST8310/INA238 calibrations).
+
+---
+
+## 6. Git & Starter Prompt for the New Agent
+
+- **Windows Git TLS Tip:** If `git push` hits a Schannel/TLS error on Windows, run:
+  ```powershell
+  git -c http.sslBackend=openssl push origin main
+  ```
+- **Copy-Paste Starter Prompt for the Next Agent:**
+  > Read `HANDOFF.md`, `PROJECT_STATE.md`, and `reports/SQUID_V9_9_PREORDER_VERIFICATION.md` first. Confirm sibling `../VeriMent` is ready (`env-backends`), check `git status`, and tell me what's next before Gate-2 ordering or any build-manual edits.
+
