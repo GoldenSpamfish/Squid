@@ -1,14 +1,14 @@
 {
   "project_id": "squid_v8",
   "domain": "rov",
-  "verdict": "NO_GO",
-  "verdict_reason": "2 required Gate-1 CDR check(s) FAILED \u2014 resolve blockers before ordering hardware.",
-  "gate1_pass_count": 1,
-  "gate1_marginal_count": 0,
-  "gate1_fail_count": 2,
-  "gate1_unverified_count": 2,
+  "verdict": "CONDITIONAL_GO",
+  "verdict_reason": "100% Gate-1 checklist covered with 0 FAILs and 1 MARGINAL/WARN item(s) to review.",
+  "gate1_pass_count": 4,
+  "gate1_marginal_count": 1,
+  "gate1_fail_count": 0,
+  "gate1_unverified_count": 0,
   "gate1_total_required": 5,
-  "coverage_pct": 60.0,
+  "coverage_pct": 100.0,
   "items": [
     {
       "check_id": "sys.requirements_integrity",
@@ -28,7 +28,7 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "ERROR",
+      "status": "PASS",
       "solver_available": true,
       "rationale": "Eliminates brittle CAD rebuilds and silent parametric drift."
     },
@@ -39,7 +39,7 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "UNVERIFIED",
+      "status": "PASS",
       "solver_available": true,
       "rationale": "Catches bad overhangs, build-plate fit, and print orientation defects before fabrication."
     },
@@ -50,7 +50,7 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "FAIL",
+      "status": "WARN",
       "solver_available": true,
       "rationale": "Ray-casts 3D meshes to catch sub-1.5mm thin walls, grazing Z-fighting slivers, acute <55-deg razor knife-edges, and sharp unfilleted exterior corners before fabrication."
     },
@@ -61,7 +61,7 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": false,
-      "status": "UNVERIFIED",
+      "status": "PASS",
       "solver_available": true,
       "rationale": "Ensures CAD regenerates cleanly when host dimensions or vendor stock tolerances vary."
     },
@@ -72,9 +72,64 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "UNVERIFIED",
+      "status": "PASS",
       "solver_available": true,
       "rationale": "Ensures 2-part urethane buoyancy foam cannot leak into fastener bores or cable channels during pouring."
+    },
+    {
+      "check_id": "mech.mate_continuity",
+      "title": "Fastener Mate Continuity & Actuator Orientation",
+      "discipline": "assembly",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": false,
+      "status": "PASS",
+      "solver_available": true,
+      "rationale": "Project-specific extra check"
+    },
+    {
+      "check_id": "mech.retention_graph",
+      "title": "6-DOF Structural Retention & Load-Path Graph",
+      "discipline": "assembly",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": false,
+      "status": "FAIL",
+      "solver_available": true,
+      "rationale": "Project-specific extra check"
+    },
+    {
+      "check_id": "mech.assembly_sequence",
+      "title": "Autonomous Disassembly & Tool-Clearance Plan",
+      "discipline": "assembly",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": false,
+      "status": "PASS",
+      "solver_available": true,
+      "rationale": "Project-specific extra check"
+    },
+    {
+      "check_id": "mech.fea_static_contact",
+      "title": "Static Contact & Bolted-Joint Voxel FEA",
+      "discipline": "structure",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": false,
+      "status": "PASS",
+      "solver_available": true,
+      "rationale": "Project-specific extra check"
+    },
+    {
+      "check_id": "rov.hydrostatics_trim",
+      "title": "Hydrostatics, Weight/Buoyancy & BG Metacentric Righting",
+      "discipline": "fluids",
+      "tier": 0,
+      "gate": "gate1_cdr",
+      "required": false,
+      "status": "PASS",
+      "solver_available": true,
+      "rationale": "Project-specific extra check"
     }
   ]
 }

@@ -72,7 +72,7 @@ local MAX_LOADED_RPM  = 4972.8
 local V_PITCH_MAX     = 10.44288
 local ESC_DEADBAND    = 0.025
 
-local TETH_D_M        = 0.0074       -- Blue Robotics Fathom Tether OD
+local TETH_D_M        = 0.0040       -- Blue Robotics Fathom Slim 1-Pair Tether OD (4.0 mm)
 local TETH_CF_AX      = 0.025
 local TETH_DRAG_LEN_M = 15.0
 

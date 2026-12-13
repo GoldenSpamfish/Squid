@@ -21,6 +21,8 @@ __pycache__/
 **/.sc_history/
 
 # Verification & CAD/FEA/CFD mesh caches + local backup snapshots
+.stl_cache/
+**/.stl_cache/
 .fea_stl_cache/
 .reqs_backups/
 backups/
@@ -29,6 +31,10 @@ reports/env_dossier/.cache/
 reports/env_dossier/cfd_*/
 reports/env_dossier/tier2_*/
 reports/env_dossier/fea_*/
+reports/prop_lab/_seam_tiles/
+reports/prop_lab/*.npz
+renders/*_manual_raw/
+reports/*_manual_raw/
 reports/ardusub_wsl_sitl.log
 eeprom.bin
 

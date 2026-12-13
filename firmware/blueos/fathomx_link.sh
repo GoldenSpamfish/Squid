@@ -82,16 +82,17 @@ apply_tc_netem() {
 
 case "${PROFILE}" in
   nominal)
-    apply_tc_netem "delay 4ms 2ms distribution normal rate 75mbit" "nominal"
-    echo '{"ok":true,"profile":"nominal","rate_mbps":75,"delay_ms":4,"jitter_ms":2,"loss_pct":0,"cut":false}'
+    # Strictly FIFO 4 ms wire propagation delay (no random jitter packet reordering!)
+    apply_tc_netem "delay 4ms rate 75mbit" "nominal"
+    echo '{"ok":true,"profile":"nominal","rate_mbps":75,"delay_ms":4,"jitter_ms":0,"loss_pct":0,"cut":false}'
     ;;
   degraded)
-    apply_tc_netem "delay 45ms 20ms distribution normal loss 3% rate 10mbit" "degraded"
-    echo '{"ok":true,"profile":"degraded","rate_mbps":10,"delay_ms":45,"jitter_ms":20,"loss_pct":3.0,"cut":false}'
+    apply_tc_netem "delay 45ms loss 3% rate 10mbit" "degraded"
+    echo '{"ok":true,"profile":"degraded","rate_mbps":10,"delay_ms":45,"jitter_ms":0,"loss_pct":3.0,"cut":false}'
     ;;
   congested)
-    apply_tc_netem "delay 120ms 40ms distribution normal loss 8% rate 2500kbit" "congested"
-    echo '{"ok":true,"profile":"congested","rate_mbps":2.5,"delay_ms":120,"jitter_ms":40,"loss_pct":8.0,"cut":false}'
+    apply_tc_netem "delay 120ms loss 8% rate 2500kbit" "congested"
+    echo '{"ok":true,"profile":"congested","rate_mbps":2.5,"delay_ms":120,"jitter_ms":0,"loss_pct":8.0,"cut":false}'
     ;;
   cut)
     clear_cut_iptables

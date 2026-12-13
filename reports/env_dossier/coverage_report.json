@@ -1,11 +1,11 @@
 {
   "project_id": "squid_v8",
   "domain": "rov",
-  "verdict": "CONDITIONAL_GO",
-  "verdict_reason": "100% Gate-1 checklist covered with 0 FAILs and 7 MARGINAL/WARN item(s) to review.",
-  "gate1_pass_count": 15,
-  "gate1_marginal_count": 7,
-  "gate1_fail_count": 0,
+  "verdict": "NO_GO",
+  "verdict_reason": "3 required Gate-1 CDR check(s) FAILED \u2014 resolve blockers before ordering hardware.",
+  "gate1_pass_count": 11,
+  "gate1_marginal_count": 8,
+  "gate1_fail_count": 3,
   "gate1_unverified_count": 0,
   "gate1_total_required": 22,
   "coverage_pct": 100.0,
@@ -17,7 +17,7 @@
       "tier": 0,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "PASS",
+      "status": "FAIL",
       "solver_available": true,
       "rationale": "Enforces absolute engineering safety floors and blocks silent loosening of locked requirements or control modes."
     },
@@ -28,7 +28,7 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "WARN",
+      "status": "FAIL",
       "solver_available": true,
       "rationale": "Rejects stale CAD/KiCad JSON reports predating source edits and cross-checks system.yaml against real CAD bodies, KiCad schematics, and cross-domain conservation laws."
     },
@@ -77,6 +77,17 @@
       "rationale": "Ray-casts 3D meshes to catch sub-1.5mm thin walls, grazing Z-fighting slivers, acute <55-deg razor knife-edges, and sharp unfilleted exterior corners before fabrication."
     },
     {
+      "check_id": "mech.seam_protrusion_and_macro_audit",
+      "title": "3D Seam-Protrusion, Void-Intrusion & Macro Contact-Sheet Audit",
+      "discipline": "dfm",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": false,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "Detects buried-loft underside root caps, boolean pocket intrusions, envelope overhangs, and FEA seam notch spikes, and renders a 6-tile close-up macro contact sheet."
+    },
+    {
       "check_id": "mech.mate_continuity",
       "title": "Fastener Mate Continuity & Actuator Orientation",
       "discipline": "assembly",
@@ -94,7 +105,7 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "PASS",
+      "status": "FAIL",
       "solver_available": true,
       "rationale": "Guarantees every structural body has a verified multi-DOF load path to ground with sufficient bolt engagement."
     },
@@ -149,7 +160,7 @@
       "tier": 2,
       "gate": "gate1_cdr",
       "required": false,
-      "status": "UNVERIFIED",
+      "status": "PASS",
       "solver_available": true,
       "rationale": "High-fidelity tet/hex contact, bolt pretension, and structural eigenfrequencies (requires CalculiX backend)."
     },
@@ -171,7 +182,7 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "PASS",
+      "status": "WARN",
       "solver_available": true,
       "rationale": "Zero electrical rule violations, unconnected nets, clearance faults, or silkscreen/copper errors before fab."
     },
@@ -220,6 +231,17 @@
       "rationale": "Full-wave verification for high-speed differential pairs, RF/PLC coupling, and radiated emissions."
     },
     {
+      "check_id": "sw.firmware_sitl",
+      "title": "Firmware-in-the-Loop / Virtual-MCU Emulation (ArduPilot / PX4 / MCU)",
+      "discipline": "software",
+      "tier": 2,
+      "gate": "gate1_cdr",
+      "required": false,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "Verifies real or emulated firmware closed-loop stability, actuator safety gates, fault watchdogs, and telemetry logs before Gate-2 bench hardware spend."
+    },
+    {
       "check_id": "elec.bench_hitl",
       "title": "Bench Electronics & Firmware Hardware-in-the-Loop (Gate 2)",
       "discipline": "software",
@@ -259,7 +281,7 @@
       "tier": 0,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "PASS",
+      "status": "MARGINAL",
       "solver_available": true,
       "rationale": "Verifies cylindrical tube collapse pressure, dome buckling, and foam crush rating with >=2.0x depth safety factor."
     },
@@ -303,7 +325,7 @@
       "tier": 2,
       "gate": "gate1_cdr",
       "required": false,
-      "status": "UNVERIFIED",
+      "status": "WARN",
       "solver_available": true,
       "rationale": "Refines analytical drag & Kort-nozzle inflow estimates via automated OpenFOAM sweep (WSL2/Docker)."
     },
@@ -314,7 +336,7 @@
       "tier": 2,
       "gate": "gate1_cdr",
       "required": false,
-      "status": "UNVERIFIED",
+      "status": "WARN",
       "solver_available": true,
       "rationale": "Runs compiled ArduSub firmware ELF over native UDP JSON physics lockstep + MAVLink arming/PWM/EKF3 verification (upgrades sim fidelity from PYTHON_SURROGATE to FIRMWARE_SITL)."
     },

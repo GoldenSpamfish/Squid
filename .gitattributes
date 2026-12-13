@@ -7,6 +7,12 @@
 *.bat  text eol=crlf
 *.bin  binary
 *.sc   binary
+*.stl  binary
+*.step binary
+*.stp  binary
+*.npz  binary
+*.zip  binary
 *.png  binary
 *.jpg  binary
+*.gif  binary
 *.pdf  binary

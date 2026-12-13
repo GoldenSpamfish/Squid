@@ -20,7 +20,7 @@ import numpy as np
 
 
 class SquidFathomTetherPlugin:
-    name = "Fathom Tether (15m)"
+    name = "Fathom Slim Tether (15m, Ø4.0mm)"
 
     def __init__(self, cg_frd_m: np.ndarray, cfg: Dict[str, Any], rho: float = 1025.0) -> None:
         self.rho = float(rho)
@@ -28,7 +28,7 @@ class SquidFathomTetherPlugin:
         attach_frd = np.array([float(ax), -float(ay), -float(az)], dtype=np.float64) / 1000.0
         self.arm_frd = attach_frd - cg_frd_m
 
-        self.d_m = float(cfg.get("diameter_mm", 7.4)) / 1000.0
+        self.d_m = float(cfg.get("diameter_mm", 4.0)) / 1000.0
         self.length_m = float(cfg.get("drag_length_m", 15.0))
         self.cf_axial = float(cfg.get("cf_axial", 0.025))
         self.cd_normal = float(cfg.get("cd_normal", 1.2))

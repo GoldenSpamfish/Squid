@@ -1,0 +1,2078 @@
+[
+  {
+    "check_id": "rov.pressure_hull_buckling",
+    "title": "Pressure Hull External Buckling, Hoop Stress & Foam Crush",
+    "discipline": "structure",
+    "tier": 0,
+    "status": "MARGINAL",
+    "summary": "Governing mode: 12 lb/ft\u00b3 Pour-Foam Crush @ 85.8 m (SF=2.14x at 40 m target; hoop stress=5.93 MPa).",
+    "solver": "env.pressure_hull",
+    "backend": "windows-native",
+    "margin": 0.14,
+    "confidence_note": "Von Mises/Timoshenko shell buckling with 0.75 imperfection knockdown; dome with NASA SP-8032 0.25 knockdown.",
+    "elapsed_s": 0.162,
+    "cache_key": "f38deaf6ed20e7d8",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:08:02.694331+00:00",
+    "metrics": [
+      {
+        "name": "Target Operating Depth",
+        "value": 40.0,
+        "unit": "m",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Governing Collapse Depth",
+        "value": 85.8,
+        "unit": "m",
+        "limit": ">= 80 m",
+        "margin": 0.14,
+        "status": "MARGINAL"
+      },
+      {
+        "name": "Depth Safety Factor",
+        "value": 2.14,
+        "unit": "x",
+        "limit": ">= 2.0x",
+        "margin": 0.14,
+        "status": "MARGINAL"
+      },
+      {
+        "name": "Tube Buckling Depth",
+        "value": 854.0,
+        "unit": "m",
+        "limit": "n=2 lobes",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Op. Hoop Stress (Lam\u00e9)",
+        "value": 5.93,
+        "unit": "MPa",
+        "limit": "<= 138.0 MPa",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Foam Crush Depth (50% derate)",
+        "value": 85.8,
+        "unit": "m",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Pressure Hull Depth Margin Chart",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\env_dossier\\pressure_hull_margins.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "limits_m": {
+        "Tube Elastic Buckling (n=2)": 853.9542868299135,
+        "Tube Compressive Yield": 1861.1278474267851,
+        "Dome Knockdown Buckling": 661.9889212209076,
+        "12 lb/ft\u00b3 Pour-Foam Crush": 85.75564639872918
+      },
+      "sf_depth": 2.1438911599682298
+    }
+  },
+  {
+    "check_id": "sys.requirements_integrity",
+    "title": "Requirements Lockfile & Hard Safety-Floor Anti-Tamper Gate",
+    "discipline": "software",
+    "tier": 0,
+    "status": "FAIL",
+    "summary": "INTEGRITY BLOCK: 0 hard safety-floor violation(s), 30 loosened/tampered locked requirement(s) (lock=DRIFT)!",
+    "solver": "env.requirements_lock",
+    "backend": "windows-native",
+    "margin": -30.0,
+    "confidence_note": "Guards against silent loosening of safety factors, thermal ceilings, HDT, or required control modes.",
+    "elapsed_s": 0.008,
+    "cache_key": "d5ed518b1077b582",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:08:02.712925+00:00",
+    "metrics": [
+      {
+        "name": "Hard Safety Floor Violations",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Requirements Lockfile Status",
+        "value": "DRIFT",
+        "unit": "",
+        "limit": "MATCH",
+        "margin": -1.0,
+        "status": "FAIL"
+      },
+      {
+        "name": "Loosened Locked Limits",
+        "value": 30,
+        "unit": "",
+        "limit": "0",
+        "margin": -30.0,
+        "status": "FAIL"
+      },
+      {
+        "name": "Snapshot SHA-256 (12)",
+        "value": "f3ecf89b1d52",
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "declared_joint:Nut_PropCoupling_M6",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_F5085_Motor <-> Nut_PropCoupling_M6` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Propeller",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_F5085_Motor <-> Propeller` (`captive_shear_pin_and_nut`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Nut_PropCoupling_M6 (Asm_Quad_UR_000:2)",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_F5085_Motor (Asm_Quad_UR_000:2) <-> Nut_PropCoupling_M6 (Asm_Quad_UR_000:2)` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Propeller (2)",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_F5085_Motor (Asm_Quad_UR_000:2) <-> Propeller (2)` (`captive_shear_pin_and_nut`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Nut_PropCoupling_M6 (Asm_Quad_UR_000:3)",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_F5085_Motor (Asm_Quad_UR_000:3) <-> Nut_PropCoupling_M6 (Asm_Quad_UR_000:3)` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Propeller (Asm_Prop_UR_CW:2)",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_F5085_Motor (Asm_Quad_UR_000:3) <-> Propeller (Asm_Prop_UR_CW:2)` (`captive_shear_pin_and_nut`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Nut_PropCoupling_M6 (Asm_Quad_UR_000:4)",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_F5085_Motor (Asm_Quad_UR_000:4) <-> Nut_PropCoupling_M6 (Asm_Quad_UR_000:4)` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Propeller (2) (Asm_Prop_UL_CCW:2)",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_F5085_Motor (Asm_Quad_UR_000:4) <-> Propeller (2) (Asm_Prop_UL_CCW:2)` (`captive_shear_pin_and_nut`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Lumen_R2_Lens",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_Lumen_R2 <-> Ref_Lumen_R2_Lens` (`factory_seal`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Rear_ESC_Bracket",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Rear_ESC_Bracket` (`factory_flange_standoff_clamp`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_Bar30",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_Bar30` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_Blank_M10_1",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_Blank_M10_1` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_Blank_M10_2",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_Blank_M10_2` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_Blank_M10_3",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_Blank_M10_3` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_Blank_M14_1",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_Blank_M14_1` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_Blank_M14_2",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_Blank_M14_2` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_Blank_M14_3",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_Blank_M14_3` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_Blank_M14_4",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_Blank_M14_4` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_Lumen",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_Lumen` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_M14_LL",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_M14_LL` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_M14_LR",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_M14_LR` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_M14_UL",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_M14_UL` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_M14_UR",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_M14_UR` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_Tether",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_Tether` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Pen_Vent",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Ref_Pen_Vent` (`factory_thread`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Sled_Aft",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_EndCap_Aft <-> Sled_Aft` (`dowel_and_flange_compression`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:ForeBlend_Nose_Lower",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_Tube <-> ForeBlend_Nose_Lower` (`clamshell_tube_clamp`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:ForeBlend_Nose_Upper",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Ref_WTE_Tube <-> ForeBlend_Nose_Upper` (`clamshell_tube_clamp`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_LiPo_12S_Stick",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Sled_Aft <-> Ref_LiPo_12S_Stick` (`captive_chute_and_bolted_stop`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "declared_joint:Ref_Compass_IST8310",
+        "message": "UNAPPROVED DECLARED JOINT vs lockfile: `Sled_Fore <-> Ref_Compass_IST8310` (`vhb_nonmagnetic_mount`) was added to retention_config.json without human lock sign-off!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Prefer real modeled CAD fasteners, or review B-Rep capture proof in the Dossier and deliberately re-lock via `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [],
+    "raw": {
+      "lock_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\requirements.lock.json",
+      "lock_state": "DRIFT",
+      "floor_violations": 0,
+      "loosened_count": 30,
+      "changed_count": 30,
+      "current_sha256": "f3ecf89b1d528470472870bd34951472a5e01fff17f28d563927e9ff7199e126",
+      "declared_joints_count": 30,
+      "declared_joints_sha256": "6eef7e3b2aa0f98635432c53864250084d4a5c7008c7df86c35ebe869a2b996b"
+    }
+  },
+  {
+    "check_id": "sys.artifact_provenance_and_consistency",
+    "title": "Artifact Provenance, Freshness & CAD/KiCad Cross-Verification",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "FAIL",
+    "summary": "Audited 12 ingested report(s) (10 stale, 9 critical), 5 cross-domain physics parity checks (0 mismatch), 7 direct CAD/KiCad ground-truth checks (1 issue), 0 hidden KiCad waiver(s).",
+    "solver": "env.integrity_audit",
+    "backend": "windows-native",
+    "margin": -10.0,
+    "confidence_note": "Verifies reports are fresher than CAD/KiCad source edits and cross-checks system.yaml against real CAD bodies & placed KiCad symbols.",
+    "elapsed_s": 7.655,
+    "cache_key": "63affa8ae37cbebc",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:08:10.380066+00:00",
+    "metrics": [
+      {
+        "name": "Stale Critical Reports",
+        "value": 9,
+        "unit": "",
+        "limit": "0",
+        "margin": -9.0,
+        "status": "FAIL"
+      },
+      {
+        "name": "Cross-Domain Parity Checks",
+        "value": "5/5",
+        "unit": "",
+        "limit": "100%",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Direct CAD/KiCad Ground-Truth",
+        "value": "6/7",
+        "unit": "",
+        "limit": "100%",
+        "margin": null,
+        "status": "FAIL"
+      },
+      {
+        "name": "Hidden KiCad ERC/DRC Waivers",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Placed KiCad Schematic Parts",
+        "value": 67,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "StaleReport:v8_verification_summary.json",
+        "message": "STALE REPORT: `v8_verification_summary.json` is older than CAD source `asm_squid_rov.sc` by 29.4 hr \u2014 ingested PASS/metrics may no longer match current CAD!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run the CAD check (or `env-grade.exe system.yaml --force --live-cad`) after editing `asm_squid_rov.sc`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleReport:sketch_audit.json",
+        "message": "STALE REPORT: `sketch_audit.json` is older than CAD source `asm_squid_rov.sc` by 94.9 hr \u2014 ingested PASS/metrics may no longer match current CAD!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run the CAD check (or `env-grade.exe system.yaml --force --live-cad`) after editing `asm_squid_rov.sc`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleReport:mate_check.json",
+        "message": "STALE REPORT: `mate_check.json` is older than CAD source `asm_squid_rov.sc` by 94.9 hr \u2014 ingested PASS/metrics may no longer match current CAD!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run the CAD check (or `env-grade.exe system.yaml --force --live-cad`) after editing `asm_squid_rov.sc`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleReport:retention_audit.json",
+        "message": "STALE REPORT: `retention_audit.json` is older than CAD source `asm_squid_rov.sc` by 19.6 min \u2014 ingested PASS/metrics may no longer match current CAD!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run the CAD check (or `env-grade.exe system.yaml --force --live-cad`) after editing `asm_squid_rov.sc`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleReport:cavity_audit.json",
+        "message": "STALE REPORT: `cavity_audit.json` is older than CAD source `asm_squid_rov.sc` by 30.8 hr \u2014 ingested PASS/metrics may no longer match current CAD!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run the CAD check (or `env-grade.exe system.yaml --force --live-cad`) after editing `asm_squid_rov.sc`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleReport:adapt_check.json",
+        "message": "STALE REPORT: `adapt_check.json` is older than CAD source `asm_squid_rov.sc` by 102.5 hr \u2014 ingested PASS/metrics may no longer match current CAD!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run the CAD check (or `env-grade.exe system.yaml --force --live-cad`) after editing `asm_squid_rov.sc`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleReport:dfm_final.json",
+        "message": "STALE REPORT: `dfm_final.json` is older than CAD source `asm_squid_rov.sc` by 94.8 hr \u2014 ingested PASS/metrics may no longer match current CAD!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run the CAD check (or `env-grade.exe system.yaml --force --live-cad`) after editing `asm_squid_rov.sc`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleReport:thin_wall_edge_audit.json",
+        "message": "STALE REPORT: `thin_wall_edge_audit.json` is older than CAD source `asm_squid_rov.sc` by 17.9 min \u2014 ingested PASS/metrics may no longer match current CAD!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run the CAD check (or `env-grade.exe system.yaml --force --live-cad`) after editing `asm_squid_rov.sc`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleReport:fea_stator.json",
+        "message": "STALE REPORT: `fea_stator.json` is older than CAD source `02_quad_shroud_module.sc` by 69.2 hr \u2014 ingested PASS/metrics may no longer match current CAD!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run the CAD check (or `env-grade.exe system.yaml --force --live-cad`) after editing `02_quad_shroud_module.sc`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleReport:retention_audit.json",
+        "message": "STALE RETENTION AUDIT: `retention_audit.json` predates edited `squid_retention_config.json` by 4.3 min!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run retention audit (`env-grade.exe --force --live-cad`) after editing retention_config.json.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CAD_Thruster_Count_Mismatch",
+        "message": "`fluids.thrusters` declares 4 thrusters, but CAD contains 8 motor bodies!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Sync thruster count between CAD assembly and `fluids.thrusters`.",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [
+      {
+        "label": "Anti-Cheat Provenance & Parity Dashboard",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\env_dossier\\integrity_provenance_audit.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "pillars": {
+        "CAD Provenance": "FAIL",
+        "EDA Provenance": "PASS",
+        "Physics Parity": "PASS",
+        "CAD/KiCad Truth": "FAIL"
+      },
+      "stale_reports": [
+        {
+          "report": "verification_summary",
+          "file": "v8_verification_summary.json",
+          "newer_source": "asm_squid_rov.sc",
+          "lag_s": 105828.6,
+          "severity": "FAIL"
+        },
+        {
+          "report": "sketch_audit",
+          "file": "sketch_audit.json",
+          "newer_source": "asm_squid_rov.sc",
+          "lag_s": 341799.8,
+          "severity": "FAIL"
+        },
+        {
+          "report": "mate_check",
+          "file": "mate_check.json",
+          "newer_source": "asm_squid_rov.sc",
+          "lag_s": 341761.3,
+          "severity": "FAIL"
+        },
+        {
+          "report": "retention_audit",
+          "file": "retention_audit.json",
+          "newer_source": "asm_squid_rov.sc",
+          "lag_s": 1175.3,
+          "severity": "FAIL"
+        },
+        {
+          "report": "cavity_audit",
+          "file": "cavity_audit.json",
+          "newer_source": "asm_squid_rov.sc",
+          "lag_s": 110823.6,
+          "severity": "FAIL"
+        },
+        {
+          "report": "adapt_check",
+          "file": "adapt_check.json",
+          "newer_source": "asm_squid_rov.sc",
+          "lag_s": 368989.6,
+          "severity": "WARN"
+        },
+        {
+          "report": "dfm_lint",
+          "file": "dfm_final.json",
+          "newer_source": "asm_squid_rov.sc",
+          "lag_s": 341383.8,
+          "severity": "FAIL"
+        },
+        {
+          "report": "thin_wall_audit",
+          "file": "thin_wall_edge_audit.json",
+          "newer_source": "asm_squid_rov.sc",
+          "lag_s": 1076.7,
+          "severity": "FAIL"
+        },
+        {
+          "report": "fea_static",
+          "file": "fea_stator.json",
+          "newer_source": "02_quad_shroud_module.sc",
+          "lag_s": 249092.2,
+          "severity": "FAIL"
+        },
+        {
+          "report": "retention_audit",
+          "file": "retention_audit.json",
+          "newer_source": "squid_retention_config.json",
+          "lag_s": 257.1,
+          "severity": "FAIL"
+        }
+      ],
+      "excluded_eda_waivers": 0,
+      "kicad_placed_count": 67
+    }
+  },
+  {
+    "check_id": "mech.sketch_hygiene",
+    "title": "Sketch Hygiene (0 Fix / 0 DOF / 0 Custom Planes)",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Audited 262 sketches across 8 part files (Fix=0, DOF!=0=0, custom_planes=0).",
+    "solver": "cad_adapters.solidcraft.sketch_audit",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "",
+    "elapsed_s": 24.217,
+    "cache_key": "bafd8f26725bf9ea",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:08:34.610459+00:00",
+    "metrics": [
+      {
+        "name": "Sketches Audited",
+        "value": 262,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Hidden Fix Points",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Non-Zero DOF Sketches",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Floating Custom Planes",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.dfm_lint",
+    "title": "B-Rep DFM & Flat-Bed Printability Audit",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "17 unique (28 total) printed parts; bed fit=YES; max overhang >48\u00b0 = 0.00%; total printed mass = 4.54 kg.",
+    "solver": "cad_adapters.solidcraft.dfm_lint",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "B-Rep/STL print-bed fit & overhang orientation verified on production parts.",
+    "elapsed_s": 41.616,
+    "cache_key": "bafd8f26725bf9ea",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:08:34.610459+00:00",
+    "metrics": [
+      {
+        "name": "Unique Printed Parts",
+        "value": 17,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "All Fit Print Bed",
+        "value": "YES",
+        "unit": "",
+        "limit": "YES",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Max Overhang >48\u00b0",
+        "value": 0.0,
+        "unit": "%",
+        "limit": "<= 5.0%",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Total Printed Mass",
+        "value": 4.54,
+        "unit": "kg",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Total Printed Vol",
+        "value": 4.71,
+        "unit": "L",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "B-Rep DFM Diagnostic Sheet",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\dfm_final.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.mate_continuity",
+    "title": "Fastener Mate Continuity & Actuator Orientation",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Checked 0 bolted mating interfaces across 283 bodies \u2014 0 floating gaps or blind mating faces.",
+    "solver": "cad_adapters.solidcraft.mate_check",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "",
+    "elapsed_s": 41.616,
+    "cache_key": "bafd8f26725bf9ea",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:08:34.611459+00:00",
+    "metrics": [
+      {
+        "name": "Interfaces Checked",
+        "value": 0,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Mate Failures",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.retention_graph",
+    "title": "6-DOF Structural Retention, Load-Path & Declared-Joint B-Rep Proof",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "WARN",
+    "summary": "Audited 76 structural bodies (76/76 grounded, 0 detached), 123 fasteners & 83 joint links: 0 FAIL, 6 WARN; declared joints proof: 30/30 PASS (0 FAIL).",
+    "solver": "cad_adapters.solidcraft.retention_audit + retention_joint_proof",
+    "backend": "windows-native",
+    "margin": -1.0,
+    "confidence_note": "",
+    "elapsed_s": 41.616,
+    "cache_key": "bafd8f26725bf9ea",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:13:01.698127+00:00",
+    "metrics": [
+      {
+        "name": "Structural Bodies Grounded",
+        "value": "76/76",
+        "unit": "",
+        "limit": "76/76",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Fasteners Audited",
+        "value": 123,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Verified Joint Links",
+        "value": 83,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "CRITICAL/FAIL Defects",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Warnings",
+        "value": 6,
+        "unit": "",
+        "limit": "0",
+        "margin": 0.0,
+        "status": "WARN"
+      },
+      {
+        "name": "Declared Joints B-Rep Proof",
+        "value": "30/30 OK",
+        "unit": "",
+        "limit": "30/30 backed",
+        "margin": 1.0,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "Pin_NoseBayonet_Plunger_1",
+        "message": "Fastener `Pin_NoseBayonet_Plunger_1` head bearing ring only 0% supported (0/12 probes) at (179.8, -0.0, 62.6) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Pin_NoseBayonet_Plunger_2",
+        "message": "Fastener `Pin_NoseBayonet_Plunger_2` head bearing ring only 0% supported (0/12 probes) at (179.8, -60.5, -16.2) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "ForeBlend_Nose_Lower",
+        "message": "Unoccupied concave bore \u00d88.0mm (len 9.0mm) on `ForeBlend_Nose_Lower` at (-20.5, 72.0, -15.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "ForeBlend_Nose_Lower",
+        "message": "Unoccupied concave bore \u00d88.0mm (len 9.0mm) on `ForeBlend_Nose_Lower` at (-20.5, -72.0, -15.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "ForeBlend_Nose_Upper",
+        "message": "Unoccupied concave bore \u00d88.0mm (len 9.0mm) on `ForeBlend_Nose_Upper` at (-20.5, -72.0, 15.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "ForeBlend_Nose_Upper",
+        "message": "Unoccupied concave bore \u00d88.0mm (len 9.0mm) on `ForeBlend_Nose_Upper` at (-20.5, 72.0, 15.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [],
+    "raw": {
+      "declared_joint_audit": {
+        "total_declared_joints": 30,
+        "passed": 30,
+        "failed": 0,
+        "warned": 0,
+        "meshes_verified": true,
+        "pass": true,
+        "joints": [
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_M14_UR",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_M14_UL",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_M14_LL",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_M14_LR",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_Lumen",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "M10 WetLink penetrator threaded + O-ring into rear aluminum endcap"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_Tether",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "M10 WetLink penetrator threaded + O-ring into rear aluminum endcap"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_Bar30",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Blue Robotics Bar30 300m MS5837-30BA wet depth sensor threaded + O-ring into 8th M10 port on rear aluminum endcap"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_Vent",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "M10 vacuum vent plug threaded + O-ring into stock BR-102993-007 endcap"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_Blank_M14_1",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Stock M14 blank penetrator sealing spare port on BR-102993-007"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_Blank_M14_2",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Stock M14 blank penetrator sealing spare port on BR-102993-007"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_Blank_M14_3",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Stock M14 blank penetrator sealing spare port on BR-102993-007"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_Blank_M14_4",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Stock M14 blank penetrator sealing spare port on BR-102993-007"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_Blank_M10_1",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Stock M10 blank penetrator sealing spare port on BR-102993-007"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_Blank_M10_2",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Stock M10 blank penetrator sealing spare port on BR-102993-007"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Ref_Pen_Blank_M10_3",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Stock M10 blank penetrator sealing spare port on BR-102993-007"
+          },
+          {
+            "a": "Sled_Fore",
+            "b": "Ref_Compass_IST8310",
+            "mechanism": "vhb_nonmagnetic_mount",
+            "force_source": "Planar Adhesive / VHB (`vhb_nonmagnetic_mount`)",
+            "proof_summary": "overlap=87.7 mm\u00b2 (req >=50), mass=0.5 g (req <=50 g)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "External I2C IST8310 compass mounted forward of 12S battery on Sled_Fore via non-magnetic 3M VHB foam pad"
+          },
+          {
+            "a": "Ref_Lumen_R2",
+            "b": "Ref_Lumen_R2_Lens",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=36.0 mm (1.18\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Factory-sealed Blue Robotics Lumen R2 bezel & acrylic lens"
+          },
+          {
+            "a": "Sled_Aft",
+            "b": "Ref_LiPo_12S_Stick",
+            "mechanism": "captive_chute_and_bolted_stop",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_chute_and_bolted_stop`)",
+            "proof_summary": "Captured on X-axis (6/6 dirs blocked; hits={'+X': 22})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Option A Positive 6-DOF retention: \u00b1Y captive guide walls & open-sided -Y 8AWG drop-in channel (0.4mm slip), integral 45-deg rear stop shoulders on Sled_Aft (-172mm), front bolted Battery_Front_Gate w/ twin push-ribs (2x DIN 464 M3x25 high-grip knurled thumbscrews), and 3mm EPDM preload pads"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Rear_ESC_Bracket",
+            "mechanism": "factory_flange_standoff_clamp",
+            "force_source": "Fasteners (2): Dowel_FlangeStandoff_M3_1, Dowel_FlangeStandoff_M3_2",
+            "proof_summary": "2 bolt(s) verified spanning flange, slip SF=3.8x",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "SendCutSend 0.125in 5052 Al ESC bracket bolted metal-to-metal to factory BR-100665 \u00d894mm M3 holes (Y=\u00b147.0, Z=0.0) via twin \u00d85x15mm round Al FPV standoffs + M3x14 studs installed prior to sled insertion"
+          },
+          {
+            "a": "Ref_WTE_EndCap_Aft",
+            "b": "Sled_Aft",
+            "mechanism": "dowel_and_flange_compression",
+            "force_source": "B-Rep 6-Dir Escape Proof (`dowel_and_flange_compression`)",
+            "proof_summary": "Captured on X-axis (6/6 dirs blocked; hits={'+X': 19})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Zero-machining tool-free slide-out drawer: twin \u00d85x15mm round Al FPV standoffs bolted into factory BR-100665 \u00d894mm M3 holes (Y=\u00b147.0, Z=0.0) + 3mm EPDM pad pockets + axial front bumper compression"
+          },
+          {
+            "a": "Ref_WTE_Tube",
+            "b": "ForeBlend_Nose_Upper",
+            "mechanism": "clamshell_tube_clamp",
+            "force_source": "Fasteners (4): Screw_ClamshellEq_M4_5, Screw_ClamshellEq_M4_6, Screw_ClamshellEq_M4_7...",
+            "proof_summary": "Wrap 360\u00b0, gap 0.00 mm (liner 1.5 mm), split gap 0.59 mm, slip SF=22.3x",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Monolithic H2D split-tube clamshell clamped onto 4in Al WTE tube (real OD 112.03mm + 1.5mm EPDM grip wrap) via 4x M4x18 equator bolts closing 0.60mm Z=0 preload gap + 4x alignment pins to ForeBlend_Aft"
+          },
+          {
+            "a": "Ref_WTE_Tube",
+            "b": "ForeBlend_Nose_Lower",
+            "mechanism": "clamshell_tube_clamp",
+            "force_source": "Fasteners (4): Screw_ClamshellEq_M4_5, Screw_ClamshellEq_M4_6, Screw_ClamshellEq_M4_7...",
+            "proof_summary": "Wrap 360\u00b0, gap 0.00 mm (liner 1.5 mm), split gap 0.60 mm, slip SF=22.3x",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Monolithic H2D lower split-tube clamshell clamped onto 4in Al WTE tube via 4x M4x18 equator bolts closing 0.60mm Z=0 preload gap"
+          },
+          {
+            "a": "Ref_F5085_Motor",
+            "b": "Nut_PropCoupling_M6",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=6.4 mm (0.57\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "SS316 M6x20 hex coupling nut threaded 6.3mm (1.05xD) + Loctite 243 onto Flipsky 5085 M6x8 shaft tip (clamps prop hub @ 3.5 N-m & provides female M6 thread for Screw_AftSpinner_M6)"
+          },
+          {
+            "a": "Ref_F5085_Motor (Asm_Quad_UR_000:2)",
+            "b": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:2)",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=6.4 mm (0.57\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "UL SS316 M6x20 hex coupling nut threaded onto Flipsky 5085 M6x8 shaft tip"
+          },
+          {
+            "a": "Ref_F5085_Motor (Asm_Quad_UR_000:3)",
+            "b": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:3)",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=6.4 mm (0.57\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "LL SS316 M6x20 hex coupling nut threaded onto Flipsky 5085 M6x8 shaft tip"
+          },
+          {
+            "a": "Ref_F5085_Motor (Asm_Quad_UR_000:4)",
+            "b": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:4)",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=6.4 mm (0.57\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "LR SS316 M6x20 hex coupling nut threaded onto Flipsky 5085 M6x8 shaft tip"
+          },
+          {
+            "a": "Ref_F5085_Motor",
+            "b": "Propeller",
+            "mechanism": "captive_shear_pin_and_nut",
+            "force_source": "Captive Drive Pin (Dowel_PropDrive_2mm)",
+            "proof_summary": "Dowel_PropDrive_2mm engages Ref_F5085_Motor (0.11mm) & Propeller (0.19mm), slide-off=-X",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "Custom \u00d896mm CW/CCW Kaplan prop hub keyed on \u00d88mm Flipsky Front-Output-Shaft via captive \u00d82x13.4mm SS316 shear pin (Dowel_PropDrive_2mm @ X=-223.5) and axially clamped by SS316 M6x20 coupling nut (Nut_PropCoupling_M6)"
+          },
+          {
+            "a": "Ref_F5085_Motor (Asm_Quad_UR_000:2)",
+            "b": "Propeller (2)",
+            "mechanism": "captive_shear_pin_and_nut",
+            "force_source": "Captive Drive Pin (Dowel_PropDrive_2mm (Asm_QuadHW_UR_000:2))",
+            "proof_summary": "Dowel_PropDrive_2mm (Asm_QuadHW_UR_000:2) engages Ref_F5085_Motor (Asm_Quad_UR_000:2) (0.11mm) & Propeller (2) (0.19mm), slide-off=-X",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "UL \u00d896mm prop hub keyed by captive Dowel_PropDrive_2mm & clamped by Nut_PropCoupling_M6"
+          },
+          {
+            "a": "Ref_F5085_Motor (Asm_Quad_UR_000:3)",
+            "b": "Propeller (Asm_Prop_UR_CW:2)",
+            "mechanism": "captive_shear_pin_and_nut",
+            "force_source": "Captive Drive Pin (Dowel_PropDrive_2mm (Asm_QuadHW_UR_000:3))",
+            "proof_summary": "Dowel_PropDrive_2mm (Asm_QuadHW_UR_000:3) engages Ref_F5085_Motor (Asm_Quad_UR_000:3) (0.09mm) & Propeller (Asm_Prop_UR_CW:2) (0.18mm), slide-off=-X",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "LL \u00d896mm prop hub keyed by captive Dowel_PropDrive_2mm & clamped by Nut_PropCoupling_M6"
+          },
+          {
+            "a": "Ref_F5085_Motor (Asm_Quad_UR_000:4)",
+            "b": "Propeller (2) (Asm_Prop_UL_CCW:2)",
+            "mechanism": "captive_shear_pin_and_nut",
+            "force_source": "Captive Drive Pin (Dowel_PropDrive_2mm (Asm_QuadHW_UR_000:4))",
+            "proof_summary": "Dowel_PropDrive_2mm (Asm_QuadHW_UR_000:4) engages Ref_F5085_Motor (Asm_Quad_UR_000:4) (0.05mm) & Propeller (2) (Asm_Prop_UL_CCW:2) (0.17mm), slide-off=-X",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": "LR \u00d896mm prop hub keyed by captive Dowel_PropDrive_2mm & clamped by Nut_PropCoupling_M6"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "check_id": "mech.assembly_sequence",
+    "title": "Autonomous Disassembly & Tool-Clearance Plan",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Verified modular assembly sequence with 0 static B-Rep collisions and unobstructed tool access.",
+    "solver": "cad_adapters.solidcraft.assembly_planner",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "",
+    "elapsed_s": 41.616,
+    "cache_key": "bafd8f26725bf9ea",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:13:01.699127+00:00",
+    "metrics": [],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Assembly Sequence Animation",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\renders\\v8_final_ultra\\squid_v8_assembly.gif",
+        "kind": "gif"
+      },
+      {
+        "label": "Assembly Storyboard",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\renders\\v8_final_ultra\\squid_v8_assembly_storyboard.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.parametric_adapt",
+    "title": "Parametric Adaptation Stress-Test",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Swept 2 parametric perturbation case(s) with 0 timeline rebuild errors.",
+    "solver": "cad_adapters.solidcraft.adapt_check",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "",
+    "elapsed_s": 41.616,
+    "cache_key": "bafd8f26725bf9ea",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:13:01.699632+00:00",
+    "metrics": [
+      {
+        "name": "Perturbation Cases",
+        "value": 2,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Rebuild Status",
+        "value": "PASS",
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.fea_static_contact",
+    "title": "Static Contact & Bolted-Joint Voxel FEA",
+    "discipline": "structure",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "ProjectSquid_V9_0_RearShaftKort19A_PeakThrust_Bolted: u_max=0.27 mm, VM_p99=2.49 MPa (SF=18.1x), Z-peel=0.56 MPa, friction_slip_sf=36.48.",
+    "solver": "cad_adapters.solidcraft.fea_check",
+    "backend": "windows-native",
+    "margin": 16.11,
+    "confidence_note": "Orthotropic voxel FEA; validate critical brackets with Tier-2 CalculiX continuum FEA (`env-fea`) & bench coupon.",
+    "elapsed_s": 41.616,
+    "cache_key": "bafd8f26725bf9ea",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:13:01.700639+00:00",
+    "metrics": [
+      {
+        "name": "Max Deflection",
+        "value": 0.267,
+        "unit": "mm",
+        "limit": "<= 1.0 mm",
+        "margin": 0.73,
+        "status": "PASS"
+      },
+      {
+        "name": "Von Mises (p99)",
+        "value": 2.49,
+        "unit": "MPa",
+        "limit": "<= 22.5 MPa",
+        "margin": 17.11,
+        "status": "PASS"
+      },
+      {
+        "name": "Von Mises (Peak)",
+        "value": 11.58,
+        "unit": "MPa",
+        "limit": "<= 45.0 MPa",
+        "margin": 2.89,
+        "status": "PASS"
+      },
+      {
+        "name": "Interlayer Z-Peel (p99)",
+        "value": 0.56,
+        "unit": "MPa",
+        "limit": "<= 14.0 MPa",
+        "margin": 49.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Friction Slip SF",
+        "value": 36.48,
+        "unit": "x",
+        "limit": ">= 1.5x",
+        "margin": 34.98,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Voxel FEA Stress & Deflection Heatmap",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\fea_stator.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {}
+  },
+  {
+    "check_id": "rov.hydrostatics_trim",
+    "title": "Hydrostatics, Weight/Buoyancy & BG Metacentric Righting",
+    "discipline": "fluids",
+    "tier": 0,
+    "status": "PASS",
+    "summary": "Trimmed dry mass=13.62 kg, req foam=3.53 L, BG_z=12.5 mm, roll righting=1.67 N\u00b7m.",
+    "solver": "sim.rov_hydrodynamics",
+    "backend": "windows-native",
+    "margin": 0.04,
+    "confidence_note": "",
+    "elapsed_s": 0.001,
+    "cache_key": "4338f8946368d6f1",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:13:01.712159+00:00",
+    "metrics": [
+      {
+        "name": "Trimmed Dry Mass",
+        "value": 13.62,
+        "unit": "kg",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Foam Volume Needed",
+        "value": 3.527,
+        "unit": "L",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Metacentric Height BG_z",
+        "value": 12.5,
+        "unit": "mm",
+        "limit": ">= 12.0 mm",
+        "margin": 0.04,
+        "status": "PASS"
+      },
+      {
+        "name": "Roll Righting Moment",
+        "value": 1.67,
+        "unit": "N\u00b7m",
+        "limit": ">= 1.5 N\u00b7m",
+        "margin": 0.17,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Buoyancy Pour-Foam Map",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\renders\\v8_final_ultra\\squid_v8_buoyancy_foam_map.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {}
+  },
+  {
+    "check_id": "rov.pour_cavity_leaks",
+    "title": "3D Voxel Pour-Foam Cavity Watertightness Audit",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Flood-filled 6 pour-foam bays (3.53 L total verified capacity) \u2014 0 leak(s) detected.",
+    "solver": "cad_adapters.solidcraft.cavity_audit",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "",
+    "elapsed_s": 0.001,
+    "cache_key": "4338f8946368d6f1",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:13:01.713665+00:00",
+    "metrics": [
+      {
+        "name": "Pour Bays Audited",
+        "value": 6,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Leaking Bays",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Verified Foam Capacity",
+        "value": 3.527,
+        "unit": "L",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.thin_wall_sharp_edges",
+    "title": "3D Thin-Wall, Knife-Edge & Sharp-Corner Audit",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "WARN",
+    "summary": "Audited 16 fabricated bodies via 3D ray-casting + mesh dihedral check (0 FAIL, 13 WARN): worst min_wall=1.25 mm, total acute knife-edges (<38\u00b0)=13.1 mm, major exposed sharp ridges=29472 mm.",
+    "solver": "solvers.thin_wall_audit",
+    "backend": "windows-native",
+    "margin": -0.17,
+    "confidence_note": "Vectorized M\u00f6ller-Trumbore ray-cast (6000 pts/body) + tuned dihedral audit (<38\u00b0 hard, 38\u201355\u00b0 w/ thin wall; 6/16 bodies from incremental content-hash cache).",
+    "elapsed_s": 22.326,
+    "cache_key": "3c4a80dfa36b6ef0",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:13:24.063312+00:00",
+    "metrics": [
+      {
+        "name": "Bodies Audited",
+        "value": 16,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Worst Min Wall",
+        "value": "1.25 mm",
+        "unit": "",
+        "limit": ">= 1.5 mm",
+        "margin": -0.17,
+        "status": "FAIL"
+      },
+      {
+        "name": "Acute Knife-Edges",
+        "value": 13.1,
+        "unit": "mm",
+        "limit": "<= 12 mm/part",
+        "margin": 0.27,
+        "status": "WARN"
+      },
+      {
+        "name": "Major Exposed Sharp Ridges",
+        "value": 29471.7,
+        "unit": "mm",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "FAIL / WARN Bodies",
+        "value": "0 / 13",
+        "unit": "",
+        "limit": "0 FAIL",
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "Sled_Aft",
+        "message": "min_wall=1.25mm (< 2.0mm target); unfilleted sharp exterior ridges=4088mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Battery_Front_Gate",
+        "message": "unfilleted sharp exterior ridges=808mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Sled_Fore",
+        "message": "min_wall=1.51mm (< 2.0mm target); unfilleted sharp exterior ridges=6881mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "XT90_Keeper_Clamp",
+        "message": "min_wall=1.95mm (< 2.0mm target)",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "QuadShroud_Quadrant",
+        "message": "min_wall=1.26mm (< 2.0mm target); minor knife_edge=8.8mm; unfilleted sharp exterior ridges=2889mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Spinner_NoseBackplate",
+        "message": "min_wall=1.70mm (< 2.0mm target)",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [
+      {
+        "label": "3D Thin-Wall & Knife-Edge Diagnostic Chart",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\env_dossier\\thin_wall_sharp_edges.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "parts_audited": 16,
+      "fail_parts": 0,
+      "warn_parts": 13,
+      "min_wall_mm": 1.251,
+      "total_knife_edge_mm": 13.1,
+      "max_part_knife_edge_mm": 8.8,
+      "total_major_sharp_edge_mm": 29471.7
+    }
+  },
+  {
+    "check_id": "mech.fea_heavy_modal",
+    "title": "Heavy Continuum / Modal FEA (CalculiX)",
+    "discipline": "structure",
+    "tier": 2,
+    "status": "PASS",
+    "summary": "CalculiX C3D4 (364,964 tets) on Squid V9.4 Compact Kort 19A Root-Filleted QuadShroud (195N + Modal): u_max=0.526 mm, VM_p99=5.78 MPa (SF=7.8x), Z-peel=3.29 MPa, f\u2081=676.9 Hz.",
+    "solver": "env.calculix_fea (Gmsh + CalculiX 2.21)",
+    "backend": "docker:ag-env-tier2",
+    "margin": 0.47,
+    "confidence_note": "3D quadratic tetrahedral FEM (ASA (Bambu FDM, 4+ perimeters / 100% flooded shell)); orthotropic=True.",
+    "elapsed_s": 41.21,
+    "cache_key": "b567751799cebff5",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:13:24.073844+00:00",
+    "metrics": [
+      {
+        "name": "Max Deflection u_max",
+        "value": 0.5255,
+        "unit": "mm",
+        "limit": "<= 1.00 mm",
+        "margin": 0.47,
+        "status": "PASS"
+      },
+      {
+        "name": "Von Mises (p99 / Peak)",
+        "value": "5.78 / 20.78",
+        "unit": "MPa",
+        "limit": "SF >= 2.0x",
+        "margin": 5.79,
+        "status": "PASS"
+      },
+      {
+        "name": "Safety Factor (p99)",
+        "value": 7.79,
+        "unit": "x",
+        "limit": ">= 2.0x",
+        "margin": 5.79,
+        "status": "PASS"
+      },
+      {
+        "name": "FDM Z-Peel Stress (p99)",
+        "value": 3.29,
+        "unit": "MPa",
+        "limit": "SF_z=8.5x",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "1st Natural Frequency f\u2081",
+        "value": 676.9,
+        "unit": "Hz",
+        "limit": ">= 120 Hz",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Mesh Elements",
+        "value": "364,964 (C3D4)",
+        "unit": "",
+        "limit": "99,392 nodes",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Excitation Separation",
+        "value": "171.8%",
+        "unit": "",
+        "limit": ">= 15% from 249 Hz",
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "CalculiX Stress, Deflection & Modal Spectrum",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\env_dossier\\calculix_fea_modal.png",
+        "kind": "image"
+      },
+      {
+        "label": "CalculiX FEA Report JSON",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\env_dossier\\calculix_fea_report.json",
+        "kind": "json"
+      }
+    ],
+    "raw": {
+      "n_nodes": 99392,
+      "n_elements": 364964,
+      "element_type": "C3D4",
+      "mesh_size_mm": 5.5,
+      "volume_cm3": 353.112,
+      "mass_g": 377.83,
+      "n_fixed_nodes": 15322,
+      "n_loaded_nodes": 2449,
+      "total_applied_force_N": [
+        195.0,
+        0.0,
+        0.0
+      ],
+      "u_max_mm": 0.52555,
+      "u_max_xyz_mm": [
+        -198.5,
+        110.37,
+        112.65
+      ],
+      "u_max_vec_mm": [
+        0.5238,
+        -0.02893,
+        -0.03165
+      ],
+      "vm_max_MPa": 20.7773,
+      "vm_p99_MPa": 5.7754,
+      "z_peel_max_MPa": 18.5259,
+      "z_peel_p99_MPa": 3.2855,
+      "hotspots": [
+        {
+          "vm_MPa": 20.777,
+          "szz_MPa": 2.614,
+          "u_mm": 0.0762,
+          "xyz_mm": [
+            -216.8,
+            152.79,
+            77.42
+          ]
+        },
+        {
+          "vm_MPa": 18.636,
+          "szz_MPa": 18.175,
+          "u_mm": 0.0714,
+          "xyz_mm": [
+            -216.8,
+            77.4,
+            152.78
+          ]
+        },
+        {
+          "vm_MPa": 18.148,
+          "szz_MPa": 3.027,
+          "u_mm": 0.4043,
+          "xyz_mm": [
+            -199.96,
+            118.97,
+            85.76
+          ]
+        },
+        {
+          "vm_MPa": 16.696,
+          "szz_MPa": 16.211,
+          "u_mm": 0.4505,
+          "xyz_mm": [
+            -199.96,
+            87.09,
+            119.32
+          ]
+        },
+        {
+          "vm_MPa": 11.164,
+          "szz_MPa": 9.587,
+          "u_mm": 0.0305,
+          "xyz_mm": [
+            -218.73,
+            50.19,
+            49.62
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 676.897
+        },
+        {
+          "mode": 2,
+          "freq_hz": 837.736
+        },
+        {
+          "mode": 3,
+          "freq_hz": 1188.035
+        },
+        {
+          "mode": 4,
+          "freq_hz": 1335.557
+        },
+        {
+          "mode": 5,
+          "freq_hz": 1393.623
+        },
+        {
+          "mode": 6,
+          "freq_hz": 1412.144
+        }
+      ],
+      "first_mode_hz": 676.897,
+      "part_name": "Squid V9.4 Compact Kort 19A Root-Filleted QuadShroud (195N + Modal)",
+      "material": {
+        "name": "ASA (Bambu FDM, 4+ perimeters / 100% flooded shell)",
+        "E_xy_MPa": 2100.0,
+        "E_z_MPa": 1470.0,
+        "nu": 0.35,
+        "density_kg_m3": 1070.0,
+        "yield_MPa": 45.0,
+        "interlayer_yield_MPa": 28.0,
+        "orthotropic": true
+      },
+      "safety_factor_p99": 7.792,
+      "safety_factor_peak": 2.166,
+      "safety_factor_z_peel": 8.522,
+      "min_safety_factor": 2.0,
+      "max_deflection_mm": 1.0,
+      "min_first_mode_hz": 120.0,
+      "excitation_hz": 249.0,
+      "elapsed_s": 41.21,
+      "resonance_separation_pct": 171.8,
+      "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\env_dossier\\calculix_fea_modal.png",
+      "report_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\env_dossier\\calculix_fea_report.json"
+    }
+  },
+  {
+    "check_id": "mech.tolerance_stackup",
+    "title": "Monte Carlo Tolerance-Perturbed Assembly & Motion",
+    "discipline": "assembly",
+    "tier": 2,
+    "status": "PASS",
+    "summary": "Simulated 5 critical interfaces \u00d7 128 LHS trials using published process cards: worst yield=97.7% (governing: foreblend_equator_clamshell_m4, p05 clearance=+0.032 mm).",
+    "solver": "env.tolerance_sim",
+    "backend": "windows-native",
+    "margin": 0.27,
+    "confidence_note": "Published Bambu ASA/PETG, SendCutSend laser/bend (\u00b11\u00b0), and ISO 2768-m CNC distributions \u2014 zero manual CMM needed.",
+    "elapsed_s": 2.068,
+    "cache_key": "748dbeaed5a84c09",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T09:13:26.153995+00:00",
+    "metrics": [
+      {
+        "name": "Interfaces Simulated",
+        "value": 5,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "LHS Monte Carlo Trials",
+        "value": 128,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Worst Assembly Yield",
+        "value": 97.7,
+        "unit": "%",
+        "limit": ">= 95%",
+        "margin": 0.27,
+        "status": "PASS"
+      },
+      {
+        "name": "Worst 5th-Pct Clearance",
+        "value": 0.032,
+        "unit": "mm",
+        "limit": ">= 0.00 mm",
+        "margin": 0.032,
+        "status": "PASS"
+      },
+      {
+        "name": "Yield: sled_in_wte_tube",
+        "value": 99.2,
+        "unit": "%",
+        "limit": "p05=+0.42mm",
+        "margin": 0.42,
+        "status": "PASS"
+      },
+      {
+        "name": "Yield: stator_to_quadshroud_m4",
+        "value": 100.0,
+        "unit": "%",
+        "limit": "p05=+0.06mm",
+        "margin": 0.5,
+        "status": "PASS"
+      },
+      {
+        "name": "Yield: quadrant_ring_closure",
+        "value": 100.0,
+        "unit": "%",
+        "limit": "p05=+0.12mm",
+        "margin": 0.5,
+        "status": "PASS"
+      },
+      {
+        "name": "Yield: foreblend_equator_clamshell_m4",
+        "value": 97.7,
+        "unit": "%",
+        "limit": "p05=+0.03mm",
+        "margin": 0.27,
+        "status": "PASS"
+      },
+      {
+        "name": "Yield: sled_rear_dowel_pins",
+        "value": 100.0,
+        "unit": "%",
+        "limit": "p05=+0.04mm",
+        "margin": 0.5,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Tolerance Yield, Clearance & Culprit Pareto",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\env_dossier\\tolerance_sim.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "interfaces": [
+        {
+          "id": "sled_in_wte_tube",
+          "title": "Internal ASA Sled Slide-In Clearance vs 4in BR-100195-400 Al WTE Tube",
+          "kind": "cylindrical_slide",
+          "yield_pct": 99.2,
+          "p05_clearance_mm": 0.423,
+          "p50_clearance_mm": 0.762,
+          "p95_bind_force_n": 0.0,
+          "nominal_rad_clr_mm": 0.88,
+          "pareto": [
+            [
+              "Sled_Aft_Fore thermal bow/warp",
+              68.04799469725593
+            ],
+            [
+              "Sled_Aft_Fore profile/boss error",
+              23.409041777743976
+            ],
+            [
+              "Sled_Aft_Fore XY scale/shrink",
+              6.258824997734584
+            ],
+            [
+              "Sled_Aft_Fore elephant's foot",
+              1.4591454481436361
+            ]
+          ],
+          "suggested_fix": "",
+          "mujoco_stroke": {
+            "ran": true,
+            "bind_normal_n": 0.0,
+            "friction_drag_n": 0.0,
+            "drive_force_n": 25.0,
+            "reached_m": 7.5734,
+            "target_stroke_m": 0.36,
+            "stalled": false
+          }
+        },
+        {
+          "id": "stator_to_quadshroud_m4",
+          "title": "Motor Stator M4 Bolt Circle vs QuadShroud Quadrant (4x M4)",
+          "kind": "bolt_pattern",
+          "yield_pct": 100.0,
+          "p05_clearance_mm": 0.062,
+          "p50_clearance_mm": 0.11,
+          "p95_bind_force_n": 0.0,
+          "nominal_rad_clr_mm": 0.25,
+          "pareto": [
+            [
+              "QuadShroud_Quadrant bore dia error",
+              69.02840536845773
+            ],
+            [
+              "QuadShroud_Quadrant scale/shrink X",
+              17.90420196466907
+            ],
+            [
+              "QuadShroud_Quadrant scale/shrink Y",
+              10.233117045987203
+            ],
+            [
+              "QuadShroud_Quadrant hole pos jitter",
+              1.620180080237949
+            ]
+          ],
+          "suggested_fix": ""
+        },
+        {
+          "id": "quadrant_ring_closure",
+          "title": "4x QuadShroud Quadrant Circumferential Ring Closure on WTE Tube",
+          "kind": "bolt_pattern",
+          "yield_pct": 100.0,
+          "p05_clearance_mm": 0.119,
+          "p50_clearance_mm": 0.243,
+          "p95_bind_force_n": 0.0,
+          "nominal_rad_clr_mm": 0.45,
+          "pareto": [
+            [
+              "ForeBlend_Aft_Upper bore dia error",
+              70.50159765502714
+            ],
+            [
+              "QuadShroud_UR_UL scale/shrink X",
+              11.54630912161973
+            ],
+            [
+              "QuadShroud_UR_UL scale/shrink Y",
+              6.2000706693453465
+            ],
+            [
+              "ForeBlend_Aft_Upper hole pos jitter",
+              5.639102057253039
+            ]
+          ],
+          "suggested_fix": ""
+        },
+        {
+          "id": "foreblend_equator_clamshell_m4",
+          "title": "Monolithic H2D ForeBlend Nose/Aft Clamshell Equator Closure (4x M4)",
+          "kind": "bolt_pattern",
+          "yield_pct": 97.7,
+          "p05_clearance_mm": 0.032,
+          "p50_clearance_mm": 0.215,
+          "p95_bind_force_n": 0.0,
+          "nominal_rad_clr_mm": 0.45,
+          "pareto": [
+            [
+              "ForeBlend_Nose_Upper bore dia error",
+              42.57394477338851
+            ],
+            [
+              "ForeBlend_Nose_Upper hole pos jitter",
+              38.586412293760446
+            ],
+            [
+              "ForeBlend_Nose_Lower scale/shrink X",
+              8.999957734429024
+            ],
+            [
+              "ForeBlend_Nose_Lower scale/shrink Y",
+              8.757831287857
+            ]
+          ],
+          "suggested_fix": ""
+        },
+        {
+          "id": "sled_rear_dowel_pins",
+          "title": "Sled_Aft Twin \u00d85.0mm SS316 Factory-Flange Alignment Standoffs (BR-100665 \u00d894mm M3, Kinematic Pin-and-Slot)",
+          "kind": "bolt_pattern",
+          "yield_pct": 100.0,
+          "p05_clearance_mm": 0.041,
+          "p50_clearance_mm": 0.088,
+          "p95_bind_force_n": 0.0,
+          "nominal_rad_clr_mm": 0.175,
+          "pareto": [
+            [
+              "Sled_Aft bore dia error",
+              78.70302617272239
+            ],
+            [
+              "Ref_WTE_EndCap_Aft setup/pos jitter",
+              13.61447152030093
+            ],
+            [
+              "Sled_Aft hole pos jitter",
+              3.7286791026169976
+            ],
+            [
+              "Sled_Aft scale/shrink X",
+              3.401717567705394
+            ]
+          ],
+          "suggested_fix": ""
+        }
+      ]
+    }
+  }
+]

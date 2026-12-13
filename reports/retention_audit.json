@@ -1,23 +1,60 @@
 {
   "sc_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\cad\\asm_squid_rov.sc",
   "pass": true,
-  "elapsed_s": 141.26,
+  "elapsed_s": 169.35,
   "counts": {
-    "total_bodies": 290,
-    "structural_bodies": 68,
-    "grounded_structural": 68,
+    "total_bodies": 313,
+    "structural_bodies": 76,
+    "grounded_structural": 76,
     "detached_structural": 0,
     "detached_islands": 0,
-    "fasteners_audited": 124,
-    "inserts_audited": 29,
-    "bolted_edges": 59,
-    "declared_edges": 21,
+    "fasteners_audited": 123,
+    "inserts_audited": 40,
+    "bolted_edges": 53,
+    "declared_edges": 30,
     "critical": 0,
     "fail": 0,
-    "warn": 0
+    "warn": 6
   },
   "detached_islands": [],
-  "findings": [],
+  "findings": [
+    {
+      "severity": "WARN",
+      "code": "PARTIAL_FASTENER_SEAT",
+      "body": "Pin_NoseBayonet_Plunger_1",
+      "message": "Fastener `Pin_NoseBayonet_Plunger_1` head bearing ring only 0% supported (0/12 probes) at (179.8, -0.0, 62.6) \u2014 check counterbore breach or edge overhang!"
+    },
+    {
+      "severity": "WARN",
+      "code": "PARTIAL_FASTENER_SEAT",
+      "body": "Pin_NoseBayonet_Plunger_2",
+      "message": "Fastener `Pin_NoseBayonet_Plunger_2` head bearing ring only 0% supported (0/12 probes) at (179.8, -60.5, -16.2) \u2014 check counterbore breach or edge overhang!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "ForeBlend_Nose_Lower",
+      "message": "Unoccupied concave bore \u00d88.0mm (len 9.0mm) on `ForeBlend_Nose_Lower` at (-20.5, 72.0, -15.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "ForeBlend_Nose_Lower",
+      "message": "Unoccupied concave bore \u00d88.0mm (len 9.0mm) on `ForeBlend_Nose_Lower` at (-20.5, -72.0, -15.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "ForeBlend_Nose_Upper",
+      "message": "Unoccupied concave bore \u00d88.0mm (len 9.0mm) on `ForeBlend_Nose_Upper` at (-20.5, -72.0, 15.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "ForeBlend_Nose_Upper",
+      "message": "Unoccupied concave bore \u00d88.0mm (len 9.0mm) on `ForeBlend_Nose_Upper` at (-20.5, 72.0, 15.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    }
+  ],
   "load_paths": [
     {
       "body": "Ref_WTE_Dome",
@@ -40,46 +77,39 @@
       "via": "GROUND"
     },
     {
-      "body": "Nose_Bezel_Fairing",
-      "depth": 1,
-      "parent": "Ref_WTE_Flange_Fore",
-      "kind": "DECLARED_FLANGE_CLAMPED",
-      "detail": "Aerodynamic ogive nose bezel fairing clamped coaxially to front aluminum locking flange (pops off with dome for 5-second battery swap)"
-    },
-    {
-      "body": "QuadShroud_Quadrant",
+      "body": "EndCap_Anchor_Ring",
       "depth": 1,
       "parent": "Ref_WTE_EndCap_Aft",
       "kind": "BOLTED",
-      "detail": "1x screw(s): Screw_HullAnchor_M4"
+      "detail": "6x screw(s): Screw_EndCapRing_M3_1, Screw_EndCapRing_M3_2, Screw_EndCapRing_M3_3, Screw_EndCapRing_M3_4..."
     },
     {
-      "body": "QuadShroud_Quadrant (Asm_Quad_UR_000:2)",
+      "body": "ForeBlend_Nose_Lower",
       "depth": 1,
-      "parent": "Ref_WTE_EndCap_Aft",
-      "kind": "BOLTED",
-      "detail": "1x screw(s): Screw_HullAnchor_M4 (Asm_QuadHW_UR_000:2)"
+      "parent": "Ref_WTE_Tube",
+      "kind": "DECLARED_CLAMSHELL_TUBE_CLAMP",
+      "detail": "Monolithic H2D lower split-tube clamshell clamped onto 4in Al WTE tube via 4x M4x18 equator bolts closing 0.60mm Z=0 preload gap"
     },
     {
-      "body": "QuadShroud_Quadrant (Asm_Quad_UR_000:3)",
+      "body": "ForeBlend_Nose_Upper",
       "depth": 1,
-      "parent": "Ref_WTE_EndCap_Aft",
-      "kind": "BOLTED",
-      "detail": "1x screw(s): Screw_HullAnchor_M4 (Asm_QuadHW_UR_000:3)"
-    },
-    {
-      "body": "QuadShroud_Quadrant (Asm_Quad_UR_000:4)",
-      "depth": 1,
-      "parent": "Ref_WTE_EndCap_Aft",
-      "kind": "BOLTED",
-      "detail": "1x screw(s): Screw_HullAnchor_M4 (Asm_QuadHW_UR_000:4)"
+      "parent": "Ref_WTE_Tube",
+      "kind": "DECLARED_CLAMSHELL_TUBE_CLAMP",
+      "detail": "Monolithic H2D split-tube clamshell clamped onto 4in Al WTE tube (real OD 112.03mm + 1.5mm EPDM grip wrap) via 4x M4x18 equator bolts closing 0.60mm Z=0 preload gap + 4x alignment pins to ForeBlend_Aft"
     },
     {
       "body": "Rear_ESC_Bracket",
       "depth": 1,
       "parent": "Ref_WTE_EndCap_Aft",
+      "kind": "DECLARED_FACTORY_FLANGE_STANDOFF_CLAMP",
+      "detail": "SendCutSend 0.125in 5052 Al ESC bracket bolted metal-to-metal to factory BR-100665 \u00d894mm M3 holes (Y=\u00b147.0, Z=0.0) via twin \u00d85x15mm round Al FPV standoffs + M3x14 studs installed prior to sled insertion"
+    },
+    {
+      "body": "Rear_ESC_Bracket_Upper",
+      "depth": 1,
+      "parent": "Ref_WTE_EndCap_Aft",
       "kind": "BOLTED",
-      "detail": "2x screw(s): Screw_RearPod_M3_1, Screw_RearPod_M3_2"
+      "detail": "1x screw(s): Screw_ESCUpper_Flange_M3"
     },
     {
       "body": "Ref_Pen_Bar30",
@@ -87,6 +117,55 @@
       "parent": "Ref_WTE_EndCap_Aft",
       "kind": "DECLARED_FACTORY_THREAD",
       "detail": "Blue Robotics Bar30 300m MS5837-30BA wet depth sensor threaded + O-ring into 8th M10 port on rear aluminum endcap"
+    },
+    {
+      "body": "Ref_Pen_Blank_M10_1",
+      "depth": 1,
+      "parent": "Ref_WTE_EndCap_Aft",
+      "kind": "DECLARED_FACTORY_THREAD",
+      "detail": "Stock M10 blank penetrator sealing spare port on BR-102993-007"
+    },
+    {
+      "body": "Ref_Pen_Blank_M10_2",
+      "depth": 1,
+      "parent": "Ref_WTE_EndCap_Aft",
+      "kind": "DECLARED_FACTORY_THREAD",
+      "detail": "Stock M10 blank penetrator sealing spare port on BR-102993-007"
+    },
+    {
+      "body": "Ref_Pen_Blank_M10_3",
+      "depth": 1,
+      "parent": "Ref_WTE_EndCap_Aft",
+      "kind": "DECLARED_FACTORY_THREAD",
+      "detail": "Stock M10 blank penetrator sealing spare port on BR-102993-007"
+    },
+    {
+      "body": "Ref_Pen_Blank_M14_1",
+      "depth": 1,
+      "parent": "Ref_WTE_EndCap_Aft",
+      "kind": "DECLARED_FACTORY_THREAD",
+      "detail": "Stock M14 blank penetrator sealing spare port on BR-102993-007"
+    },
+    {
+      "body": "Ref_Pen_Blank_M14_2",
+      "depth": 1,
+      "parent": "Ref_WTE_EndCap_Aft",
+      "kind": "DECLARED_FACTORY_THREAD",
+      "detail": "Stock M14 blank penetrator sealing spare port on BR-102993-007"
+    },
+    {
+      "body": "Ref_Pen_Blank_M14_3",
+      "depth": 1,
+      "parent": "Ref_WTE_EndCap_Aft",
+      "kind": "DECLARED_FACTORY_THREAD",
+      "detail": "Stock M14 blank penetrator sealing spare port on BR-102993-007"
+    },
+    {
+      "body": "Ref_Pen_Blank_M14_4",
+      "depth": 1,
+      "parent": "Ref_WTE_EndCap_Aft",
+      "kind": "DECLARED_FACTORY_THREAD",
+      "detail": "Stock M14 blank penetrator sealing spare port on BR-102993-007"
     },
     {
       "body": "Ref_Pen_Lumen",
@@ -135,49 +214,49 @@
       "depth": 1,
       "parent": "Ref_WTE_EndCap_Aft",
       "kind": "DECLARED_FACTORY_THREAD",
-      "detail": "M10 vacuum vent plug threaded + O-ring into rear aluminum endcap"
+      "detail": "M10 vacuum vent plug threaded + O-ring into stock BR-102993-007 endcap"
     },
     {
       "body": "Sled_Aft",
       "depth": 1,
       "parent": "Ref_WTE_EndCap_Aft",
       "kind": "DECLARED_DOWEL_AND_FLANGE_COMPRESSION",
-      "detail": "Tool-free Option B slide-out drawer: 2x SS316 rear alignment dowel pins (Y=\u00b121.5, Z=-39.2) + 3mm 360-deg EPDM pad pockets + axial front bumper compression"
+      "detail": "Zero-machining tool-free slide-out drawer: twin \u00d85x15mm round Al FPV standoffs bolted into factory BR-100665 \u00d894mm M3 holes (Y=\u00b147.0, Z=0.0) + 3mm EPDM pad pockets + axial front bumper compression"
     },
     {
-      "body": "Battery_Rear_Stop",
+      "body": "Nose_Bezel_Fairing",
       "depth": 2,
-      "parent": "Sled_Aft",
+      "parent": "ForeBlend_Nose_Upper",
       "kind": "BOLTED",
-      "detail": "2x screw(s): Screw_BatStop_M3_1, Screw_BatStop_M3_2"
+      "detail": "1x screw(s): Pin_NoseBayonet_Plunger_1"
     },
     {
-      "body": "ForeBlend_Lower_L",
+      "body": "QuadShroud_Quadrant",
       "depth": 2,
-      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:3)",
+      "parent": "EndCap_Anchor_Ring",
       "kind": "BOLTED",
-      "detail": "2x screw(s): Screw_ForeBlk_M4_1 (Asm_QuadHW_UR_000:3), Screw_ForeBlk_M4_2 (Asm_QuadHW_UR_000:3)"
+      "detail": "1x screw(s): Screw_HullAnchor_M4"
     },
     {
-      "body": "ForeBlend_Lower_R",
+      "body": "QuadShroud_Quadrant (Asm_Quad_UR_000:2)",
       "depth": 2,
-      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:4)",
+      "parent": "EndCap_Anchor_Ring",
       "kind": "BOLTED",
-      "detail": "2x screw(s): Screw_ForeBlk_M4_1 (Asm_QuadHW_UR_000:4), Screw_ForeBlk_M4_2 (Asm_QuadHW_UR_000:4)"
+      "detail": "1x screw(s): Screw_HullAnchor_M4 (Asm_QuadHW_UR_000:2)"
     },
     {
-      "body": "ForeBlend_Upper_L",
+      "body": "QuadShroud_Quadrant (Asm_Quad_UR_000:3)",
       "depth": 2,
-      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:2)",
+      "parent": "EndCap_Anchor_Ring",
       "kind": "BOLTED",
-      "detail": "2x screw(s): Screw_ForeBlk_M4_1 (Asm_QuadHW_UR_000:2), Screw_ForeBlk_M4_2 (Asm_QuadHW_UR_000:2)"
+      "detail": "1x screw(s): Screw_HullAnchor_M4 (Asm_QuadHW_UR_000:3)"
     },
     {
-      "body": "ForeBlend_Upper_R",
+      "body": "QuadShroud_Quadrant (Asm_Quad_UR_000:4)",
       "depth": 2,
-      "parent": "QuadShroud_Quadrant",
+      "parent": "EndCap_Anchor_Ring",
       "kind": "BOLTED",
-      "detail": "2x screw(s): Screw_ForeBlk_M4_1, Screw_ForeBlk_M4_2"
+      "detail": "1x screw(s): Screw_HullAnchor_M4 (Asm_QuadHW_UR_000:4)"
     },
     {
       "body": "Ref_Carrier_PDU",
@@ -189,44 +268,23 @@
     {
       "body": "Ref_ESC_4in1",
       "depth": 2,
-      "parent": "Rear_ESC_Bracket",
+      "parent": "Rear_ESC_Bracket_Upper",
       "kind": "BOLTED",
       "detail": "4x screw(s): Screw_ESC_M3_1, Screw_ESC_M3_2, Screw_ESC_M3_3, Screw_ESC_M3_4"
-    },
-    {
-      "body": "Ref_F5085_Motor",
-      "depth": 2,
-      "parent": "QuadShroud_Quadrant",
-      "kind": "BOLTED",
-      "detail": "4x screw(s): Screw_OutrunnerBase_M4_1, Screw_OutrunnerBase_M4_2, Screw_OutrunnerBase_M4_3, Screw_OutrunnerBase_M4_4"
-    },
-    {
-      "body": "Ref_F5085_Motor (Asm_Quad_UR_000:2)",
-      "depth": 2,
-      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:2)",
-      "kind": "BOLTED",
-      "detail": "4x screw(s): Screw_OutrunnerBase_M4_1 (Asm_QuadHW_UR_000:2), Screw_OutrunnerBase_M4_2 (Asm_QuadHW_UR_000:2), Screw_OutrunnerBase_M4_3 (Asm_QuadHW_UR_000:2), Screw_OutrunnerBase_M4_4 (Asm_QuadHW_UR_000:2)"
-    },
-    {
-      "body": "Ref_F5085_Motor (Asm_Quad_UR_000:3)",
-      "depth": 2,
-      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:3)",
-      "kind": "BOLTED",
-      "detail": "4x screw(s): Screw_OutrunnerBase_M4_1 (Asm_QuadHW_UR_000:3), Screw_OutrunnerBase_M4_2 (Asm_QuadHW_UR_000:3), Screw_OutrunnerBase_M4_3 (Asm_QuadHW_UR_000:3), Screw_OutrunnerBase_M4_4 (Asm_QuadHW_UR_000:3)"
-    },
-    {
-      "body": "Ref_F5085_Motor (Asm_Quad_UR_000:4)",
-      "depth": 2,
-      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:4)",
-      "kind": "BOLTED",
-      "detail": "4x screw(s): Screw_OutrunnerBase_M4_1 (Asm_QuadHW_UR_000:4), Screw_OutrunnerBase_M4_2 (Asm_QuadHW_UR_000:4), Screw_OutrunnerBase_M4_3 (Asm_QuadHW_UR_000:4), Screw_OutrunnerBase_M4_4 (Asm_QuadHW_UR_000:4)"
     },
     {
       "body": "Ref_LiPo_12S_Stick",
       "depth": 2,
       "parent": "Sled_Aft",
       "kind": "DECLARED_CAPTIVE_CHUTE_AND_BOLTED_STOP",
-      "detail": "Positive 6-DOF retention: \u00b1Y captive guide walls & walled -Y 10AWG partition (0.4mm slip), +X Sled_Fore bulkhead, -X bolted Battery_Rear_Stop U-gate (2x M3 SHCS), and 3mm closed-cell EPDM preload pads"
+      "detail": "Option A Positive 6-DOF retention: \u00b1Y captive guide walls & open-sided -Y 8AWG drop-in channel (0.4mm slip), integral 45-deg rear stop shoulders on Sled_Aft (-172mm), front bolted Battery_Front_Gate w/ twin push-ribs (2x DIN 464 M3x25 high-grip knurled thumbscrews), and 3mm EPDM preload pads"
+    },
+    {
+      "body": "Ref_Lumen_R2",
+      "depth": 2,
+      "parent": "ForeBlend_Nose_Lower",
+      "kind": "BOLTED",
+      "detail": "2x screw(s): Screw_Lumen_M3_1, Screw_Lumen_M3_2"
     },
     {
       "body": "Sled_Fore",
@@ -236,53 +294,25 @@
       "detail": "4x screw(s): Screw_SledSplice_M3_1, Screw_SledSplice_M3_2, Screw_SledSplice_M3_3, Screw_SledSplice_M3_4"
     },
     {
-      "body": "Tailboom_Mid_Lower_L",
-      "depth": 2,
-      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:3)",
-      "kind": "BOLTED",
-      "detail": "2x screw(s): Screw_AftBlk_M4_1 (Asm_QuadHW_UR_000:3), Screw_AftBlk_M4_2 (Asm_QuadHW_UR_000:3)"
-    },
-    {
-      "body": "Tailboom_Mid_Lower_R",
-      "depth": 2,
-      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:4)",
-      "kind": "BOLTED",
-      "detail": "2x screw(s): Screw_AftBlk_M4_1 (Asm_QuadHW_UR_000:4), Screw_AftBlk_M4_2 (Asm_QuadHW_UR_000:4)"
-    },
-    {
-      "body": "Tailboom_Mid_Upper_L",
-      "depth": 2,
-      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:2)",
-      "kind": "BOLTED",
-      "detail": "2x screw(s): Screw_AftBlk_M4_1 (Asm_QuadHW_UR_000:2), Screw_AftBlk_M4_2 (Asm_QuadHW_UR_000:2)"
-    },
-    {
-      "body": "Tailboom_Mid_Upper_R",
-      "depth": 2,
-      "parent": "QuadShroud_Quadrant",
-      "kind": "BOLTED",
-      "detail": "2x screw(s): Screw_AftBlk_M4_1, Screw_AftBlk_M4_2"
-    },
-    {
-      "body": "Dorsal_Light_Cowl",
-      "depth": 3,
-      "parent": "ForeBlend_Upper_R",
-      "kind": "BOLTED",
-      "detail": "1x screw(s): Screw_DorsalMount_M4_5"
-    },
-    {
-      "body": "Dorsal_Spine_Aft",
-      "depth": 3,
-      "parent": "ForeBlend_Upper_R",
-      "kind": "BOLTED",
-      "detail": "2x screw(s): Screw_DorsalMount_M4_1, Screw_DorsalMount_M4_3"
-    },
-    {
-      "body": "Ref_Camera_USB",
+      "body": "Battery_Front_Gate",
       "depth": 3,
       "parent": "Sled_Fore",
       "kind": "BOLTED",
-      "detail": "4x screw(s): Screw_Cam_M2_1, Screw_Cam_M2_2, Screw_Cam_M2_3, Screw_Cam_M2_4"
+      "detail": "2x screw(s): Screw_BatStop_M3_1, Screw_BatStop_M3_2"
+    },
+    {
+      "body": "ForeBlend_Aft_Lower",
+      "depth": 3,
+      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:3)",
+      "kind": "BOLTED",
+      "detail": "2x screw(s): Screw_ForeBlk_M4_1 (Asm_QuadHW_UR_000:3), Screw_ForeBlk_M4_2 (Asm_QuadHW_UR_000:3)"
+    },
+    {
+      "body": "ForeBlend_Aft_Upper",
+      "depth": 3,
+      "parent": "QuadShroud_Quadrant",
+      "kind": "BOLTED",
+      "detail": "2x screw(s): Screw_ForeBlk_M4_1, Screw_ForeBlk_M4_2"
     },
     {
       "body": "Ref_Compass_IST8310",
@@ -290,6 +320,34 @@
       "parent": "Sled_Fore",
       "kind": "DECLARED_VHB_NONMAGNETIC_MOUNT",
       "detail": "External I2C IST8310 compass mounted forward of 12S battery on Sled_Fore via non-magnetic 3M VHB foam pad"
+    },
+    {
+      "body": "Ref_F5085_Motor",
+      "depth": 3,
+      "parent": "QuadShroud_Quadrant",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Screw_OutrunnerBase_M4_1, Screw_OutrunnerBase_M4_2, Screw_OutrunnerBase_M4_3, Screw_OutrunnerBase_M4_4"
+    },
+    {
+      "body": "Ref_F5085_Motor (Asm_Quad_UR_000:2)",
+      "depth": 3,
+      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:2)",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Screw_OutrunnerBase_M4_1 (Asm_QuadHW_UR_000:2), Screw_OutrunnerBase_M4_2 (Asm_QuadHW_UR_000:2), Screw_OutrunnerBase_M4_3 (Asm_QuadHW_UR_000:2), Screw_OutrunnerBase_M4_4 (Asm_QuadHW_UR_000:2)"
+    },
+    {
+      "body": "Ref_F5085_Motor (Asm_Quad_UR_000:3)",
+      "depth": 3,
+      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:3)",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Screw_OutrunnerBase_M4_1 (Asm_QuadHW_UR_000:3), Screw_OutrunnerBase_M4_2 (Asm_QuadHW_UR_000:3), Screw_OutrunnerBase_M4_3 (Asm_QuadHW_UR_000:3), Screw_OutrunnerBase_M4_4 (Asm_QuadHW_UR_000:3)"
+    },
+    {
+      "body": "Ref_F5085_Motor (Asm_Quad_UR_000:4)",
+      "depth": 3,
+      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:4)",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Screw_OutrunnerBase_M4_1 (Asm_QuadHW_UR_000:4), Screw_OutrunnerBase_M4_2 (Asm_QuadHW_UR_000:4), Screw_OutrunnerBase_M4_3 (Asm_QuadHW_UR_000:4), Screw_OutrunnerBase_M4_4 (Asm_QuadHW_UR_000:4)"
     },
     {
       "body": "Ref_FC_LucidH7",
@@ -306,6 +364,13 @@
       "detail": "4x screw(s): Screw_FathomX_M25_1, Screw_FathomX_M25_2, Screw_FathomX_M25_3, Screw_FathomX_M25_4"
     },
     {
+      "body": "Ref_Lumen_R2_Lens",
+      "depth": 3,
+      "parent": "Ref_Lumen_R2",
+      "kind": "DECLARED_FACTORY_SEAL",
+      "detail": "Factory-sealed Blue Robotics Lumen R2 bezel & acrylic lens"
+    },
+    {
       "body": "Ref_PiZero",
       "depth": 3,
       "parent": "Sled_Fore",
@@ -313,179 +378,207 @@
       "detail": "4x screw(s): Screw_PiZero_M25_1, Screw_PiZero_M25_2, Screw_PiZero_M25_3, Screw_PiZero_M25_4"
     },
     {
-      "body": "Ref_Propeller_Hub",
+      "body": "Ref_ReedSwitch_59140",
       "depth": 3,
+      "parent": "Sled_Fore",
+      "kind": "BOLTED",
+      "detail": "2x screw(s): Screw_ReedSwitch_M3_1, Screw_ReedSwitch_M3_2"
+    },
+    {
+      "body": "Tailboom_Mid_Lower",
+      "depth": 3,
+      "parent": "QuadShroud_Quadrant (Asm_Quad_UR_000:3)",
+      "kind": "BOLTED",
+      "detail": "2x screw(s): Screw_AftBlk_M4_1 (Asm_QuadHW_UR_000:3), Screw_AftBlk_M4_2 (Asm_QuadHW_UR_000:3)"
+    },
+    {
+      "body": "Tailboom_Mid_Upper",
+      "depth": 3,
+      "parent": "QuadShroud_Quadrant",
+      "kind": "BOLTED",
+      "detail": "2x screw(s): Screw_AftBlk_M4_1, Screw_AftBlk_M4_2"
+    },
+    {
+      "body": "XT90_Keeper_Clamp",
+      "depth": 3,
+      "parent": "Sled_Fore",
+      "kind": "BOLTED",
+      "detail": "2x screw(s): Screw_XT90Clamp_M25_1, Screw_XT90Clamp_M25_2"
+    },
+    {
+      "body": "Nut_PropCoupling_M6",
+      "depth": 4,
       "parent": "Ref_F5085_Motor",
-      "kind": "DECLARED_PROP_SHAFT_PIN_AND_NUT",
-      "detail": "Real 3-blade \u00d8120mm Kaplan ROV propeller hub keyed onto \u00d88mm rear-output motor shaft with cross-drive pin & M8 prop locknut"
+      "kind": "DECLARED_FACTORY_THREAD",
+      "detail": "SS316 M6x20 hex coupling nut threaded 6.3mm (1.05xD) + Loctite 243 onto Flipsky 5085 M6x8 shaft tip (clamps prop hub @ 3.5 N-m & provides female M6 thread for Screw_AftSpinner_M6)"
     },
     {
-      "body": "Ref_Propeller_Hub (Asm_Quad_UR_000:2)",
-      "depth": 3,
+      "body": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:2)",
+      "depth": 4,
       "parent": "Ref_F5085_Motor (Asm_Quad_UR_000:2)",
-      "kind": "DECLARED_PROP_SHAFT_PIN_AND_NUT",
-      "detail": "UL 3-blade \u00d8120mm Kaplan propeller hub keyed onto \u00d88mm rear-output motor shaft"
+      "kind": "DECLARED_FACTORY_THREAD",
+      "detail": "UL SS316 M6x20 hex coupling nut threaded onto Flipsky 5085 M6x8 shaft tip"
     },
     {
-      "body": "Ref_Propeller_Hub (Asm_Quad_UR_000:3)",
-      "depth": 3,
+      "body": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:3)",
+      "depth": 4,
       "parent": "Ref_F5085_Motor (Asm_Quad_UR_000:3)",
-      "kind": "DECLARED_PROP_SHAFT_PIN_AND_NUT",
-      "detail": "LL 3-blade \u00d8120mm Kaplan propeller hub keyed onto \u00d88mm rear-output motor shaft"
+      "kind": "DECLARED_FACTORY_THREAD",
+      "detail": "LL SS316 M6x20 hex coupling nut threaded onto Flipsky 5085 M6x8 shaft tip"
     },
     {
-      "body": "Ref_Propeller_Hub (Asm_Quad_UR_000:4)",
-      "depth": 3,
+      "body": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:4)",
+      "depth": 4,
       "parent": "Ref_F5085_Motor (Asm_Quad_UR_000:4)",
-      "kind": "DECLARED_PROP_SHAFT_PIN_AND_NUT",
-      "detail": "LR 3-blade \u00d8120mm Kaplan propeller hub keyed onto \u00d88mm rear-output motor shaft"
+      "kind": "DECLARED_FACTORY_THREAD",
+      "detail": "LR SS316 M6x20 hex coupling nut threaded onto Flipsky 5085 M6x8 shaft tip"
+    },
+    {
+      "body": "Propeller",
+      "depth": 4,
+      "parent": "Ref_F5085_Motor",
+      "kind": "DECLARED_CAPTIVE_SHEAR_PIN_AND_NUT",
+      "detail": "Custom \u00d896mm CW/CCW Kaplan prop hub keyed on \u00d88mm Flipsky Front-Output-Shaft via captive \u00d82x13.4mm SS316 shear pin (Dowel_PropDrive_2mm @ X=-223.5) and axially clamped by SS316 M6x20 coupling nut (Nut_PropCoupling_M6)"
+    },
+    {
+      "body": "Propeller (2)",
+      "depth": 4,
+      "parent": "Ref_F5085_Motor (Asm_Quad_UR_000:2)",
+      "kind": "DECLARED_CAPTIVE_SHEAR_PIN_AND_NUT",
+      "detail": "UL \u00d896mm prop hub keyed by captive Dowel_PropDrive_2mm & clamped by Nut_PropCoupling_M6"
+    },
+    {
+      "body": "Propeller (2) (Asm_Prop_UL_CCW:2)",
+      "depth": 4,
+      "parent": "Ref_F5085_Motor (Asm_Quad_UR_000:4)",
+      "kind": "DECLARED_CAPTIVE_SHEAR_PIN_AND_NUT",
+      "detail": "LR \u00d896mm prop hub keyed by captive Dowel_PropDrive_2mm & clamped by Nut_PropCoupling_M6"
+    },
+    {
+      "body": "Propeller (Asm_Prop_UR_CW:2)",
+      "depth": 4,
+      "parent": "Ref_F5085_Motor (Asm_Quad_UR_000:3)",
+      "kind": "DECLARED_CAPTIVE_SHEAR_PIN_AND_NUT",
+      "detail": "LL \u00d896mm prop hub keyed by captive Dowel_PropDrive_2mm & clamped by Nut_PropCoupling_M6"
+    },
+    {
+      "body": "Ref_Ballast_Fore_Bot",
+      "depth": 4,
+      "parent": "ForeBlend_Aft_Lower",
+      "kind": "BOLTED",
+      "detail": "1x screw(s): Screw_Ballast_M4_2"
+    },
+    {
+      "body": "Ref_Ballast_Mid_Bot",
+      "depth": 4,
+      "parent": "ForeBlend_Aft_Lower",
+      "kind": "BOLTED",
+      "detail": "1x screw(s): Screw_Ballast_M4_1"
+    },
+    {
+      "body": "Ref_Camera_USB",
+      "depth": 4,
+      "parent": "Battery_Front_Gate",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Screw_Cam_M2_1, Screw_Cam_M2_2, Screw_Cam_M2_3, Screw_Cam_M2_4"
+    },
+    {
+      "body": "Ref_Pi5_ActiveCooler",
+      "depth": 4,
+      "parent": "Ref_PiZero",
+      "kind": "BOLTED",
+      "detail": "2x screw(s): Pin_PiCooler_1, Pin_PiCooler_2"
     },
     {
       "body": "Spinner_NoseBackplate",
-      "depth": 3,
+      "depth": 4,
       "parent": "Ref_F5085_Motor",
       "kind": "BOLTED",
       "detail": "4x screw(s): Screw_NoseBackplate_M4_1, Screw_NoseBackplate_M4_2, Screw_NoseBackplate_M4_3, Screw_NoseBackplate_M4_4"
     },
     {
       "body": "Spinner_NoseBackplate (Asm_Quad_UR_000:2)",
-      "depth": 3,
+      "depth": 4,
       "parent": "Ref_F5085_Motor (Asm_Quad_UR_000:2)",
       "kind": "BOLTED",
       "detail": "4x screw(s): Screw_NoseBackplate_M4_1 (Asm_QuadHW_UR_000:2), Screw_NoseBackplate_M4_2 (Asm_QuadHW_UR_000:2), Screw_NoseBackplate_M4_3 (Asm_QuadHW_UR_000:2), Screw_NoseBackplate_M4_4 (Asm_QuadHW_UR_000:2)"
     },
     {
       "body": "Spinner_NoseBackplate (Asm_Quad_UR_000:3)",
-      "depth": 3,
+      "depth": 4,
       "parent": "Ref_F5085_Motor (Asm_Quad_UR_000:3)",
       "kind": "BOLTED",
       "detail": "4x screw(s): Screw_NoseBackplate_M4_1 (Asm_QuadHW_UR_000:3), Screw_NoseBackplate_M4_2 (Asm_QuadHW_UR_000:3), Screw_NoseBackplate_M4_3 (Asm_QuadHW_UR_000:3), Screw_NoseBackplate_M4_4 (Asm_QuadHW_UR_000:3)"
     },
     {
       "body": "Spinner_NoseBackplate (Asm_Quad_UR_000:4)",
-      "depth": 3,
+      "depth": 4,
       "parent": "Ref_F5085_Motor (Asm_Quad_UR_000:4)",
       "kind": "BOLTED",
       "detail": "4x screw(s): Screw_NoseBackplate_M4_1 (Asm_QuadHW_UR_000:4), Screw_NoseBackplate_M4_2 (Asm_QuadHW_UR_000:4), Screw_NoseBackplate_M4_3 (Asm_QuadHW_UR_000:4), Screw_NoseBackplate_M4_4 (Asm_QuadHW_UR_000:4)"
     },
     {
       "body": "Tailboom_Aft",
-      "depth": 3,
-      "parent": "Tailboom_Mid_Upper_R",
-      "kind": "BOLTED",
-      "detail": "1x screw(s): Screw_TailTip_M4"
-    },
-    {
-      "body": "Ventral_Keel_Aft",
-      "depth": 3,
-      "parent": "Tailboom_Mid_Lower_L",
-      "kind": "BOLTED",
-      "detail": "1x screw(s): Screw_KeelRail_M4_2"
-    },
-    {
-      "body": "Ventral_Keel_Fore",
-      "depth": 3,
-      "parent": "ForeBlend_Lower_L",
-      "kind": "BOLTED",
-      "detail": "1x screw(s): Screw_KeelRail_M4_4"
-    },
-    {
-      "body": "Cowl_TubeClamp_Lower",
       "depth": 4,
-      "parent": "Dorsal_Light_Cowl",
+      "parent": "Tailboom_Mid_Upper",
       "kind": "BOLTED",
-      "detail": "4x screw(s): Screw_CowlClamp_M4_1, Screw_CowlClamp_M4_2, Screw_CowlClamp_M4_3, Screw_CowlClamp_M4_4"
+      "detail": "2x screw(s): Screw_TailTip_M4, Screw_TailTip_M4 (Asm_QuadHW_UR_000:2)"
     },
     {
       "body": "Motor_AftSpinner",
-      "depth": 4,
-      "parent": "Ref_Propeller_Hub",
-      "kind": "DECLARED_PROP_NUT_CLAMPED",
-      "detail": "Streamlined 11.5-deg boat-tail aft spinner cap seated dead-flush behind propeller hub (X=-245.5) over M8 prop nut"
+      "depth": 5,
+      "parent": "Nut_PropCoupling_M6",
+      "kind": "BOLTED",
+      "detail": "1x screw(s): Screw_AftSpinner_M6"
     },
     {
       "body": "Motor_AftSpinner (Asm_Quad_UR_000:2)",
-      "depth": 4,
-      "parent": "Ref_Propeller_Hub (Asm_Quad_UR_000:2)",
-      "kind": "DECLARED_PROP_NUT_CLAMPED",
-      "detail": "UL boat-tail aft spinner cap seated behind propeller hub over M8 prop nut"
+      "depth": 5,
+      "parent": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:2)",
+      "kind": "BOLTED",
+      "detail": "1x screw(s): Screw_AftSpinner_M6 (Asm_QuadHW_UR_000:2)"
     },
     {
       "body": "Motor_AftSpinner (Asm_Quad_UR_000:3)",
-      "depth": 4,
-      "parent": "Ref_Propeller_Hub (Asm_Quad_UR_000:3)",
-      "kind": "DECLARED_PROP_NUT_CLAMPED",
-      "detail": "LL boat-tail aft spinner cap seated behind propeller hub over M8 prop nut"
+      "depth": 5,
+      "parent": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:3)",
+      "kind": "BOLTED",
+      "detail": "1x screw(s): Screw_AftSpinner_M6 (Asm_QuadHW_UR_000:3)"
     },
     {
       "body": "Motor_AftSpinner (Asm_Quad_UR_000:4)",
-      "depth": 4,
-      "parent": "Ref_Propeller_Hub (Asm_Quad_UR_000:4)",
-      "kind": "DECLARED_PROP_NUT_CLAMPED",
-      "detail": "LR boat-tail aft spinner cap seated behind propeller hub over M8 prop nut"
+      "depth": 5,
+      "parent": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:4)",
+      "kind": "BOLTED",
+      "detail": "1x screw(s): Screw_AftSpinner_M6 (Asm_QuadHW_UR_000:4)"
     },
     {
       "body": "Motor_NoseCone",
-      "depth": 4,
+      "depth": 5,
       "parent": "Spinner_NoseBackplate",
       "kind": "BOLTED",
       "detail": "1x screw(s): Screw_NoseCone_M5"
     },
     {
       "body": "Motor_NoseCone (Asm_Quad_UR_000:2)",
-      "depth": 4,
+      "depth": 5,
       "parent": "Spinner_NoseBackplate (Asm_Quad_UR_000:2)",
       "kind": "BOLTED",
       "detail": "1x screw(s): Screw_NoseCone_M5 (Asm_QuadHW_UR_000:2)"
     },
     {
       "body": "Motor_NoseCone (Asm_Quad_UR_000:3)",
-      "depth": 4,
+      "depth": 5,
       "parent": "Spinner_NoseBackplate (Asm_Quad_UR_000:3)",
       "kind": "BOLTED",
       "detail": "1x screw(s): Screw_NoseCone_M5 (Asm_QuadHW_UR_000:3)"
     },
     {
       "body": "Motor_NoseCone (Asm_Quad_UR_000:4)",
-      "depth": 4,
+      "depth": 5,
       "parent": "Spinner_NoseBackplate (Asm_Quad_UR_000:4)",
       "kind": "BOLTED",
       "detail": "1x screw(s): Screw_NoseCone_M5 (Asm_QuadHW_UR_000:4)"
-    },
-    {
-      "body": "Ref_Ballast_Aft_1",
-      "depth": 4,
-      "parent": "Ventral_Keel_Aft",
-      "kind": "BOLTED",
-      "detail": "1x screw(s): Screw_Ballast_M4_1"
-    },
-    {
-      "body": "Ref_Ballast_Fore_Bot",
-      "depth": 4,
-      "parent": "Ventral_Keel_Fore",
-      "kind": "BOLTED",
-      "detail": "1x screw(s): Screw_Ballast_M4_3"
-    },
-    {
-      "body": "Ref_Ballast_Mid_Bot",
-      "depth": 4,
-      "parent": "Ventral_Keel_Fore",
-      "kind": "BOLTED",
-      "detail": "1x screw(s): Screw_Ballast_M4_2"
-    },
-    {
-      "body": "Ref_Lumen_R2",
-      "depth": 4,
-      "parent": "Dorsal_Light_Cowl",
-      "kind": "BOLTED",
-      "detail": "2x screw(s): Screw_Lumen_M3_1, Screw_Lumen_M3_2"
-    },
-    {
-      "body": "Ref_Lumen_R2_Lens",
-      "depth": 5,
-      "parent": "Ref_Lumen_R2",
-      "kind": "DECLARED_FACTORY_SEAL",
-      "detail": "Factory-sealed Blue Robotics Lumen R2 bezel & acrylic lens"
     }
   ]
 }

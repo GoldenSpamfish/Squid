@@ -17,7 +17,10 @@ ARDUSUB_TCP_PORT="${ARDUSUB_TCP_PORT:-5760}"
 TOPSIDE_IP="${TOPSIDE_IP:-172.18.224.1}"
 MAV_PORT="${MAV_PORT:-14550}"
 SQUID_UVC_MJPEG_URL="${SQUID_UVC_MJPEG_URL:-http://127.0.0.1:8768/uvc.mjpg}"
-SQUID_H264_BITRATE_KBPS="${SQUID_H264_BITRATE_KBPS:-3500}"
+SQUID_H264_BITRATE_KBPS="${SQUID_H264_BITRATE_KBPS:-8000}"
+SQUID_UVC_WIDTH="${SQUID_UVC_WIDTH:-1920}"
+SQUID_UVC_HEIGHT="${SQUID_UVC_HEIGHT:-1080}"
+SQUID_UVC_FPS="${SQUID_UVC_FPS:-30}"
 WSL_ETH0_IP="$(ip -4 -o addr show dev eth0 2>/dev/null | awk '{print $4}' | cut -d/ -f1 | head -n1)"
 
 echo "=== Project Squid — BlueOS 1.4.7 Subsea Companion Boot (Host Net + Fathom-X eth0) ==="
@@ -62,9 +65,38 @@ EOF
 (
   export SQUID_UVC_MJPEG_URL
   export SQUID_H264_BITRATE_KBPS
+  export SQUID_UVC_WIDTH
+  export SQUID_UVC_HEIGHT
+  export SQUID_UVC_FPS
   export SQUID_RTSP_PORT=8555
   while true; do
     python3 /opt/squid_blueos/rtsp_uvc_bridge.py >>/var/logs/blueos/squid/rtsp_uvc.log 2>&1 || true
+    sleep 1
+  done
+) &
+
+# 2b. Launch real BlueOS mavlink-camera-manager on internal signaling :6022 + our ICE-ordering proxy on :6021
+#     (Prevents Cockpit's addIceCandidate race when local WSL2 ICE candidates arrive 2ms after SDP Offer!)
+mkdir -p /var/logs/blueos/services/mavlink-camera-manager
+(
+  while true; do
+    mavlink-camera-manager \
+      --default-settings BlueROVUDP \
+      --mavlink tcpout:127.0.0.1:5777 \
+      --mavlink-system-id 1 \
+      --mavlink-camera-component-id-range=100-105 \
+      --signalling-server ws://127.0.0.1:6022 \
+      --gst-feature-rank omxh264enc=0,v4l2h264enc=250,x264enc=260 \
+      --log-path /var/logs/blueos/services/mavlink-camera-manager \
+      --enable-realtime-threads \
+      --verbose >>/var/logs/blueos/squid/mcm_stdout.log 2>&1 || true
+    sleep 1
+  done
+) &
+
+(
+  while true; do
+    python3 /opt/squid_blueos/webrtc_signaling_proxy.py >>/var/logs/blueos/squid/webrtc_proxy.log 2>&1 || true
     sleep 1
   done
 ) &
@@ -102,10 +134,10 @@ EOF
   fi
 ) &
 
-# 4. Boot real BlueOS 1.4.7 core services (video/mcm, mavlink2rest, nginx :80, linux2rest, iperf3, helper, bag)
+# 4. Boot real BlueOS 1.4.7 core services (mavlink2rest, nginx :80, linux2rest, iperf3, helper, bag; video managed above)
 export BLUEOS_DISABLE_STARTUP_UPDATE=true
 export BLUEOS_DISABLE_MEMORY_LIMIT=true
-export BLUEOS_DISABLE_SERVICES="autopilot,wifi,cable_guy,versionchooser,beacon,ping,pardal,bridget,nmea_injector,log_zipper,kraken"
+export BLUEOS_DISABLE_SERVICES="autopilot,video,wifi,cable_guy,versionchooser,beacon,ping,pardal,bridget,nmea_injector,log_zipper,kraken"
 
 /usr/bin/start-blueos-core
 exec sleep infinity

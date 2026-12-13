@@ -4,8 +4,9 @@
 Runs inside `squid-blueos` (`bluerobotics/blueos-core:1.4.7`) using the container's
 built-in `libgstrtspserver-1.0.so` and `x264enc`.
 
-Reads live MJPEG frames over `eth1` (unthrottled dry WTE USB-C network, 172.31.0.1:8768)
-from Squid's 3D Lake Cockpit (`/uvc.mjpg`), encodes real H.264 (3.5 Mbps zero-latency),
+Reads live MJPEG frames over `eth1`/`lo` (unthrottled dry WTE USB-C bus, 127.0.0.1:8768)
+from Squid's 3D Lake Cockpit (`/uvc.mjpg`), encodes real 1080p30 H.264 (8 Mbps zero-latency,
+matching the Blue Robotics Low-Light HD USB Camera over Fathom-X 75 Mbps Ethernet bridge),
 and serves `rtsp://127.0.0.1:8555/squid_fpv` directly into BlueOS `mavlink-camera-manager`
 (which wraps it into real WebRTC + MAVLink Camera Protocol for BlueRobotics Cockpit & QGC).
 """
@@ -21,7 +22,10 @@ import sys
 def main() -> None:
     uvc_url = os.environ.get("SQUID_UVC_MJPEG_URL", "http://172.31.0.1:8768/uvc.mjpg")
     rtsp_port = os.environ.get("SQUID_RTSP_PORT", "8555")
-    bitrate_kbps = os.environ.get("SQUID_H264_BITRATE_KBPS", "3500")
+    bitrate_kbps = os.environ.get("SQUID_H264_BITRATE_KBPS", "8000")
+    width = os.environ.get("SQUID_UVC_WIDTH", "1920")
+    height = os.environ.get("SQUID_UVC_HEIGHT", "1080")
+    fps = os.environ.get("SQUID_UVC_FPS", "30")
     use_testsrc = os.environ.get("SQUID_VIDEO_TESTSRC", "0") == "1"
 
     glib = ctypes.CDLL(ctypes.util.find_library("glib-2.0") or "libglib-2.0.so.0")
@@ -49,19 +53,19 @@ def main() -> None:
     if use_testsrc:
         launch = (
             "( videotestsrc is-live=true pattern=ball ! "
-            "video/x-raw,width=640,height=360,framerate=20/1 ! "
-            f"x264enc tune=zerolatency speed-preset=ultrafast bitrate={bitrate_kbps} key-int-max=30 ! "
-            "video/x-h264,profile=baseline ! "
-            "rtph264pay name=pay0 pt=96 config-interval=1 )"
+            f"video/x-raw,width={width},height={height},framerate={fps}/1 ! "
+            f"x264enc tune=zerolatency speed-preset=superfast bitrate={bitrate_kbps} key-int-max=60 threads=1 option-string=aq-mode=2:aq-strength=1.1 ! "
+            "video/x-h264,profile=constrained-baseline ! "
+            "rtph264pay name=pay0 pt=96 config-interval=1 mtu=1200 )"
         )
     else:
         launch = (
             f"( souphttpsrc location={uvc_url} is-live=true do-timestamp=true retries=0 ! "
-            "multipartdemux ! image/jpeg ! jpegdec ! videoconvert ! videorate ! "
-            "video/x-raw,format=I420,framerate=15/1 ! "
-            f"x264enc tune=zerolatency speed-preset=ultrafast bitrate={bitrate_kbps} key-int-max=15 ! "
-            "video/x-h264,profile=baseline ! "
-            "rtph264pay name=pay0 pt=96 config-interval=1 )"
+            "multipartdemux ! image/jpeg ! jpegdec ! videoconvert ! videoscale ! videorate ! "
+            f"video/x-raw,format=I420,width={width},height={height},framerate={fps}/1 ! "
+            f"x264enc tune=zerolatency speed-preset=superfast bitrate={bitrate_kbps} key-int-max=60 threads=1 option-string=aq-mode=2:aq-strength=1.1 ! "
+            "video/x-h264,profile=constrained-baseline ! "
+            "rtph264pay name=pay0 pt=96 config-interval=1 mtu=1200 )"
         )
 
     server = rtsp.gst_rtsp_server_new()
@@ -74,7 +78,11 @@ def main() -> None:
     rtsp.gst_rtsp_mount_points_add_factory(mounts, b"/squid_fpv", factory)
 
     rtsp.gst_rtsp_server_attach(server, None)
-    print(f"[Squid UVC -> H264 RTSP] Serving rtsp://127.0.0.1:{rtsp_port}/squid_fpv from {uvc_url}", flush=True)
+    print(
+        f"[Squid UVC -> H264 RTSP] Serving rtsp://127.0.0.1:{rtsp_port}/squid_fpv "
+        f"({width}x{height}@{fps}fps, {bitrate_kbps}kbps veryfast) from {uvc_url}",
+        flush=True,
+    )
 
     loop = glib.g_main_loop_new(None, 0)
     glib.g_main_loop_run(loop)

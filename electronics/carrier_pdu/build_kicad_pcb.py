@@ -187,6 +187,8 @@ def add_silk_text(board: pcbnew.BOARD, text: str, x: float, y: float, size_mm: f
     t = pcbnew.PCB_TEXT(board)
     t.SetText(text)
     t.SetLayer(layer)
+    if layer == pcbnew.B_SilkS:
+        t.SetMirrored(True)
     t.SetPosition(pt(x, y))
     t.SetTextSize(pcbnew.VECTOR2I(mm(size_mm), mm(size_mm)))
     t.SetTextThickness(mm(thick_mm))
@@ -535,17 +537,18 @@ PLACEMENTS = {
     # --- TOP QUIET CORRIDOR (y=3.5..10.3, below TETHER @ y=1.5..2.3 & guard vias @ y=3.0!) ---
     "LED1": (24.8,  6.2,   0.0, "F"),  # Red 12S OK
     "LED2": (28.2,  6.2,   0.0, "F"),  # Blue 12V OK
-    "LED3": (75.5,  9.2,   0.0, "F"),  # Green 5V OK (directly above U2 5V Buck!)
-    "U4":   (37.5,  7.1,   0.0, "F"),  # LM393DR SOIC-8: X=[33.77, 41.23], Y=[4.37, 9.83]
-    "J8":   (47.2,  6.9, 180.0, "F"),  # JST-GH 5P I2C+Leak (rot=180 -> mouth faces -Y OUTWARD clear of U1!)
-    "J4":   (56.5,  6.9, 180.0, "F"),  # JST-GH 2P FC 12V (rot=180 -> mouth faces -Y OUTWARD clear of U1!)
-    "J7":   (64.2,  6.4,   0.0, "F"),  # JST-XH 2P Bilge Leak: X=[61.22, 69.67], Y=[3.52, 10.32] (2.8mm clear of MH2!)
+    "LED3": (75.5,  7.9,   0.0, "F"),  # Green 5V OK (clears MH2 Y_max=6.68 & U2 Y_min=9.18!)
+    "U4":   (36.8,  7.1,   0.0, "F"),  # LM393DR SOIC-8: X=[33.07, 40.53], Y=[4.37, 9.83]
+    "J8":   (46.4,  6.9, 180.0, "F"),  # JST-GH 5P I2C+Leak: X=[41.02, 51.78] (clears U4 by 0.49mm, J4 by 0.42mm!)
+    "J4":   (55.7,  6.9, 180.0, "F"),  # JST-GH 2P FC 12V: X=[52.20, 59.20] (clears J7 by 0.42mm!)
+    "J7":   (62.6,  6.4,   0.0, "F"),  # JST-XH 2P Bilge Leak: X=[59.62, 68.07], Y=[3.52, 10.32] (clears U2 X_min=68.38!)
 
     # --- INTER-STAGE 12V BARRIER + BULK CAPS (x=59.3..68.1) & U2 5V 6A BUCK (x=68.4..82.6) ---
     "L3":   (63.6, 14.8,   0.0, "F"),  # 4.7uH 4.2A WE-PD: X=[59.32, 67.88], Y=[10.88, 18.72]
     "C8":   (61.9, 23.6,   0.0, "F"),  # 470uF 25V 12V bulk: X=[59.38, 67.93], Y=[19.32, 27.88]
     "C15":  (61.9, 32.8,   0.0, "F"),  # 470uF 16V 5V polymer: X=[59.38, 67.93], Y=[28.52, 37.08]
-    "U2":   (75.5, 19.0,   0.0, "F"),  # RECOM RPM5.0-6.0: X=[68.38, 82.62], Y=[11.88, 26.12] (5.4mm clear of MH2/MH4!)
+    "U2":   (75.5, 16.3,   0.0, "F"),  # RECOM RPM5.0-6.0: X=[68.38, 82.62], Y=[9.18, 23.42] (leaves Y=24.0..31.0 open for J9!)
+    "J9":   (75.5, 27.3,  90.0, "F"),  # JST-GH 2P Front-Dome Magnetic Reed Reset (rot=+90 -> mouth faces +X forward toward nose dome!)
 
     # --- FRONT +X AVIONICS CONNECTORS (x=83.0..89.8) ---
     "J5":   (86.1, 11.2,  90.0, "F"),  # JST-XH 4P Vertical Fathom-X: X=[82.18, 88.98], Y=[0.73, 14.18] -> Wait U2 X_max=82.62 @ Y=11.88..14.18! Shift U2 left 0.8mm or J5 right 0.7mm!
@@ -567,7 +570,7 @@ PLACEMENTS = {
     "R2":   (39.2, 14.2, 180.0, "B"),  # 10R Kelvin Vin+ (clean uncrossed feed to U3.10!)
     "R3":   (39.2, 16.8, 180.0, "B"),  # 10R Kelvin Vin- (clean uncrossed feed to U3.9!)
     "C19":  (42.6, 14.5, 270.0, "B"),  # 10nF 100V diff cap (vertical: C19.1=SHUNT_P TOP, C19.2=SHUNT_N BOT -> parallel 2mm Kelvin pair into U3.10/9!)
-    "C20":  (48.2, 10.6,   0.0, "B"),  # 100nF U3 VS bypass (y>=9.6 -> clears B.Cu y=5.5..9.2 DShot corridor!)
+    "C20":  (49.4, 10.8,   0.0, "B"),  # 100nF U3 VS bypass (clears J8 vias & B.Cu DShot corridor!)
     "R8":   (52.8, 12.0, 270.0, "B"),  # 4.7k I2C SDA pullup (clear of U1.5 @ 55.6!)
     "R9":   (52.8, 17.5,  90.0, "B"),  # 4.7k I2C SCL pullup
 
@@ -591,7 +594,9 @@ PLACEMENTS = {
     "C18":  (81.8, 15.8,  90.0, "B"),  # 100nF 0603 (5V, clear of FB1 and J3!)
     "R15":  (29.8, 10.6,   0.0, "B"),  # 22k 1206 LED1 ballast (right under L2.2 VBAT_FILT!)
     "R16":  (25.4, 10.6,   0.0, "B"),  # 4.7k 0603 LED2 ballast
-    "R17":  (74.2, 14.6,   0.0, "B"),  # 1.5k 0603 LED3 ballast (right inside In2.Cu +5V plane under U2/LED3!)
+    "R17":  (75.5, 14.2,  90.0, "B"),  # 1.5k 0603 LED3 ballast (inside In2.Cu +5V plane, clear of C13/C16/FB1!)
+    "C23":  (35.3, 16.6,   0.0, "B"),  # 100nF 50V 0603 U1 CTRL RF bypass (2.05mm clear below U1.6 @ 13.8!)
+    "R19":  (35.3, 18.5,   0.0, "B"),  # 100R 0603 Reed Switch surge limiter / EMI damper (0.57mm clear above U1.2 PTH!)
 }
 # Nudge J5 to (85.8, 11.2) so J5 (X=[82.92..89.72]) clears U2 (X_max=82.62) and stays inside 90.0mm!
 PLACEMENTS["J5"] = (85.8, 11.2, 90.0, "F")
@@ -1304,6 +1309,7 @@ def main() -> None:
     #     Guarantees power vias NEVER box in 2-5mm local traces around U3, U4, R2/3, R8/9, R10..12!
     # =========================================================================
     pre_local_nets = [
+        ("U1_CTRL",    0.18, 0.18, 0.55, 0.25, 3.4),
         ("LEAK_FLAG",  0.18, 0.18, 0.55, 0.25, 3.4),
         ("I2C_SDA",    0.18, 0.18, 0.55, 0.25, 3.4),
         ("I2C_SCL",    0.18, 0.18, 0.55, 0.25, 3.4),
@@ -1424,7 +1430,7 @@ def main() -> None:
             if nname == "GND" and li == 1 and ref == "U3":
                 continue
             placed_v = False
-            stub_w = 0.22 if ref in ("U3", "U4", "J3", "J4", "J8", "C5", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "R16", "R17", "R5", "C10", "C14", "C18", "C20", "C21", "C22") else w_mm
+            stub_w = 0.22 if ref in ("U3", "U4", "J3", "J4", "J8", "J9", "C5", "C23", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "R16", "R17", "R19", "R5", "C10", "C14", "C18", "C20", "C21", "C22") else w_mm
             for ox, oy in prefer_offsets:
                 vx, vy = px + ox, py + oy
                 if not in_plane_bbox(nname, vx, vy):
@@ -1509,7 +1515,7 @@ def main() -> None:
             target = min(cands, key=lambda q: math.hypot(q[2] - p_out[2], q[3] - p_out[3]))
             la = p_out[4] if not p_out[5] else (target[4] if not target[5] else 0)
             lb = target[4] if not target[5] else (p_out[4] if not p_out[5] else 0)
-            w_p = 0.22 if p_out[0] in ("R10", "R11", "R12", "R13", "R14", "R17", "R16", "LED1", "LED2", "LED3", "U3", "U4", "J3", "J4", "J8") else 0.50
+            w_p = 0.22 if p_out[0] in ("R10", "R11", "R12", "R13", "R14", "R17", "R16", "R19", "C23", "LED1", "LED2", "LED3", "U3", "U4", "J3", "J4", "J8", "J9") else 0.50
             clr_p = 0.42 if pn_nm.startswith("PGND") else 0.18
             ok = router.route_two_points(net_objs[pn_nm], (p_out[2], p_out[3], la), (target[2], target[3], lb), w_p, clr_p, 0.55, 0.25, 3.2)
             if not ok:
@@ -1530,6 +1536,7 @@ def main() -> None:
         ("Net-(LED2-A)", 0.20, 0.18, 0.55, 0.25, 3.4),
         ("Net-(LED3-A)", 0.20, 0.18, 0.55, 0.25, 3.4),
         ("Net-(U2-CTRL)", 0.20, 0.18, 0.55, 0.25, 3.4),
+        ("REED_RESET", 0.18, 0.18, 0.55, 0.25, 3.4),
         # High-voltage 12S input chain & power stage (IPC-2152 wide trunks!)
         ("VBAT_RAW",   0.65, 0.55, 0.75, 0.38, 6.5),
         ("VBAT_FUSED", 0.55, 0.52, 0.70, 0.35, 6.5),
@@ -1577,8 +1584,9 @@ def main() -> None:
     # =========================================================================
     # 4. CLEAN FUNCTIONAL SILKSCREEN LABELS (visible outside U1/U2, 0 DRC warnings!)
     # =========================================================================
-    add_silk_text(board, "SQUID PDU v3", 75.5, 27.6, 0.90, 0.14)
-    add_silk_text(board, "J3 P1=NC", 75.5, 29.5, 0.85, 0.14)
+    add_silk_text(board, "SQUID PDU v3.1", 45.5, 34.0, 0.90, 0.15, layer=pcbnew.B_SilkS)
+    add_silk_text(board, "J9 REED", 70.6, 27.3, 0.85, 0.14, rot_deg=90.0)
+    add_silk_text(board, "J3 P1=NC", 81.0, 36.8, 0.85, 0.14)
     add_silk_text(board, "U1 12V SHIELDED", 45.5, 24.0, 0.90, 0.15)
 
     # Fill all 4-layer copper zones cleanly!
@@ -1586,7 +1594,11 @@ def main() -> None:
     filler.Fill(board.Zones())
 
     pcbnew.SaveBoard(str(PCB_FILE), board)
-    print(f"Saved routed 4-layer PCB -> {PCB_FILE}")
+    # Reload through KiCad project/DRU rules so ZONE_FILLER honors exact edge & NPTH hole clearances (0 DRC!)
+    board_reloaded = pcbnew.LoadBoard(str(PCB_FILE))
+    pcbnew.ZONE_FILLER(board_reloaded).Fill(board_reloaded.Zones())
+    pcbnew.SaveBoard(str(PCB_FILE), board_reloaded)
+    print(f"Saved routed & DRU-zone-filled 4-layer PCB -> {PCB_FILE}")
 
 
 if __name__ == "__main__":

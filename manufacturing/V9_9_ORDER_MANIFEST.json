@@ -1,0 +1,406 @@
+{
+  "version": "V9.9",
+  "sendcutsend": [
+    {
+      "body": "Rear_ESC_Bracket",
+      "step": "Rear_ESC_Bracket_V99_5052_0125in.step",
+      "dxf": "Rear_ESC_Bracket_V99_5052_0125in_flat.dxf",
+      "report": "Rear_ESC_Bracket_V99_5052_0125in_dfm_report.json",
+      "verdict": "PASS_WITH_WARNINGS",
+      "order_ready": true,
+      "taps": [],
+      "flat_mm": {
+        "width": 103.8,
+        "length": 71.739
+      },
+      "sha256": "38d9bd90aa31"
+    },
+    {
+      "body": "Rear_ESC_Bracket_Upper",
+      "step": "Rear_ESC_Bracket_Upper_V99_5052_0125in.step",
+      "dxf": "Rear_ESC_Bracket_Upper_V99_5052_0125in_flat.dxf",
+      "report": "Rear_ESC_Bracket_Upper_V99_5052_0125in_dfm_report.json",
+      "verdict": "PASS_WITH_WARNINGS",
+      "order_ready": true,
+      "taps": [],
+      "flat_mm": {
+        "width": 37.6,
+        "length": 69.089
+      },
+      "sha256": "561610423bd5"
+    },
+    {
+      "body": "EndCap_Anchor_Ring",
+      "step": "EndCap_Anchor_Ring_V99_5052_0125in.step",
+      "dxf": null,
+      "report": "EndCap_Anchor_Ring_V99_5052_0125in_dfm_report.json",
+      "verdict": "PASS_WITH_WARNINGS",
+      "order_ready": true,
+      "taps": [
+        "M4"
+      ],
+      "flat_mm": {
+        "width": 119.582,
+        "length": 119.591
+      },
+      "sha256": "b61d342e33d4"
+    }
+  ],
+  "bambu_h2d_stls": {
+    "unique_parts": 16,
+    "total_printed_pieces": 28,
+    "all_watertight": true,
+    "all_fit_h2d": true,
+    "black_asa_total_g": 3943.4,
+    "orange_asa_total_g": 818.7,
+    "total_asa_kg": 4.76,
+    "parts": [
+      {
+        "file": "Squid_V99_Sled_Aft.stl",
+        "body": "Sled_Aft",
+        "qty": 1,
+        "color": "Black ASA",
+        "infill": "20% gyroid, 4 walls (dry internal)",
+        "flat_bed": "Flat on X = 0.0 mm splice face",
+        "bbox_mm": [
+          176.5,
+          103.4,
+          62.3
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 381352,
+        "vol_cm3_ea": 316.0,
+        "mass_g_ea": 186.0,
+        "mass_g_total": 186.0,
+        "sha256": "4aba0b940c7e"
+      },
+      {
+        "file": "Squid_V99_Sled_Fore.stl",
+        "body": "Sled_Fore",
+        "qty": 1,
+        "color": "Black ASA",
+        "infill": "20% gyroid, 4 walls (dry internal)",
+        "flat_bed": "Flat on X = 0.0 mm splice face",
+        "bbox_mm": [
+          224.0,
+          95.4,
+          66.3
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 402942,
+        "vol_cm3_ea": 291.7,
+        "mass_g_ea": 171.7,
+        "mass_g_total": 171.7,
+        "sha256": "5f8ab9048d69"
+      },
+      {
+        "file": "Squid_V99_Battery_Front_Gate.stl",
+        "body": "Battery_Front_Gate",
+        "qty": 1,
+        "color": "Orange ASA",
+        "infill": "40% gyroid, 4 walls (dry internal)",
+        "flat_bed": "Flat on X = +196.8 mm front face",
+        "bbox_mm": [
+          58.3,
+          44.0,
+          56.0
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 124692,
+        "vol_cm3_ea": 40.7,
+        "mass_g_ea": 30.5,
+        "mass_g_total": 30.5,
+        "sha256": "ad1098b514db"
+      },
+      {
+        "file": "Squid_V99_XT90_Keeper_Clamp.stl",
+        "body": "XT90_Keeper_Clamp",
+        "qty": 1,
+        "color": "Orange ASA",
+        "infill": "100% solid (high-clamp vise plate)",
+        "flat_bed": "Flat on Y = -39.6 mm outer face",
+        "bbox_mm": [
+          26.0,
+          3.2,
+          33.4
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 23526,
+        "vol_cm3_ea": 2.7,
+        "mass_g_ea": 2.9,
+        "mass_g_total": 2.9,
+        "sha256": "11f1238a8eef"
+      },
+      {
+        "file": "Squid_V99_QuadShroud_Quadrant.stl",
+        "body": "QuadShroud_Quadrant",
+        "qty": 4,
+        "color": "Black ASA",
+        "infill": "100% SOLID (0% flood-proof air!)",
+        "flat_bed": "Flat on X = -266.0 mm aft face",
+        "bbox_mm": [
+          86.0,
+          145.2,
+          145.2
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 802950,
+        "vol_cm3_ea": 279.2,
+        "mass_g_ea": 298.7,
+        "mass_g_total": 1194.8,
+        "sha256": "e7bbbbaa5a8c"
+      },
+      {
+        "file": "Squid_V99_Spinner_NoseBackplate.stl",
+        "body": "Spinner_NoseBackplate",
+        "qty": 4,
+        "color": "Black ASA",
+        "infill": "100% SOLID",
+        "flat_bed": "Flat on X = -113.5 mm aft face",
+        "bbox_mm": [
+          18.0,
+          49.5,
+          49.5
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 67334,
+        "vol_cm3_ea": 12.8,
+        "mass_g_ea": 13.7,
+        "mass_g_total": 54.8,
+        "sha256": "ea313328d810"
+      },
+      {
+        "file": "Squid_V99_Motor_NoseCone.stl",
+        "body": "Motor_NoseCone",
+        "qty": 4,
+        "color": "Orange ASA",
+        "infill": "100% SOLID",
+        "flat_bed": "Flat on X = -106.5 mm base face",
+        "bbox_mm": [
+          62.5,
+          49.5,
+          49.5
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 209304,
+        "vol_cm3_ea": 68.5,
+        "mass_g_ea": 73.3,
+        "mass_g_total": 293.2,
+        "sha256": "1af93e0f22bd"
+      },
+      {
+        "file": "Squid_V99_Motor_AftSpinner.stl",
+        "body": "Motor_AftSpinner",
+        "qty": 4,
+        "color": "Orange ASA",
+        "infill": "100% SOLID",
+        "flat_bed": "Flat on X = -241.15 mm base face",
+        "bbox_mm": [
+          60.9,
+          29.9,
+          29.9
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 342952,
+        "vol_cm3_ea": 21.8,
+        "mass_g_ea": 23.3,
+        "mass_g_total": 93.2,
+        "sha256": "47a2298b06a1"
+      },
+      {
+        "file": "Squid_V99_ForeBlend_Aft_Lower.stl",
+        "body": "ForeBlend_Aft_Lower",
+        "qty": 1,
+        "color": "Black ASA",
+        "infill": "100% SOLID (free-flood + cooling jacket)",
+        "flat_bed": "Flat on X = -198.0 mm aft face",
+        "bbox_mm": [
+          180.5,
+          196.0,
+          98.0
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 334976,
+        "vol_cm3_ea": 366.8,
+        "mass_g_ea": 392.5,
+        "mass_g_total": 392.5,
+        "sha256": "2633172c4d80"
+      },
+      {
+        "file": "Squid_V99_ForeBlend_Nose_Lower.stl",
+        "body": "ForeBlend_Nose_Lower",
+        "qty": 1,
+        "color": "Black ASA",
+        "infill": "100% SOLID (optional HIPS Lumen support)",
+        "flat_bed": "Flat on X = -25.0 mm aft face",
+        "bbox_mm": [
+          214.5,
+          184.1,
+          107.8
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 251154,
+        "vol_cm3_ea": 277.9,
+        "mass_g_ea": 297.4,
+        "mass_g_total": 297.4,
+        "sha256": "2c5833e52158"
+      },
+      {
+        "file": "Squid_V99_Tailboom_Mid_Lower.stl",
+        "body": "Tailboom_Mid_Lower",
+        "qty": 1,
+        "color": "Black ASA",
+        "infill": "100% SOLID (free-flood + flush ports)",
+        "flat_bed": "Flat on X = -266.0 mm fore face",
+        "bbox_mm": [
+          221.0,
+          196.0,
+          98.0
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 280150,
+        "vol_cm3_ea": 525.7,
+        "mass_g_ea": 562.5,
+        "mass_g_total": 562.5,
+        "sha256": "6ef2f4b46ca8"
+      },
+      {
+        "file": "Squid_V99_ForeBlend_Aft_Upper.stl",
+        "body": "ForeBlend_Aft_Upper",
+        "qty": 1,
+        "color": "Black ASA",
+        "infill": "100% SOLID shell (pour foam @ X=-198)",
+        "flat_bed": "Flat on X = -198.0 mm aft face",
+        "bbox_mm": [
+          180.5,
+          196.0,
+          98.0
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 363722,
+        "vol_cm3_ea": 276.8,
+        "mass_g_ea": 296.2,
+        "mass_g_total": 296.2,
+        "sha256": "323f1b03692f"
+      },
+      {
+        "file": "Squid_V99_ForeBlend_Nose_Upper.stl",
+        "body": "ForeBlend_Nose_Upper",
+        "qty": 1,
+        "color": "Black ASA",
+        "infill": "100% SOLID shell (pour foam @ X=-25)",
+        "flat_bed": "Flat on X = -25.0 mm aft face",
+        "bbox_mm": [
+          214.5,
+          184.1,
+          91.8
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 240556,
+        "vol_cm3_ea": 221.4,
+        "mass_g_ea": 236.9,
+        "mass_g_total": 236.9,
+        "sha256": "f518c54b8e2c"
+      },
+      {
+        "file": "Squid_V99_Tailboom_Mid_Upper.stl",
+        "body": "Tailboom_Mid_Upper",
+        "qty": 1,
+        "color": "Black ASA",
+        "infill": "100% SOLID shell (pour foam @ X=-266)",
+        "flat_bed": "Flat on X = -266.0 mm fore face",
+        "bbox_mm": [
+          221.0,
+          196.0,
+          98.0
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 255642,
+        "vol_cm3_ea": 427.4,
+        "mass_g_ea": 457.3,
+        "mass_g_total": 457.3,
+        "sha256": "f6e21bf477ec"
+      },
+      {
+        "file": "Squid_V99_Nose_Bezel_Fairing.stl",
+        "body": "Nose_Bezel_Fairing",
+        "qty": 1,
+        "color": "Black ASA",
+        "infill": "100% SOLID (bayonet twist-lock)",
+        "flat_bed": "Flat on X = +176.0 mm aft face",
+        "bbox_mm": [
+          54.3,
+          133.5,
+          133.5
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 169648,
+        "vol_cm3_ea": 87.2,
+        "mass_g_ea": 93.3,
+        "mass_g_total": 93.3,
+        "sha256": "d87b654a47dc"
+      },
+      {
+        "file": "Squid_V99_Tailboom_Aft.stl",
+        "body": "Tailboom_Aft",
+        "qty": 1,
+        "color": "Orange ASA",
+        "infill": "100% SOLID (tether strain nozzle)",
+        "flat_bed": "Flat on X = -465.0 mm fore face",
+        "bbox_mm": [
+          230.0,
+          109.0,
+          109.0
+        ],
+        "fits_h2d": true,
+        "watertight": true,
+        "triangles": 276622,
+        "vol_cm3_ea": 372.8,
+        "mass_g_ea": 398.9,
+        "mass_g_total": 398.9,
+        "sha256": "45b37c31f053"
+      }
+    ]
+  },
+  "pcb_gerber_zip": "Squid_Carrier_PDU_v31_JLCPCB_Gerbers.zip",
+  "pcb_gerber_sha256": "affcb687ea9b",
+  "propellers": [
+    {
+      "hand": "CW",
+      "qty": 2,
+      "quadrants": "UR (0 deg) & LL (180 deg)",
+      "step": "Squid_V96_Prop_Ka4_55_PD95_316L_LW_V2_CW.step",
+      "stl": "Squid_V96_Prop_Ka4_55_PD95_316L_LW_V2_CW.stl",
+      "watertight": true,
+      "vol_cm3": 22.82,
+      "mass_316L_g_ea": 182.1,
+      "sha256_step": "951bb549c1bf"
+    },
+    {
+      "hand": "CCW",
+      "qty": 2,
+      "quadrants": "UL (90 deg) & LR (270 deg)",
+      "step": "Squid_V96_Prop_Ka4_55_PD95_316L_LW_V2_CCW.step",
+      "stl": "Squid_V96_Prop_Ka4_55_PD95_316L_LW_V2_CCW.stl",
+      "watertight": true,
+      "vol_cm3": 22.82,
+      "mass_316L_g_ea": 182.1,
+      "sha256_step": "8237b980c4b3"
+    }
+  ]
+}

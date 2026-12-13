@@ -1,5 +1,5 @@
 {
-  "name": "Project Squid V8 — Physical Retention & Load-Path Config",
+  "name": "Project Squid V8 \u2014 Physical Retention & Load-Path Config",
   "ground_bodies": [
     "Ref_WTE_Tube",
     "Ref_WTE_Flange_Fore",
@@ -12,7 +12,9 @@
     "Conn_",
     "Dowel_",
     "Ref_Fuse_",
-    "Ref_Propeller_Blade_"
+    "Ref_Propeller_Blade_",
+    "SpliceBoot_",
+    "ESC_ThermalPad_"
   ],
   "fastener_prefixes": [
     "Screw_",
@@ -23,45 +25,502 @@
     "Insert_"
   ],
   "declared_joints": [
-    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_M14_UR", "mechanism": "factory_thread", "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"},
-    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_M14_UL", "mechanism": "factory_thread", "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"},
-    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_M14_LL", "mechanism": "factory_thread", "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"},
-    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_M14_LR", "mechanism": "factory_thread", "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"},
-    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_Lumen",  "mechanism": "factory_thread", "note": "M10 WetLink penetrator threaded + O-ring into rear aluminum endcap"},
-    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_Tether", "mechanism": "factory_thread", "note": "M10 WetLink penetrator threaded + O-ring into rear aluminum endcap"},
-    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_Bar30",  "mechanism": "factory_thread", "note": "Blue Robotics Bar30 300m MS5837-30BA wet depth sensor threaded + O-ring into 8th M10 port on rear aluminum endcap"},
-    {"a": "Ref_WTE_EndCap_Aft", "b": "Ref_Pen_Vent",   "mechanism": "factory_thread", "note": "M10 vacuum vent plug threaded + O-ring into rear aluminum endcap"},
-    {"a": "Sled_Fore",          "b": "Ref_Compass_IST8310", "mechanism": "vhb_nonmagnetic_mount", "note": "External I2C IST8310 compass mounted forward of 12S battery on Sled_Fore via non-magnetic 3M VHB foam pad"},
-    {"a": "Ref_Lumen_R2",       "b": "Ref_Lumen_R2_Lens", "mechanism": "factory_seal", "note": "Factory-sealed Blue Robotics Lumen R2 bezel & acrylic lens"},
-    {"a": "Sled_Aft",           "b": "Ref_LiPo_12S_Stick", "mechanism": "captive_chute_and_bolted_stop", "note": "Positive 6-DOF retention: ±Y captive guide walls & walled -Y 10AWG partition (0.4mm slip), +X Sled_Fore bulkhead, -X bolted Battery_Rear_Stop U-gate (2x M3 SHCS), and 3mm closed-cell EPDM preload pads"},
-    {"a": "Ref_WTE_EndCap_Aft", "b": "Sled_Aft",           "mechanism": "dowel_and_flange_compression", "note": "Tool-free Option B slide-out drawer: 2x SS316 rear alignment dowel pins (Y=±21.5, Z=-39.2) + 3mm 360-deg EPDM pad pockets + axial front bumper compression"},
-    {"a": "Ref_WTE_Flange_Fore","b": "Nose_Bezel_Fairing", "mechanism": "flange_clamped", "note": "Aerodynamic ogive nose bezel fairing clamped coaxially to front aluminum locking flange (pops off with dome for 5-second battery swap)"},
-    {"a": "Ref_F5085_Motor",    "b": "Ref_Propeller_Hub", "mechanism": "prop_shaft_pin_and_nut", "note": "Real 3-blade Ø120mm Kaplan ROV propeller hub keyed onto Ø8mm rear-output motor shaft with cross-drive pin & M8 prop locknut"},
-    {"a": "Ref_F5085_Motor (Asm_Quad_UR_000:2)", "b": "Ref_Propeller_Hub (Asm_Quad_UR_000:2)", "mechanism": "prop_shaft_pin_and_nut", "note": "UL 3-blade Ø120mm Kaplan propeller hub keyed onto Ø8mm rear-output motor shaft"},
-    {"a": "Ref_F5085_Motor (Asm_Quad_UR_000:3)", "b": "Ref_Propeller_Hub (Asm_Quad_UR_000:3)", "mechanism": "prop_shaft_pin_and_nut", "note": "LL 3-blade Ø120mm Kaplan propeller hub keyed onto Ø8mm rear-output motor shaft"},
-    {"a": "Ref_F5085_Motor (Asm_Quad_UR_000:4)", "b": "Ref_Propeller_Hub (Asm_Quad_UR_000:4)", "mechanism": "prop_shaft_pin_and_nut", "note": "LR 3-blade Ø120mm Kaplan propeller hub keyed onto Ø8mm rear-output motor shaft"},
-    {"a": "Ref_Propeller_Hub", "b": "Motor_AftSpinner",   "mechanism": "prop_nut_clamped", "note": "Streamlined 11.5-deg boat-tail aft spinner cap seated dead-flush behind propeller hub (X=-245.5) over M8 prop nut"},
-    {"a": "Ref_Propeller_Hub (Asm_Quad_UR_000:2)", "b": "Motor_AftSpinner (Asm_Quad_UR_000:2)", "mechanism": "prop_nut_clamped", "note": "UL boat-tail aft spinner cap seated behind propeller hub over M8 prop nut"},
-    {"a": "Ref_Propeller_Hub (Asm_Quad_UR_000:3)", "b": "Motor_AftSpinner (Asm_Quad_UR_000:3)", "mechanism": "prop_nut_clamped", "note": "LL boat-tail aft spinner cap seated behind propeller hub over M8 prop nut"},
-    {"a": "Ref_Propeller_Hub (Asm_Quad_UR_000:4)", "b": "Motor_AftSpinner (Asm_Quad_UR_000:4)", "mechanism": "prop_nut_clamped", "note": "LR boat-tail aft spinner cap seated behind propeller hub over M8 prop nut"}
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_M14_UR",
+      "mechanism": "factory_thread",
+      "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_M14_UL",
+      "mechanism": "factory_thread",
+      "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_M14_LL",
+      "mechanism": "factory_thread",
+      "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_M14_LR",
+      "mechanism": "factory_thread",
+      "note": "M14 WetLink penetrator threaded + O-ring into rear aluminum endcap"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_Lumen",
+      "mechanism": "factory_thread",
+      "note": "M10 WetLink penetrator threaded + O-ring into rear aluminum endcap"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_Tether",
+      "mechanism": "factory_thread",
+      "note": "M10 WetLink penetrator threaded + O-ring into rear aluminum endcap"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_Bar30",
+      "mechanism": "factory_thread",
+      "note": "Blue Robotics Bar30 300m MS5837-30BA wet depth sensor threaded + O-ring into 8th M10 port on rear aluminum endcap"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_Vent",
+      "mechanism": "factory_thread",
+      "note": "M10 vacuum vent plug threaded + O-ring into stock BR-102993-007 endcap"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_Blank_M14_1",
+      "mechanism": "factory_thread",
+      "note": "Stock M14 blank penetrator sealing spare port on BR-102993-007"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_Blank_M14_2",
+      "mechanism": "factory_thread",
+      "note": "Stock M14 blank penetrator sealing spare port on BR-102993-007"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_Blank_M14_3",
+      "mechanism": "factory_thread",
+      "note": "Stock M14 blank penetrator sealing spare port on BR-102993-007"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_Blank_M14_4",
+      "mechanism": "factory_thread",
+      "note": "Stock M14 blank penetrator sealing spare port on BR-102993-007"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_Blank_M10_1",
+      "mechanism": "factory_thread",
+      "note": "Stock M10 blank penetrator sealing spare port on BR-102993-007"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_Blank_M10_2",
+      "mechanism": "factory_thread",
+      "note": "Stock M10 blank penetrator sealing spare port on BR-102993-007"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Ref_Pen_Blank_M10_3",
+      "mechanism": "factory_thread",
+      "note": "Stock M10 blank penetrator sealing spare port on BR-102993-007"
+    },
+    {
+      "a": "Sled_Fore",
+      "b": "Ref_Compass_IST8310",
+      "mechanism": "vhb_nonmagnetic_mount",
+      "note": "External I2C IST8310 compass mounted forward of 12S battery on Sled_Fore via non-magnetic 3M VHB foam pad"
+    },
+    {
+      "a": "Ref_Lumen_R2",
+      "b": "Ref_Lumen_R2_Lens",
+      "mechanism": "factory_seal",
+      "note": "Factory-sealed Blue Robotics Lumen R2 bezel & acrylic lens"
+    },
+    {
+      "a": "Sled_Aft",
+      "b": "Ref_LiPo_12S_Stick",
+      "mechanism": "captive_chute_and_bolted_stop",
+      "note": "Option A Positive 6-DOF retention: \u00b1Y captive guide walls & open-sided -Y 8AWG drop-in channel (0.4mm slip), integral 45-deg rear stop shoulders on Sled_Aft (-172mm), front bolted Battery_Front_Gate w/ twin push-ribs (2x DIN 464 M3x25 high-grip knurled thumbscrews), and 3mm EPDM preload pads"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Rear_ESC_Bracket",
+      "mechanism": "factory_flange_standoff_clamp",
+      "clamp_fasteners": [
+        "Dowel_FlangeStandoff_M3_1",
+        "Dowel_FlangeStandoff_M3_2"
+      ],
+      "note": "SendCutSend 0.125in 5052 Al ESC bracket bolted metal-to-metal to factory BR-100665 \u00d894mm M3 holes (Y=\u00b147.0, Z=0.0) via twin \u00d85x15mm round Al FPV standoffs + M3x14 studs installed prior to sled insertion"
+    },
+    {
+      "a": "Ref_WTE_EndCap_Aft",
+      "b": "Sled_Aft",
+      "mechanism": "dowel_and_flange_compression",
+      "locating_pins": [
+        "Dowel_FlangeStandoff_M3_1",
+        "Dowel_FlangeStandoff_M3_2"
+      ],
+      "note": "Zero-machining tool-free slide-out drawer: twin \u00d85x15mm round Al FPV standoffs bolted into factory BR-100665 \u00d894mm M3 holes (Y=\u00b147.0, Z=0.0) + 3mm EPDM pad pockets + axial front bumper compression"
+    },
+    {
+      "a": "Ref_WTE_Tube",
+      "b": "ForeBlend_Nose_Upper",
+      "mechanism": "clamshell_tube_clamp",
+      "clamp_mate": "ForeBlend_Nose_Lower",
+      "clamp_fasteners": [
+        "Screw_ClamshellEq_M4_5",
+        "Screw_ClamshellEq_M4_6",
+        "Screw_ClamshellEq_M4_7",
+        "Screw_ClamshellEq_M4_8"
+      ],
+      "split_gap_mm": 0.6,
+      "liner_mm": 1.5,
+      "note": "Monolithic H2D split-tube clamshell clamped onto 4in Al WTE tube (real OD 112.03mm + 1.5mm EPDM grip wrap) via 4x M4x18 equator bolts closing 0.60mm Z=0 preload gap + 4x alignment pins to ForeBlend_Aft"
+    },
+    {
+      "a": "Ref_WTE_Tube",
+      "b": "ForeBlend_Nose_Lower",
+      "mechanism": "clamshell_tube_clamp",
+      "clamp_mate": "ForeBlend_Nose_Upper",
+      "clamp_fasteners": [
+        "Screw_ClamshellEq_M4_5",
+        "Screw_ClamshellEq_M4_6",
+        "Screw_ClamshellEq_M4_7",
+        "Screw_ClamshellEq_M4_8"
+      ],
+      "split_gap_mm": 0.6,
+      "liner_mm": 1.5,
+      "note": "Monolithic H2D lower split-tube clamshell clamped onto 4in Al WTE tube via 4x M4x18 equator bolts closing 0.60mm Z=0 preload gap"
+    },
+    {
+      "a": "Ref_F5085_Motor",
+      "b": "Nut_PropCoupling_M6",
+      "mechanism": "factory_thread",
+      "note": "SS316 M6x20 hex coupling nut threaded 6.3mm (1.05xD) + Loctite 243 onto Flipsky 5085 M6x8 shaft tip (clamps prop hub @ 3.5 N-m & provides female M6 thread for Screw_AftSpinner_M6)"
+    },
+    {
+      "a": "Ref_F5085_Motor (Asm_Quad_UR_000:2)",
+      "b": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:2)",
+      "mechanism": "factory_thread",
+      "note": "UL SS316 M6x20 hex coupling nut threaded onto Flipsky 5085 M6x8 shaft tip"
+    },
+    {
+      "a": "Ref_F5085_Motor (Asm_Quad_UR_000:3)",
+      "b": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:3)",
+      "mechanism": "factory_thread",
+      "note": "LL SS316 M6x20 hex coupling nut threaded onto Flipsky 5085 M6x8 shaft tip"
+    },
+    {
+      "a": "Ref_F5085_Motor (Asm_Quad_UR_000:4)",
+      "b": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:4)",
+      "mechanism": "factory_thread",
+      "note": "LR SS316 M6x20 hex coupling nut threaded onto Flipsky 5085 M6x8 shaft tip"
+    },
+    {
+      "a": "Ref_F5085_Motor",
+      "b": "Propeller",
+      "mechanism": "captive_shear_pin_and_nut",
+      "drive_pin": "Dowel_PropDrive_2mm",
+      "clamp_nut": "Nut_PropCoupling_M6",
+      "note": "Custom \u00d896mm CW/CCW Kaplan prop hub keyed on \u00d88mm Flipsky Front-Output-Shaft via captive \u00d82x13.4mm SS316 shear pin (Dowel_PropDrive_2mm @ X=-223.5) and axially clamped by SS316 M6x20 coupling nut (Nut_PropCoupling_M6)",
+      "pin_body": "Dowel_PropDrive_2mm"
+    },
+    {
+      "a": "Ref_F5085_Motor (Asm_Quad_UR_000:2)",
+      "b": "Propeller (2)",
+      "mechanism": "captive_shear_pin_and_nut",
+      "drive_pin": "Dowel_PropDrive_2mm (Asm_QuadHW_UR_000:2)",
+      "clamp_nut": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:2)",
+      "note": "UL \u00d896mm prop hub keyed by captive Dowel_PropDrive_2mm & clamped by Nut_PropCoupling_M6",
+      "pin_body": "Dowel_PropDrive_2mm (Asm_QuadHW_UR_000:2)"
+    },
+    {
+      "a": "Ref_F5085_Motor (Asm_Quad_UR_000:3)",
+      "b": "Propeller (Asm_Prop_UR_CW:2)",
+      "mechanism": "captive_shear_pin_and_nut",
+      "drive_pin": "Dowel_PropDrive_2mm (Asm_QuadHW_UR_000:3)",
+      "clamp_nut": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:3)",
+      "note": "LL \u00d896mm prop hub keyed by captive Dowel_PropDrive_2mm & clamped by Nut_PropCoupling_M6",
+      "pin_body": "Dowel_PropDrive_2mm (Asm_QuadHW_UR_000:3)"
+    },
+    {
+      "a": "Ref_F5085_Motor (Asm_Quad_UR_000:4)",
+      "b": "Propeller (2) (Asm_Prop_UL_CCW:2)",
+      "mechanism": "captive_shear_pin_and_nut",
+      "drive_pin": "Dowel_PropDrive_2mm (Asm_QuadHW_UR_000:4)",
+      "clamp_nut": "Nut_PropCoupling_M6 (Asm_Quad_UR_000:4)",
+      "note": "LR \u00d896mm prop hub keyed by captive Dowel_PropDrive_2mm & clamped by Nut_PropCoupling_M6",
+      "pin_body": "Dowel_PropDrive_2mm (Asm_QuadHW_UR_000:4)"
+    }
   ],
   "keyed_or_captured_bodies": [
-    "Ref_Ballast_Aft_1",
     "Ref_Ballast_Mid_Bot",
     "Ref_Ballast_Fore_Bot",
     "Motor_NoseCone",
     "Motor_NoseCone (Asm_Quad_UR_000:2)",
     "Motor_NoseCone (Asm_Quad_UR_000:3)",
-    "Motor_NoseCone (Asm_Quad_UR_000:4)"
+    "Motor_NoseCone (Asm_Quad_UR_000:4)",
+    "Motor_AftSpinner",
+    "Motor_AftSpinner (Asm_Quad_UR_000:2)",
+    "Motor_AftSpinner (Asm_Quad_UR_000:3)",
+    "Motor_AftSpinner (Asm_Quad_UR_000:4)",
+    "Propeller",
+    "Propeller (2)",
+    "Propeller (Asm_Prop_UR_CW:2)",
+    "Propeller (2) (Asm_Prop_UL_CCW:2)"
   ],
   "declared_open_holes": [
-    {"center": [-74.0, -12.0, -88.0], "tol_mm": 12.0, "note": "ForeBlend_Lower (LL) belly water-drain vent"},
-    {"center": [-74.0, -88.0, -12.0], "tol_mm": 12.0, "note": "ForeBlend_Lower (LL) port air-bleed vent"},
-    {"center": [-74.0,  12.0, -88.0], "tol_mm": 12.0, "note": "ForeBlend_Lower (LR) belly water-drain vent"},
-    {"center": [-74.0,  88.0, -12.0], "tol_mm": 12.0, "note": "ForeBlend_Lower (LR) starboard air-bleed vent"},
-    {"center": [-378.0, -16.0, -68.0], "tol_mm": 15.0, "note": "Tailboom_Mid_Lower (LL) belly water-drain vent"},
-    {"center": [-378.0, -68.0, -16.0], "tol_mm": 15.0, "note": "Tailboom_Mid_Lower (LL) port air-bleed vent"},
-    {"center": [-378.0,  16.0, -68.0], "tol_mm": 15.0, "note": "Tailboom_Mid_Lower (LR) belly water-drain vent"},
-    {"center": [-378.0,  68.0, -16.0], "tol_mm": 15.0, "note": "Tailboom_Mid_Lower (LR) starboard air-bleed vent"}
+    {
+      "center": [
+        -36.0,
+        -14.0,
+        -96.0
+      ],
+      "tol_mm": 14.0,
+      "note": "ForeBlend_Aft_Lower belly water-drain vent (port)"
+    },
+    {
+      "center": [
+        -36.0,
+        14.0,
+        -96.0
+      ],
+      "tol_mm": 14.0,
+      "note": "ForeBlend_Aft_Lower belly water-drain vent (starboard)"
+    },
+    {
+      "center": [
+        -85.0,
+        -98.0,
+        -14.0
+      ],
+      "tol_mm": 14.0,
+      "note": "ForeBlend_Aft_Lower port air-bleed vent"
+    },
+    {
+      "center": [
+        -85.0,
+        98.0,
+        -14.0
+      ],
+      "tol_mm": 14.0,
+      "note": "ForeBlend_Aft_Lower starboard air-bleed vent"
+    },
+    {
+      "center": [
+        10.0,
+        0.0,
+        -95.0
+      ],
+      "tol_mm": 16.0,
+      "note": "ForeBlend_Nose_Lower belly water-drain vent"
+    },
+    {
+      "center": [
+        60.0,
+        -95.0,
+        -14.0
+      ],
+      "tol_mm": 14.0,
+      "note": "ForeBlend_Nose_Lower port air-bleed vent"
+    },
+    {
+      "center": [
+        60.0,
+        95.0,
+        -14.0
+      ],
+      "tol_mm": 14.0,
+      "note": "ForeBlend_Nose_Lower starboard air-bleed vent"
+    },
+    {
+      "center": [
+        -378.0,
+        -16.0,
+        -72.0
+      ],
+      "tol_mm": 16.0,
+      "note": "Tailboom_Mid_Lower belly water-drain vent (port)"
+    },
+    {
+      "center": [
+        -378.0,
+        16.0,
+        -72.0
+      ],
+      "tol_mm": 16.0,
+      "note": "Tailboom_Mid_Lower belly water-drain vent (starboard)"
+    },
+    {
+      "center": [
+        -378.0,
+        -72.0,
+        -16.0
+      ],
+      "tol_mm": 16.0,
+      "note": "Tailboom_Mid_Lower port air-bleed vent"
+    },
+    {
+      "center": [
+        -378.0,
+        72.0,
+        -16.0
+      ],
+      "tol_mm": 16.0,
+      "note": "Tailboom_Mid_Lower starboard air-bleed vent"
+    },
+    {
+      "center": [
+        -286.0,
+        0.0,
+        96.0
+      ],
+      "tol_mm": 14.0,
+      "note": "Tailboom_Mid_Upper V9.9 top-center aft-bay air-bleed chimney"
+    },
+    {
+      "center": [
+        -286.0,
+        -90.0,
+        -20.0
+      ],
+      "tol_mm": 16.0,
+      "note": "Tailboom_Mid_Lower V9.9 fore aft-bay seawater flush port (port)"
+    },
+    {
+      "center": [
+        -286.0,
+        90.0,
+        -20.0
+      ],
+      "tol_mm": 16.0,
+      "note": "Tailboom_Mid_Lower V9.9 fore aft-bay seawater flush port (starboard)"
+    },
+    {
+      "center": [
+        -336.0,
+        -82.0,
+        -18.0
+      ],
+      "tol_mm": 16.0,
+      "note": "Tailboom_Mid_Lower V9.9 aft aft-bay seawater flush port (port)"
+    },
+    {
+      "center": [
+        -336.0,
+        82.0,
+        -18.0
+      ],
+      "tol_mm": 16.0,
+      "note": "Tailboom_Mid_Lower V9.9 aft aft-bay seawater flush port (starboard)"
+    },
+    {
+      "center": [
+        -142.0,
+        -92.0,
+        -22.0
+      ],
+      "tol_mm": 18.0,
+      "note": "ForeBlend_Aft_Lower V9.9 lower-tube seawater cooling slot (port aft)"
+    },
+    {
+      "center": [
+        -142.0,
+        92.0,
+        -22.0
+      ],
+      "tol_mm": 18.0,
+      "note": "ForeBlend_Aft_Lower V9.9 lower-tube seawater cooling slot (starboard aft)"
+    },
+    {
+      "center": [
+        -86.0,
+        -92.0,
+        -22.0
+      ],
+      "tol_mm": 18.0,
+      "note": "ForeBlend_Aft_Lower V9.9 lower-tube seawater cooling slot (port fore)"
+    },
+    {
+      "center": [
+        -86.0,
+        92.0,
+        -22.0
+      ],
+      "tol_mm": 18.0,
+      "note": "ForeBlend_Aft_Lower V9.9 lower-tube seawater cooling slot (starboard fore)"
+    },
+    {
+      "center": [
+        44.0,
+        -88.0,
+        -20.0
+      ],
+      "tol_mm": 18.0,
+      "note": "ForeBlend_Nose_Lower V9.9 lower-tube seawater cooling slot (port aft)"
+    },
+    {
+      "center": [
+        44.0,
+        88.0,
+        -20.0
+      ],
+      "tol_mm": 18.0,
+      "note": "ForeBlend_Nose_Lower V9.9 lower-tube seawater cooling slot (starboard aft)"
+    },
+    {
+      "center": [
+        82.0,
+        -82.0,
+        -20.0
+      ],
+      "tol_mm": 18.0,
+      "note": "ForeBlend_Nose_Lower V9.9 lower-tube seawater cooling slot (port fore)"
+    },
+    {
+      "center": [
+        82.0,
+        82.0,
+        -20.0
+      ],
+      "tol_mm": 18.0,
+      "note": "ForeBlend_Nose_Lower V9.9 lower-tube seawater cooling slot (starboard fore)"
+    },
+    {
+      "center": [
+        -286.0,
+        0.0,
+        74.5
+      ],
+      "tol_mm": 12.0,
+      "note": "Tailboom_Mid_Upper V9.9 \u00d88mm top-center aft-bay bleed chimney bore"
+    },
+    {
+      "center": [
+        -286.0,
+        -49.1,
+        -20.0
+      ],
+      "tol_mm": 12.0,
+      "note": "Tailboom_Mid_Lower V9.9 fore aft-bay flush port inner entry (port)"
+    },
+    {
+      "center": [
+        -286.0,
+        49.1,
+        -20.0
+      ],
+      "tol_mm": 12.0,
+      "note": "Tailboom_Mid_Lower V9.9 fore aft-bay flush port inner entry (starboard)"
+    },
+    {
+      "center": [
+        -336.0,
+        -46.7,
+        -18.0
+      ],
+      "tol_mm": 12.0,
+      "note": "Tailboom_Mid_Lower V9.9 aft aft-bay flush port inner entry (port)"
+    },
+    {
+      "center": [
+        -336.0,
+        46.7,
+        -18.0
+      ],
+      "tol_mm": 12.0,
+      "note": "Tailboom_Mid_Lower V9.9 aft aft-bay flush port inner entry (starboard)"
+    }
   ]
 }

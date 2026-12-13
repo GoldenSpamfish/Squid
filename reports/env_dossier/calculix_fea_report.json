@@ -82,30 +82,30 @@
   "modes": [
     {
       "mode": 1,
-      "freq_hz": 677.053
+      "freq_hz": 676.897
     },
     {
       "mode": 2,
-      "freq_hz": 837.706
+      "freq_hz": 837.736
     },
     {
       "mode": 3,
-      "freq_hz": 1188.504
+      "freq_hz": 1188.035
     },
     {
       "mode": 4,
-      "freq_hz": 1335.411
+      "freq_hz": 1335.557
     },
     {
       "mode": 5,
-      "freq_hz": 1392.785
+      "freq_hz": 1393.623
     },
     {
       "mode": 6,
-      "freq_hz": 1411.963
+      "freq_hz": 1412.144
     }
   ],
-  "first_mode_hz": 677.053,
+  "first_mode_hz": 676.897,
   "part_name": "Squid V9.4 Compact Kort 19A Root-Filleted QuadShroud (195N + Modal)",
   "material": {
     "name": "ASA (Bambu FDM, 4+ perimeters / 100% flooded shell)",
@@ -124,7 +124,7 @@
   "max_deflection_mm": 1.0,
   "min_first_mode_hz": 120.0,
   "excitation_hz": 249.0,
-  "elapsed_s": 42.12,
-  "resonance_separation_pct": 171.9,
+  "elapsed_s": 41.21,
+  "resonance_separation_pct": 171.8,
   "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\env_dossier\\calculix_fea_modal.png"
 }

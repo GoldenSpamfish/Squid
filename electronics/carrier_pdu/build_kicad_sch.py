@@ -322,7 +322,7 @@ class SchematicBuilder:
             f'\t\t(company "Project Squid Subsea ROV")\n'
             f'\t\t(comment 1 "5th-Order Double-Pi 12S EMI Filter: +35.4 dB CISPR 32 Class B QP / +25.4 dB Avg")\n'
             f'\t\t(comment 2 "U1 TRACO THL 40-4812WI (12V 3.35A) + L3 Barrier + U2 RECOM RPM5.0-6.0 (5V 6A)")\n'
-            f'\t\t(comment 3 "SAFETY: J3 Pin 1 (VBAT) = NC (NO 50.4V TO PIXHAWK/H7 FC!)")\n'
+            f'\t\t(comment 3 "SAFETY: J3 Pin 1 (VBAT) = NC | J9 = Front-Dome Magnetic Reed Hard-Reset (U1 CTRL)")\n'
             f'\t)\n'
             f'\t(lib_symbols\n'
             f'{libs_str}\n'
@@ -767,7 +767,25 @@ def main() -> None:
     )
     sb.stub_label(u1["1"], -7.62, 0, "VBAT_FILT")
     sb.stub_label(u1["2"], -7.62, 0, "PGND_CM")
-    sb.add_nc(*u1["6"])  # Remote open = ON
+    # U1 Pin 6 (Remote On/Off, positive logic: Open = ON, pulled to PGND_CM <= 1.2V = HARD OFF!)
+    # EMI-hardened RC filter (C23 100nF to PGND_CM + R19 100R series damper) -> J9 Front-Dome Magnetic Reed Reset!
+    sb.stub_label(u1["6"], -7.62, 0, "U1_CTRL")
+    c23 = sb.place(
+        "Device:C", "C23", "100nF_50V", "Capacitor_SMD:C_0603_1608Metric",
+        220.98, 86.36, rot=0, mpn="Murata GRM188R71H104KA93D",
+        desc="U1 Remote CTRL RF Bypass Cap (keeps reed cable EMI-quiet)",
+        ref_off=(-3.81, -1.27), val_off=(-3.81, 1.27),
+    )
+    sb.stub_label(c23["1"], 0, -2.54, "U1_CTRL")
+    sb.stub_label(c23["2"], 0, 2.54, "PGND_CM")
+    r19 = sb.place(
+        "Device:R", "R19", "100R", "Resistor_SMD:R_0603_1608Metric",
+        220.98, 106.68, rot=90, mpn="Yageo RC0603FR-07100RL",
+        desc="Magnetic Reed Switch Surge Limiter & EMI Damper (U1 CTRL -> J9)",
+        ref_off=(0, -2.54), val_off=(0, 2.54),
+    )
+    sb.stub_label(r19["1"], -5.08, 0, "REED_RESET")
+    sb.stub_label(r19["2"], 5.08, 0, "U1_CTRL")
     sb.add_nc(*u1["4"])  # Trim open = 12.00V nominal
     sb.stub_pwr(u1["5"], 5.08, 7.62, "GND")  # wait - keep orthogonal!
     # Replace diagonal stub on U1 pin 5 with clean orthogonal wire!
@@ -1132,6 +1150,19 @@ def main() -> None:
     sb.add_wire(j8["5"][0], j8["5"][1], j8["5"][0] - 7.62, j8["5"][1])
     sb.add_pwr("GND", j8["5"][0] - 7.62, j8["5"][1])
     sb.stub_pwr(j8["MP"], 0, 2.54, "GND")
+
+    # J9: JST-GH 2-Pin Front-Dome Magnetic Reed Switch Hard-Reset (Closes REED_RESET -> GND -> pulls U1 Pin 6 LOW!)
+    j9 = sb.place(
+        "Connector_Generic_MountingPin:Conn_01x02_MountingPin", "J9", "JST-GH_2P_ReedReset",
+        "Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
+        335.28, 200.66, rot=0, mpn="JST SM02B-GHS-TB",
+        desc="Front-Dome Magnetic Reed Switch Hard-Reset (Magnet 3s -> Cold-Reboots Pi 5 + FC + Fathom-X)",
+        ref_off=(0, -6.35), val_off=(0, 12.70),
+    )
+    sb.stub_label(j9["1"], -10.16, 0, "REED_RESET")
+    sb.add_wire(j9["2"][0], j9["2"][1], j9["2"][0] - 7.62, j9["2"][1])
+    sb.add_pwr("GND", j9["2"][0] - 7.62, j9["2"][1])
+    sb.stub_pwr(j9["MP"], 0, 2.54, "GND")
 
     # =========================================================================
     # BLOCK 5: LOW-CURRENT STATUS LEDs & M2.5 MOUNTING HOLES

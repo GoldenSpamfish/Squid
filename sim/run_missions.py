@@ -300,12 +300,12 @@ def run_all_missions() -> None:
     ax.set_xlabel("Time (s)", color="#cbd5e1"); ax.set_ylabel("Depth (m)", color="#38bdf8")
     ax.legend(loc="upper right", facecolor="#09111f", edgecolor="#273a56", labelcolor="#e2e8f0", fontsize=7.5)
 
-    fig.suptitle("Project Squid V8.6 — ArduSub-Compatible Underactuated Control Suite (Noisy Sensors + Dynamic Tether)", color="#f8fafc", fontsize=11.5, fontweight="bold")
+    fig.suptitle("Project Squid V9.5 — ArduSub-Compatible Underactuated Control Suite (Noisy Sensors + Dynamic Tether)", color="#f8fafc", fontsize=11.5, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, 0.96])
     fig.savefig(dash_path, facecolor=fig.get_facecolor())
     plt.close(fig)
 
-    print("=== Squid V8.6 Control v2 Mission Benchmark ===")
+    print("=== Squid V9.5 Control v2 Mission Benchmark ===")
     print(json.dumps(summary, indent=2))
     print(f"\nDashboard -> {dash_path}")
     print(f"ArduSub Snippet -> {snippet_path}\n")

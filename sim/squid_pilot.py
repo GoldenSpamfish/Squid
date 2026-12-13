@@ -1,4 +1,4 @@
-"""Project Squid V8.6 — Live 3D WebGL2 Subsea Pilot Cockpit & ArduSub SITL/HITL Server.
+"""Project Squid V9.5 — Live 3D WebGL2 Subsea Pilot Cockpit & ArduSub SITL/HITL Server.
 
 Launch from PowerShell:
   # Run GUI directly from real ArduSub SITL (WSL2 lockstep JSON UDP 9002 + MAVLink UDP 14550):
@@ -99,6 +99,7 @@ def launch_squid_pilot(
         "fathomx_busy": False,
     }
     uvc_lock = threading.Lock()
+    uvc_cond = threading.Condition(uvc_lock)
     uvc_state: Dict[str, Any] = {
         "jpeg": None,
         "ts": 0.0,
@@ -106,6 +107,8 @@ def launch_squid_pilot(
         "fps": 0.0,
         "fps_t0": time.monotonic(),
         "fps_n": 0,
+        "owner": "",
+        "owner_visible": False,
     }
 
     def _win_to_wsl_path(p: Path) -> str:
@@ -136,9 +139,9 @@ def launch_squid_pilot(
             blueos_state["fathomx_busy"] = False
 
     def _render_synthetic_uvc_jpeg() -> bytes:
-        """Render a lightweight 640x360 underwater HUD/horizon MJPEG fallback frame when browser UVC push is idle."""
+        """Render a lightweight 1280x720 underwater HUD/horizon MJPEG fallback frame when browser UVC push is idle."""
         from PIL import Image, ImageDraw
-        W, H = 640, 360
+        W, H = 1280, 720
         with plant_lock:
             z = float(plant.pos[2])
             rl, pit, yw = quat_to_euler(plant.quat)
@@ -377,8 +380,8 @@ def launch_squid_pilot(
                 self.send_header("Cache-Control", "no-store")
                 self.end_headers()
                 self.wfile.write(body)
-            elif self.path == "/mesh/squid_v88_cad.bin":
-                mesh_p = SIM_DIR / "squid_v88_cad.bin"
+            elif self.path in ("/mesh/squid_v88_cad.bin", "/mesh/squid_prop_cad.bin"):
+                mesh_p = SIM_DIR / Path(self.path).name
                 if mesh_p.exists():
                     body = mesh_p.read_bytes()
                     self.send_response(200)
@@ -395,11 +398,19 @@ def launch_squid_pilot(
                 self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
                 self.send_header("Cache-Control", "no-store")
                 self.end_headers()
+                last_seq = -1
+                last_send = 0.0
                 try:
                     while not stop_event.is_set():
-                        now_m = time.monotonic()
-                        with uvc_lock:
-                            jpg = uvc_state["jpeg"] if (uvc_state["jpeg"] is not None and (now_m - uvc_state["ts"]) < 2.0) else None
+                        with uvc_cond:
+                            if uvc_state["frames"] == last_seq:
+                                uvc_cond.wait(timeout=1.0 / 30.0)
+                            now_m = time.monotonic()
+                            if uvc_state["jpeg"] is not None and (now_m - uvc_state["ts"]) < 2.0:
+                                jpg = uvc_state["jpeg"]
+                                last_seq = uvc_state["frames"]
+                            else:
+                                jpg = None
                         if jpg is None:
                             jpg = _render_synthetic_uvc_jpeg()
                         hdr = (
@@ -409,7 +420,12 @@ def launch_squid_pilot(
                         )
                         self.wfile.write(hdr + jpg + b"\r\n")
                         self.wfile.flush()
-                        time.sleep(1.0 / 15.0)
+                        now_send = time.monotonic()
+                        # Pace cleanly to <= 30 fps max so GStreamer never backs up
+                        rem = (1.0 / 30.0) - (now_send - last_send)
+                        if rem > 0.002:
+                            time.sleep(rem)
+                        last_send = time.monotonic()
                 except (BrokenPipeError, ConnectionResetError, OSError):
                     return
             elif self.path == "/health":
@@ -441,15 +457,29 @@ def launch_squid_pilot(
             if self.path == "/uvc_frame":
                 if raw and len(raw) > 256:
                     now_m = time.monotonic()
-                    with uvc_lock:
-                        uvc_state["jpeg"] = raw
-                        uvc_state["ts"] = now_m
-                        uvc_state["frames"] += 1
-                        uvc_state["fps_n"] += 1
-                        if now_m - uvc_state["fps_t0"] >= 1.0:
-                            uvc_state["fps"] = round(uvc_state["fps_n"] / max(now_m - uvc_state["fps_t0"], 1e-3), 1)
-                            uvc_state["fps_t0"] = now_m
-                            uvc_state["fps_n"] = 0
+                    cid = self.headers.get("X-UVC-Client", "") or self.client_address[0]
+                    vis = self.headers.get("X-UVC-Visible", "1") != "0"
+                    with uvc_cond:
+                        cur_owner = uvc_state["owner"]
+                        stale = (now_m - uvc_state["ts"]) > 0.8
+                        can_take = (
+                            not cur_owner
+                            or cur_owner == cid
+                            or stale
+                            or (vis and not uvc_state["owner_visible"])
+                        )
+                        if can_take:
+                            uvc_state["owner"] = cid
+                            uvc_state["owner_visible"] = vis
+                            uvc_state["jpeg"] = raw
+                            uvc_state["ts"] = now_m
+                            uvc_state["frames"] += 1
+                            uvc_state["fps_n"] += 1
+                            if now_m - uvc_state["fps_t0"] >= 1.0:
+                                uvc_state["fps"] = round(uvc_state["fps_n"] / max(now_m - uvc_state["fps_t0"], 1e-3), 1)
+                                uvc_state["fps_t0"] = now_m
+                                uvc_state["fps_n"] = 0
+                            uvc_cond.notify_all()
                 self.send_response(204)
                 self.end_headers()
             elif self.path == "/fathomx":
@@ -475,9 +505,15 @@ def launch_squid_pilot(
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
 
     url = f"http://127.0.0.1:{port}/"
-    print(f"\n=== Project Squid V8.6 — WebGL2 3D Subsea Pilot & ArduSub SITL Cockpit ===")
+    cs = plant.cfd_summary
+    print(f"\n=== Project Squid V9.5 — WebGL2 3D Subsea Pilot & ArduSub SITL Cockpit ===")
     print(f"  Cockpit URL : {url}")
     print(f"  WebSocket   : ws://127.0.0.1:{ws_port}")
+    print(
+        f"  CFD Drag    : {cs.get('source')} | Fd={cs.get('drag_total_N')}N "
+        f"(P={cs.get('drag_pressure_N','-')}N, V={cs.get('drag_viscous_N','-')}N) @ {cs.get('speed_mps')}m/s "
+        f"| Cd={cs.get('cd_stl')} | Lift={cs.get('lift_z_N', 0.0)}N"
+    )
     if sitl_configured:
         print(f"  SITL Mode   : ACTIVE (JSON Lockstep UDP 0.0.0.0:{ardupilot_udp_port} | MAVLink {mavlink_endpoint})")
     else:
@@ -910,7 +946,7 @@ def launch_squid_pilot(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Project Squid V8.6 — WebGL2 3D Subsea Pilot Cockpit & ArduSub SITL Bridge")
+    ap = argparse.ArgumentParser(description="Project Squid V9.5 — WebGL2 3D Subsea Pilot Cockpit & ArduSub SITL Bridge")
     ap.add_argument("--manifest", default=str(PROJECT_ROOT / "system.yaml"), help="Path to Squid system.yaml")
     ap.add_argument("--port", type=int, default=8766, help="HTTP cockpit port (WebSocket uses port + 1)")
     ap.add_argument("--sitl", action="store_true", help="Run directly from ArduSub SITL (UDP JSON 9002 + MAVLink UDP 14550)")

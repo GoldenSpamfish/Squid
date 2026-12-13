@@ -1,0 +1,63 @@
+{
+  "speed_mps": 3.5,
+  "rho_kg_m3": 1025.0,
+  "latest_iter": 420,
+  "n_cells": 189766,
+  "drag_total_N": 127.833,
+  "drag_pressure_N": 120.324,
+  "drag_viscous_N": 7.509,
+  "pressure_share_pct": 94.1,
+  "viscous_share_pct": 5.9,
+  "drag_oscillation_pct": 0.21,
+  "components": {
+    "QuadShroud_Ducts": {
+      "drag_total_N": 69.451,
+      "drag_pressure_N": 67.127,
+      "drag_viscous_N": 2.323
+    },
+    "Motor_Pods_Cones": {
+      "drag_total_N": 24.396,
+      "drag_pressure_N": 23.139,
+      "drag_viscous_N": 1.257
+    },
+    "WTE_Nose_Core": {
+      "drag_total_N": 24.019,
+      "drag_pressure_N": 23.794,
+      "drag_viscous_N": 0.225
+    },
+    "Chin_Lumen_Pod": {
+      "drag_total_N": 3.558,
+      "drag_pressure_N": 3.545,
+      "drag_viscous_N": 0.012
+    },
+    "Flush_Belly_Ballast": {
+      "drag_total_N": 0.451,
+      "drag_pressure_N": 0.418,
+      "drag_viscous_N": 0.033
+    },
+    "ForeBlend_Fairings": {
+      "drag_total_N": 0.638,
+      "drag_pressure_N": -1.61,
+      "drag_viscous_N": 2.248
+    },
+    "Tailboom_Fairings": {
+      "drag_total_N": 5.32,
+      "drag_pressure_N": 3.909,
+      "drag_viscous_N": 1.411
+    }
+  },
+  "residuals": {
+    "p": 0.0002643412,
+    "Ux": 2.492437e-05,
+    "Uy": 0.0004589042,
+    "Uz": 0.0004300307,
+    "k": 1.327229e-05,
+    "omega": 2.636226e-06
+  },
+  "n_streamlines": 62,
+  "frontal_area_stl_m2": 0.045401,
+  "cd_stl": 0.4485,
+  "cda_m2": 0.020362,
+  "reynolds_number": 3200833.0,
+  "elapsed_s": 256.8
+}

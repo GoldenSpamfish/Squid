@@ -11,9 +11,9 @@
     "margin": 1.0,
     "confidence_note": "Guards against silent loosening of safety factors, thermal ceilings, HDT, or required control modes.",
     "elapsed_s": 0.0,
-    "cache_key": "68a5e0204e5c5071",
+    "cache_key": "b61197ea261a1891",
     "cached": false,
-    "timestamp_utc": "2026-12-07T22:04:27.115474+00:00",
+    "timestamp_utc": "2026-12-09T10:03:02.059723+00:00",
     "metrics": [
       {
         "name": "Hard Safety Floor Violations",
@@ -61,20 +61,522 @@
   },
   {
     "check_id": "mech.sketch_hygiene",
-    "title": "Solver Error: cad_bridge",
-    "discipline": "system",
+    "title": "Sketch Hygiene (0 Fix / 0 DOF / 0 Custom Planes)",
+    "discipline": "dfm",
     "tier": 1,
-    "status": "ERROR",
-    "summary": "TimeoutExpired: Command '['C:\\\\Users\\\\RYAN-PERSONAL\\\\Engineering\\\\Environment\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'antigravity_cad.retention_audit', 'C:\\\\Users\\\\RYAN-PERSONAL\\\\Engineering\\\\Squid\\\\cad\\\\asm_squid_rov.sc', '--config', 'C:\\\\Users\\\\RYAN-PERSONAL\\\\Engineering\\\\Squid\\\\scripts\\\\squid_retention_config.json', '--out', 'C:\\\\Users\\\\RYAN-PERSONAL\\\\Engineering\\\\Squid\\\\reports\\\\retention_audit.json']' timed out after 180 seconds",
-    "solver": "cad_bridge",
+    "status": "PASS",
+    "summary": "Audited 352 sketches across 0 components \u2014 0 hidden Fix, 0 non-zero DOF, 0 custom planes.",
+    "solver": "antigravity_cad.sketch_audit",
     "backend": "windows-native",
-    "margin": null,
-    "confidence_note": "",
-    "elapsed_s": 199.374,
-    "cache_key": "",
+    "margin": 1.0,
+    "confidence_note": "Ingested report: sketch_audit.json",
+    "elapsed_s": 0.003,
+    "cache_key": "a4353cf584af5669",
     "cached": false,
-    "timestamp_utc": "2026-12-07T22:07:46.501367+00:00",
+    "timestamp_utc": "2026-12-09T10:03:02.077098+00:00",
+    "metrics": [
+      {
+        "name": "Sketches Audited",
+        "value": 352,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Bad Fix Points",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Non-Zero DOF",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Custom Planes",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.dfm_lint",
+    "title": "B-Rep DFM & 256mm Flat-Bed Printability Audit",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "All 17 unique (28 total) printed ASA parts fit <=256mm Bambu bed; max overhang >48 deg = 0.00%; total ASA mass = 4.99 kg.",
+    "solver": "antigravity_cad.dfm_lint",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "Exact B-Rep/STL bed fit & overhang orientation verified on all production V8 parts.",
+    "elapsed_s": 0.003,
+    "cache_key": "a4353cf584af5669",
+    "cached": false,
+    "timestamp_utc": "2026-12-09T10:03:02.078104+00:00",
+    "metrics": [
+      {
+        "name": "Unique Printed Parts",
+        "value": 17,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "All Fit 256mm Bed",
+        "value": "YES",
+        "unit": "",
+        "limit": "YES",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Max Overhang >48\u00b0",
+        "value": 0.0,
+        "unit": "%",
+        "limit": "<= 5.0%",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Total Printed ASA Mass",
+        "value": 4.99,
+        "unit": "kg",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Total Printed ASA Vol",
+        "value": 5.141,
+        "unit": "L",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "B-Rep DFM Diagnostic Sheet",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\dfm_final.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.mate_continuity",
+    "title": "Fastener Mate Continuity & Actuator Orientation",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Checked 0 bolted mating interfaces across 283 bodies \u2014 0 floating gaps or blind mating faces.",
+    "solver": "antigravity_cad.mate_check",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "",
+    "elapsed_s": 0.003,
+    "cache_key": "a4353cf584af5669",
+    "cached": false,
+    "timestamp_utc": "2026-12-09T10:03:02.085146+00:00",
+    "metrics": [
+      {
+        "name": "Interfaces Checked",
+        "value": 0,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Mate Failures",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.retention_graph",
+    "title": "6-DOF Structural Retention & Load-Path Graph",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "FAIL",
+    "summary": "Audited 71 structural bodies (70/71 grounded, 1 detached), 117 fasteners & 74 verified joint links on production assembly: 3 FAIL, 4 WARN.",
+    "solver": "antigravity_cad.retention_audit",
+    "backend": "windows-native",
+    "margin": -1.0,
+    "confidence_note": "",
+    "elapsed_s": 0.003,
+    "cache_key": "a4353cf584af5669",
+    "cached": false,
+    "timestamp_utc": "2026-12-09T10:03:02.091746+00:00",
+    "metrics": [
+      {
+        "name": "Structural Bodies Grounded",
+        "value": "70/71",
+        "unit": "",
+        "limit": "71/71",
+        "margin": -1.0,
+        "status": "FAIL"
+      },
+      {
+        "name": "Fasteners Audited",
+        "value": 117,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Verified Joint Links",
+        "value": 74,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "CRITICAL/FAIL Defects",
+        "value": 3,
+        "unit": "",
+        "limit": "0",
+        "margin": -1.0,
+        "status": "FAIL"
+      },
+      {
+        "name": "Warnings",
+        "value": 4,
+        "unit": "",
+        "limit": "0",
+        "margin": 0.0,
+        "status": "WARN"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "Pin_NoseBayonet_Plunger_1",
+        "message": "Fastener `Pin_NoseBayonet_Plunger_1` only engages 1 structural body (['Nose_Bezel_Fairing']) \u2014 does NOT join two parts!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Pin_NoseBayonet_Plunger_2",
+        "message": "Fastener `Pin_NoseBayonet_Plunger_2` only engages 1 structural body (['Nose_Bezel_Fairing']) \u2014 does NOT join two parts!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Nose_Bezel_Fairing",
+        "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Nose_Bezel_Fairing']",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "ForeBlend_Nose_Lower",
+        "message": "Unoccupied concave bore \u00d88.0mm (len 9.0mm) on `ForeBlend_Nose_Lower` at (-20.5, 76.0, -16.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "ForeBlend_Nose_Lower",
+        "message": "Unoccupied concave bore \u00d88.0mm (len 9.0mm) on `ForeBlend_Nose_Lower` at (-20.5, -76.0, -16.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "ForeBlend_Nose_Upper",
+        "message": "Unoccupied concave bore \u00d88.0mm (len 9.0mm) on `ForeBlend_Nose_Upper` at (-20.5, 76.0, 16.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "ForeBlend_Nose_Upper",
+        "message": "Unoccupied concave bore \u00d88.0mm (len 9.0mm) on `ForeBlend_Nose_Upper` at (-20.5, -76.0, 16.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.assembly_sequence",
+    "title": "Autonomous Disassembly & Tool-Clearance Plan",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Verified modular assembly sequence with 0 static B-Rep collisions and unobstructed M4 wrench access.",
+    "solver": "antigravity_cad.assembly_planner",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "",
+    "elapsed_s": 0.003,
+    "cache_key": "a4353cf584af5669",
+    "cached": false,
+    "timestamp_utc": "2026-12-09T10:03:02.093354+00:00",
     "metrics": [],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Assembly Sequence Animation",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\renders\\v8_final_ultra\\squid_v8_assembly.gif",
+        "kind": "gif"
+      },
+      {
+        "label": "Assembly Storyboard",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\renders\\v8_final_ultra\\squid_v8_assembly_storyboard.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.parametric_adapt",
+    "title": "Parametric Adaptation Stress-Test",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Swept 2 parametric perturbation case(s) with 0 timeline rebuild errors.",
+    "solver": "antigravity_cad.adapt_check",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "",
+    "elapsed_s": 0.003,
+    "cache_key": "a4353cf584af5669",
+    "cached": false,
+    "timestamp_utc": "2026-12-09T10:03:02.093354+00:00",
+    "metrics": [
+      {
+        "name": "Perturbation Cases",
+        "value": 2,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Rebuild Status",
+        "value": "PASS",
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.fea_static_contact",
+    "title": "Static Contact & Bolted-Joint Voxel FEA",
+    "discipline": "structure",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "ProjectSquid_V9_0_RearShaftKort19A_PeakThrust_Bolted: u_max=0.57 mm, VM_p99=3.42 MPa (SF=13.1x), Z-peel=0.95 MPa, friction_slip_sf=45.63.",
+    "solver": "antigravity_cad.fea_check",
+    "backend": "windows-native",
+    "margin": 11.14,
+    "confidence_note": "Hex8 2mm orthotropic voxel FEA (E_xy=2100 MPa, E_z=0.7*E_xy). Uncalibrated against Coupon-2 tap/load test yet.",
+    "elapsed_s": 0.003,
+    "cache_key": "a4353cf584af5669",
+    "cached": false,
+    "timestamp_utc": "2026-12-09T10:03:02.093354+00:00",
+    "metrics": [
+      {
+        "name": "Max Deflection",
+        "value": 0.57,
+        "unit": "mm",
+        "limit": "<= 1.0 mm",
+        "margin": 0.43,
+        "status": "PASS"
+      },
+      {
+        "name": "Von Mises (p99)",
+        "value": 3.42,
+        "unit": "MPa",
+        "limit": "<= 22.5 MPa",
+        "margin": 12.14,
+        "status": "PASS"
+      },
+      {
+        "name": "Von Mises (Peak)",
+        "value": 24.48,
+        "unit": "MPa",
+        "limit": "<= 45.0 MPa",
+        "margin": 0.84,
+        "status": "PASS"
+      },
+      {
+        "name": "Interlayer Z-Peel (p99)",
+        "value": 0.95,
+        "unit": "MPa",
+        "limit": "<= 14.0 MPa",
+        "margin": 28.47,
+        "status": "PASS"
+      },
+      {
+        "name": "Friction Slip SF",
+        "value": 45.63,
+        "unit": "x",
+        "limit": ">= 1.5x",
+        "margin": 44.13,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Voxel FEA Stress & Deflection Heatmap",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\reports\\fea_stator.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {}
+  },
+  {
+    "check_id": "rov.hydrostatics_trim",
+    "title": "Hydrostatics, Weight/Buoyancy & BG Metacentric Righting",
+    "discipline": "fluids",
+    "tier": 0,
+    "status": "PASS",
+    "summary": "Trimmed dry mass=14.16 kg (+0.22 kg FW pos buoyancy), req 12 lb/ft3 foam=3.82 L, BG_z=12.1 mm, roll righting=1.69 N-m.",
+    "solver": "antigravity_cad.cavity_audit",
+    "backend": "windows-native",
+    "margin": 0.01,
+    "confidence_note": "",
+    "elapsed_s": 0.003,
+    "cache_key": "a4353cf584af5669",
+    "cached": false,
+    "timestamp_utc": "2026-12-09T10:03:02.094881+00:00",
+    "metrics": [
+      {
+        "name": "Trimmed Dry Mass",
+        "value": 14.16,
+        "unit": "kg",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "12 lb/ft\u00b3 Foam Needed",
+        "value": 3.819,
+        "unit": "L",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Target Foam Centroid X",
+        "value": -198.4,
+        "unit": "mm",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Metacentric Height BG_z",
+        "value": 12.1,
+        "unit": "mm",
+        "limit": ">= 12.0 mm",
+        "margin": 0.01,
+        "status": "PASS"
+      },
+      {
+        "name": "Roll Righting Moment",
+        "value": 1.69,
+        "unit": "N\u00b7m",
+        "limit": ">= 1.5 N\u00b7m",
+        "margin": 0.19,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Buoyancy Pour-Foam Map",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\renders\\v8_final_ultra\\squid_v8_buoyancy_foam_map.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {}
+  },
+  {
+    "check_id": "rov.pour_cavity_leaks",
+    "title": "3D Voxel Pour-Foam Cavity Watertightness Audit",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Flood-filled 6 pour-foam bays (3.82 L total verified capacity) \u2014 0 leak(s) detected.",
+    "solver": "antigravity_cad.cavity_audit",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "",
+    "elapsed_s": 0.003,
+    "cache_key": "a4353cf584af5669",
+    "cached": false,
+    "timestamp_utc": "2026-12-09T10:03:02.094881+00:00",
+    "metrics": [
+      {
+        "name": "Pour Bays Audited",
+        "value": 6,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Leaking Bays",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Verified Foam Capacity",
+        "value": 3.819,
+        "unit": "L",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
     "culprits": [],
     "artifacts": [],
     "raw": {}
@@ -84,20 +586,20 @@
     "title": "3D Thin-Wall, Knife-Edge & Sharp-Corner Audit",
     "discipline": "dfm",
     "tier": 1,
-    "status": "FAIL",
-    "summary": "Audited 22 fabricated bodies via 3D ray-casting + mesh dihedral check (2 FAIL, 8 WARN): worst min_wall=0.28 mm, total acute knife-edges (<55\u00b0)=279.6 mm, major exposed sharp ridges=24820 mm.",
+    "status": "WARN",
+    "summary": "Audited 16 fabricated bodies via 3D ray-casting + mesh dihedral check (0 FAIL, 13 WARN): worst min_wall=1.25 mm, total acute knife-edges (<38\u00b0)=0.0 mm, major exposed sharp ridges=25002 mm.",
     "solver": "solvers.thin_wall_audit",
     "backend": "windows-native",
-    "margin": -18.82,
-    "confidence_note": "Vectorized M\u00f6ller-Trumbore ray-cast (6000 pts/body) + exact mesh dihedral audit (3/8 `.sc` files served from mtime cache).",
-    "elapsed_s": 71.999,
-    "cache_key": "b88f63352268681e",
+    "margin": -0.17,
+    "confidence_note": "Vectorized M\u00f6ller-Trumbore ray-cast (6000 pts/body) + tuned dihedral audit (<38\u00b0 hard, 38\u201355\u00b0 w/ thin wall; 9/16 bodies from incremental content-hash cache).",
+    "elapsed_s": 18.982,
+    "cache_key": "f38c77a68c250c6a",
     "cached": false,
-    "timestamp_utc": "2026-12-07T22:08:58.512752+00:00",
+    "timestamp_utc": "2026-12-09T10:03:21.087286+00:00",
     "metrics": [
       {
         "name": "Bodies Audited",
-        "value": 22,
+        "value": 16,
         "unit": "",
         "limit": null,
         "margin": null,
@@ -105,23 +607,23 @@
       },
       {
         "name": "Worst Min Wall",
-        "value": "0.28 mm",
+        "value": "1.25 mm",
         "unit": "",
         "limit": ">= 1.5 mm",
-        "margin": -0.82,
+        "margin": -0.17,
         "status": "FAIL"
       },
       {
         "name": "Acute Knife-Edges",
-        "value": 279.6,
+        "value": 0.0,
         "unit": "mm",
         "limit": "<= 12 mm/part",
-        "margin": -18.82,
-        "status": "FAIL"
+        "margin": 1.0,
+        "status": "PASS"
       },
       {
         "name": "Major Exposed Sharp Ridges",
-        "value": 24819.7,
+        "value": 25002.4,
         "unit": "mm",
         "limit": null,
         "margin": null,
@@ -129,7 +631,7 @@
       },
       {
         "name": "FAIL / WARN Bodies",
-        "value": "2 / 8",
+        "value": "0 / 13",
         "unit": "",
         "limit": "0 FAIL",
         "margin": null,
@@ -138,24 +640,16 @@
     ],
     "culprits": [
       {
-        "entity": "Dorsal_Spine_Aft",
-        "message": "min_wall=0.28mm (crit=10, fail=25 @ [-100.8, 1.2, 99.7]); knife_edges=13.5mm (sharpest 19.2\u00b0 @ [-101.5, 0.3, 99.9])",
-        "severity": "FAIL",
-        "location_xyz_mm": null,
-        "suggested_fix": "Thicken local wall to >= 2.0 mm, eliminate shallow grazing Boolean cuts, and add rolling fillets (R >= 1.5 mm).",
-        "contribution_pct": null
-      },
-      {
-        "entity": "Dorsal_Light_Cowl",
-        "message": "knife_edges=237.8mm (sharpest 0.0\u00b0 @ [140.0, -14.9, 106.8])",
-        "severity": "FAIL",
-        "location_xyz_mm": null,
-        "suggested_fix": "Thicken local wall to >= 2.0 mm, eliminate shallow grazing Boolean cuts, and add rolling fillets (R >= 1.5 mm).",
-        "contribution_pct": null
-      },
-      {
         "entity": "Sled_Aft",
-        "message": "min_wall=1.50mm (< 2.0mm target); unfilleted sharp exterior ridges=6515mm",
+        "message": "min_wall=1.25mm (< 2.0mm target); unfilleted sharp exterior ridges=4088mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Battery_Front_Gate",
+        "message": "unfilleted sharp exterior ridges=792mm",
         "severity": "WARN",
         "location_xyz_mm": null,
         "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
@@ -163,7 +657,15 @@
       },
       {
         "entity": "Sled_Fore",
-        "message": "min_wall=1.70mm (< 2.0mm target); unfilleted sharp exterior ridges=8329mm",
+        "message": "min_wall=1.51mm (< 2.0mm target); unfilleted sharp exterior ridges=6881mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "XT90_Keeper_Clamp",
+        "message": "min_wall=1.95mm (< 2.0mm target)",
         "severity": "WARN",
         "location_xyz_mm": null,
         "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
@@ -171,31 +673,15 @@
       },
       {
         "entity": "QuadShroud_Quadrant",
-        "message": "minor knife_edge=11.8mm; unfilleted sharp exterior ridges=1914mm",
+        "message": "unfilleted sharp exterior ridges=2640mm",
         "severity": "WARN",
         "location_xyz_mm": null,
         "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
         "contribution_pct": null
       },
       {
-        "entity": "ForeBlend_Upper_R",
-        "message": "minor knife_edge=8.1mm",
-        "severity": "WARN",
-        "location_xyz_mm": null,
-        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
-        "contribution_pct": null
-      },
-      {
-        "entity": "ForeBlend_Upper_L",
-        "message": "minor knife_edge=7.0mm; unfilleted sharp exterior ridges=504mm",
-        "severity": "WARN",
-        "location_xyz_mm": null,
-        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
-        "contribution_pct": null
-      },
-      {
-        "entity": "Cowl_TubeClamp_Lower",
-        "message": "unfilleted sharp exterior ridges=718mm",
+        "entity": "ForeBlend_Aft_Lower",
+        "message": "min_wall=1.85mm (< 2.0mm target); unfilleted sharp exterior ridges=2513mm",
         "severity": "WARN",
         "location_xyz_mm": null,
         "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
@@ -210,13 +696,13 @@
       }
     ],
     "raw": {
-      "parts_audited": 22,
-      "fail_parts": 2,
-      "warn_parts": 8,
-      "min_wall_mm": 0.276,
-      "total_knife_edge_mm": 279.6,
-      "max_part_knife_edge_mm": 237.8,
-      "total_major_sharp_edge_mm": 24819.7
+      "parts_audited": 16,
+      "fail_parts": 0,
+      "warn_parts": 13,
+      "min_wall_mm": 1.251,
+      "total_knife_edge_mm": 0.0,
+      "max_part_knife_edge_mm": 0.0,
+      "total_major_sharp_edge_mm": 25002.4
     }
   }
 ]

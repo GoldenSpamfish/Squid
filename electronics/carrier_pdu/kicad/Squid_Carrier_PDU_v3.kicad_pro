@@ -711,54 +711,6 @@
       {
         "netclass": "GND_QUIET",
         "pattern": "GND"
-      },
-      {
-        "netclass": "HV_12S_58V",
-        "pattern": "/VBAT_*"
-      },
-      {
-        "netclass": "HV_12S_58V",
-        "pattern": "/DAMP_MID"
-      },
-      {
-        "netclass": "HV_12S_58V",
-        "pattern": "/SHUNT_*"
-      },
-      {
-        "netclass": "PWR_12V_4A",
-        "pattern": "/V12_*"
-      },
-      {
-        "netclass": "PWR_5V_6A",
-        "pattern": "/V5_*"
-      },
-      {
-        "netclass": "DIFF_HOMEPLUG_100R",
-        "pattern": "/TETHER_*"
-      },
-      {
-        "netclass": "SIG_DSHOT",
-        "pattern": "/DSHOT_*"
-      },
-      {
-        "netclass": "SIG_DSHOT",
-        "pattern": "/ESC_TELEM"
-      },
-      {
-        "netclass": "SIG_DSHOT",
-        "pattern": "/LUMEN_PWM"
-      },
-      {
-        "netclass": "SIG_I2C",
-        "pattern": "/I2C_*"
-      },
-      {
-        "netclass": "SIG_I2C",
-        "pattern": "/LEAK_*"
-      },
-      {
-        "netclass": "PGND_PRIMARY",
-        "pattern": "/PGND_*"
       }
     ]
   },

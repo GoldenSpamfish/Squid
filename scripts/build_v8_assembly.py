@@ -16,7 +16,7 @@ from typing import List
 
 from antigravity_cad import sc_client as SC
 
-ROOT = Path(r"C:\Users\RYAN-PERSONAL\Engineering\Squid")
+ROOT = Path(__file__).resolve().parent.parent
 CAD_DIR = ROOT / "cad"
 PARTS_DIR = CAD_DIR / "parts"
 ASM_SC = CAD_DIR / "asm_squid_rov.sc"
@@ -36,6 +36,15 @@ def build_assembly() -> Path:
         SC.insert_design(PARTS_DIR / "02_quad_shroud_module.sc", name="Asm_Quad_LL_180", parent="root",
                          axis=[1.0, 0.0, 0.0], angle="180 deg", origin=[0.0, 0.0, 0.0], reuse=True),
         SC.insert_design(PARTS_DIR / "02_quad_shroud_module.sc", name="Asm_Quad_LR_270", parent="root",
+                         axis=[1.0, 0.0, 0.0], angle="270 deg", origin=[0.0, 0.0, 0.0], reuse=True),
+        # 3A-bis. Production Weight-Reduced V2 SLM 316L Counter-Rotating CW/CCW Kaplan Propellers (Ø96.000mm curved tips, R=2.0mm fillets!)
+        #         UR (0°) & LL (180°) = CW; UL (90°) & LR (270°) = CCW for zero net roll torque!
+        SC.insert_design(PARTS_DIR / "08a_prop_v2_cw.sc", name="Asm_Prop_UR_CW", parent="root"),
+        SC.insert_design(PARTS_DIR / "08a_prop_v2_cw.sc", name="Asm_Prop_LL_CW", parent="root",
+                         axis=[1.0, 0.0, 0.0], angle="180 deg", origin=[0.0, 0.0, 0.0], reuse=True),
+        SC.insert_design(PARTS_DIR / "08b_prop_v2_ccw.sc", name="Asm_Prop_UL_CCW", parent="root",
+                         axis=[1.0, 0.0, 0.0], angle="90 deg", origin=[0.0, 0.0, 0.0]),
+        SC.insert_design(PARTS_DIR / "08b_prop_v2_ccw.sc", name="Asm_Prop_LR_CCW", parent="root",
                          axis=[1.0, 0.0, 0.0], angle="270 deg", origin=[0.0, 0.0, 0.0], reuse=True),
         # 3B. Lower-Left & Lower-Right Fairings (Keel Ballast inserts on BELLY seam ONLY — ZERO unused flank holes!)
         SC.insert_design(PARTS_DIR / "02b_fairings_lower.sc", name="Asm_FairLow", parent="root"),

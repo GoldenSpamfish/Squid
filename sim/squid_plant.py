@@ -26,6 +26,7 @@ Coordinate Convention:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import json
 import math
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -147,7 +148,7 @@ class DynamicTether:
         cg_frd_m: np.ndarray,
         length_m: float = 50.0,
         n_nodes: int = 51,
-        diameter_mm: float = 7.4,
+        diameter_mm: float = 4.0,
         rho: float = 1025.0,
         anchor_ned: Tuple[float, float, float] = (0.0, 0.0, 0.0),
     ) -> None:
@@ -569,6 +570,28 @@ class SquidPlant:
         self.D_quad = np.array([dq_x, dq_y, dq_z, dq_k, dq_m, dq_n], dtype=np.float64)
         self.D_lin = np.array([0.18 * dq_x, 0.30 * dq_y, 0.30 * dq_z, 0.35 * dq_k, 0.35 * dq_m, 0.35 * dq_n], dtype=np.float64)
 
+        # Calibrate surge drag (pressure + ITTC-57 Re-scaled viscous) & zero-AoA hydrodynamic lift
+        # directly from the most up-to-date OpenFOAM RANS CFD report when available!
+        self.cfd_enabled = False
+        self.cfd_u_ref = 3.5
+        self.cfd_re_ref = 3.2e6
+        self.cfd_cf_ref = 0.075 / ((math.log10(self.cfd_re_ref) - 2.0) ** 2)
+        self.cfd_kp_fwd = dq_x * 0.90
+        self.cfd_kv0 = dq_x * 0.10
+        self.cfd_rev_pressure_mult = 1.22
+        self.cfd_u_stokes = 0.15
+        self.cfd_k_lift0_frd = 0.0
+        self.cfd_k_pitch0 = 0.0
+        self.cfd_summary: Dict[str, Any] = {
+            "source": "system.yaml analytical",
+            "speed_mps": 3.5,
+            "drag_total_N": round(dq_x * 3.5 * 3.5, 2),
+            "cd_stl": round(cd_x, 4),
+            "frontal_area_m2": round(a_front, 5),
+            "quad_drag_kg_m": round(dq_x, 4),
+        }
+        self._load_cfd_drag_model(a_front, cd_x)
+
         # Slender-body / Kort-shroud weathervane stabilization + hull normal lift
         # Only needs to overcome added-mass Munk moment (M_a_trans - M_a_x) with ~30% static margin!
         munk_p = max(0.0, float(self.M_a_diag[2] - self.M_a_diag[0]))
@@ -631,8 +654,8 @@ class SquidPlant:
         self.tether = DynamicTether(
             attach_frd_m=attach_frd,
             cg_frd_m=self.cg_frd,
-            length_m=50.0,  # BOM GSE-01 default 50m Blue Robotics Fathom Tether
-            diameter_mm=float(tether_cfg.get("diameter_mm", 7.4)),
+            length_m=50.0,  # BOM GSE-01 default 50m Blue Robotics Fathom Slim 1-Pair Tether (Ø4.0 mm)
+            diameter_mm=float(tether_cfg.get("diameter_mm", 4.0)),
             rho=self.rho,
         )
 
@@ -642,6 +665,93 @@ class SquidPlant:
         self.trim_neutral_bom = False  # False = system.yaml (+6.4 N); True = BOM (+0.5 N / +50g)
 
         self.reset()
+
+    def _load_cfd_drag_model(self, a_front_fallback: float, cd_fallback: float) -> None:
+        """Load the latest OpenFOAM RANS CFD run (`reports/env_dossier/openfoam_drag_report.json`).
+
+        Splits surge drag into exact form/pressure drag (~U^2) + ITTC-57 Reynolds-scaled viscous
+        skin friction (anchored to 0.00% error at the CFD run speed U_ref), plus zero-AoA
+        hydrodynamic lift and chin-pod drag pitching moment from the CFD surface integration.
+        """
+        cfd_path = self.manifest_path.parent / "reports" / "env_dossier" / "openfoam_drag_report.json"
+        if not cfd_path.exists():
+            return
+        try:
+            cfd = json.loads(cfd_path.read_text(encoding="utf-8"))
+        except Exception:
+            return
+        fd_tot = float(cfd.get("drag_total_N", 0.0))
+        u_ref = float(cfd.get("speed_mps", 0.0))
+        if fd_tot <= 0.0 or u_ref <= 0.1:
+            return
+
+        rho_ref = float(cfd.get("rho_kg_m3", 1025.0))
+        rho_scale = self.rho / max(rho_ref, 1.0)
+        fd_p = float(cfd.get("drag_pressure_N", fd_tot * 0.90))
+        fd_v = float(cfd.get("drag_viscous_N", max(0.0, fd_tot - fd_p)))
+        re_ref = max(1e5, float(cfd.get("reynolds_number", 3.2e6)))
+        a_front_cfd = float(cfd.get("frontal_area_stl_m2", a_front_fallback))
+        cd_cfd = float(cfd.get("cd_stl", cd_fallback))
+        lift_z_cad = float(cfd.get("lift_z_N", 0.0))
+
+        # Chin Lumen pod drag acts below CG (CAD Z ~ -0.083 m -> FRD +Z below CG -> subtle nose-down moment)
+        k_chin_pitch = 0.0
+        for comp in cfd.get("components", []):
+            if "chin_lumen" in str(comp.get("name", "")).lower():
+                chin_fd = float(comp.get("drag_total_N", 0.0))
+                z_cad = -0.083
+                for hs in cfd.get("drag_hotspots", []):
+                    if "chin_lumen" in str(hs.get("patch", "")).lower():
+                        xyz = hs.get("xyz_m", [])
+                        if len(xyz) == 3:
+                            z_cad = float(xyz[2])
+                            break
+                z_arm_frd = (-z_cad) - float(self.cg_frd[2])
+                # Drag force is -X -> tau_y = z_arm_frd * (-F_chin)
+                k_chin_pitch = -z_arm_frd * (chin_fd / (u_ref * u_ref)) * rho_scale
+                break
+
+        self.cfd_enabled = True
+        self.cfd_u_ref = u_ref
+        self.cfd_re_ref = re_ref
+        self.cfd_cf_ref = 0.075 / ((math.log10(re_ref) - 2.0) ** 2)
+        self.cfd_kp_fwd = (fd_p / (u_ref * u_ref)) * rho_scale
+        self.cfd_kv0 = (fd_v / (u_ref * u_ref)) * rho_scale
+        # OpenFOAM CAD +Z is UP -> negate for FRD +Z down
+        self.cfd_k_lift0_frd = -(lift_z_cad / (u_ref * u_ref)) * rho_scale
+        self.cfd_k_pitch0 = k_chin_pitch
+
+        # Sync surge drag diagonal with exact OpenFOAM total drag (no double-counted linear parasite!)
+        self.D_quad[0] = (fd_tot / (u_ref * u_ref)) * rho_scale
+        self.D_lin[0] = 0.0
+        self.cfd_summary = {
+            "source": "OpenFOAM RANS (k-w SST)",
+            "speed_mps": round(u_ref, 2),
+            "rho_kg_m3": round(rho_ref, 1),
+            "drag_total_N": round(fd_tot * rho_scale, 2),
+            "drag_pressure_N": round(fd_p * rho_scale, 2),
+            "drag_viscous_N": round(fd_v * rho_scale, 2),
+            "lift_z_N": round(lift_z_cad * rho_scale, 2),
+            "cd_stl": round(cd_cfd, 4),
+            "frontal_area_m2": round(a_front_cfd, 5),
+            "quad_drag_kg_m": round(float(self.D_quad[0]), 4),
+            "cells": int(cfd.get("mesh", {}).get("cells", 0)),
+        }
+
+    def hull_surge_drag_N(self, u_rel: float) -> Tuple[float, float, float]:
+        """Return signed surge drag force (total, pressure, viscous) in FRD +X resisting `u_rel`."""
+        if not self.cfd_enabled:
+            ft = -(self.D_lin[0] * u_rel + self.D_quad[0] * abs(u_rel) * u_rel)
+            return ft, ft * 0.9, ft * 0.1
+        au = abs(u_rel)
+        u_eff = au if au >= self.cfd_u_stokes else self.cfd_u_stokes
+        re = max(5e4, self.cfd_re_ref * (u_eff / self.cfd_u_ref))
+        cf_ratio = min(1.85, max(0.75, (0.075 / ((math.log10(re) - 2.0) ** 2)) / self.cfd_cf_ref))
+        kp = self.cfd_kp_fwd if u_rel >= 0.0 else (self.cfd_kp_fwd * self.cfd_rev_pressure_mult)
+        kv = self.cfd_kv0 * cf_ratio
+        fp = -kp * u_eff * u_rel
+        fv = -kv * u_eff * u_rel
+        return fp + fv, fp, fv
 
     def set_buoyancy_trim(self, neutral_bom: bool) -> None:
         """Toggle between system.yaml (+6.4 N) and BOM saltwater trim (+0.5 N / +50g)."""
@@ -748,11 +858,17 @@ class SquidPlant:
         nu_rel = nu.copy()
         nu_rel[:3] -= v_curr_body
 
-        # Fossen linear + quadratic drag
+        # Fossen linear + quadratic drag on sway/heave/rotations + OpenFOAM CFD surge & zero-AoA lift!
         tau_drag = -(self.D_lin * nu_rel + self.D_quad * np.abs(nu_rel) * nu_rel)
+        u_r, v_r, w_r = nu_rel[0], nu_rel[1], nu_rel[2]
+        fx_hull, _, _ = self.hull_surge_drag_N(float(u_r))
+        tau_drag[0] = fx_hull
+        if self.cfd_enabled and u_r > 0.0:
+            u2 = u_r * u_r
+            tau_drag[2] += self.cfd_k_lift0_frd * u2
+            tau_drag[4] += self.cfd_k_pitch0 * u2
 
         # Slender-body / Kort-shroud angle-of-attack lift & weathervane moments
-        u_r, v_r, w_r = nu_rel[0], nu_rel[1], nu_rel[2]
         tau_drag[1] += -self.c_lift_y * abs(u_r) * v_r
         tau_drag[2] += -self.c_lift_z * abs(u_r) * w_r
         tau_drag[4] += -self.c_fin_pitch * u_r * w_r
@@ -931,6 +1047,8 @@ class SquidPlant:
         speed = float(np.linalg.norm(self.nu[:3]))
         R = quat_to_rotmat(self.quat)
         vel_ned = R @ self.nu[:3]
+        u_rel_now = float(self.nu[0] - (R.T @ self.v_current_ned)[0])
+        fd_tot_now, fd_p_now, fd_v_now = self.hull_surge_drag_N(u_rel_now)
         out: Dict[str, Any] = {
             "t": round(self.t, 3),
             "pos_ned": [round(float(x), 3) for x in self.pos],
@@ -941,6 +1059,10 @@ class SquidPlant:
             "omega_dps": [round(math.degrees(float(x)), 2) for x in self.nu[3:]],
             "speed_mps": round(speed, 2),
             "depth_m": round(float(self.pos[2]), 2),
+            "hull_drag_N": round(abs(fd_tot_now), 1),
+            "hull_drag_pressure_N": round(abs(fd_p_now), 1),
+            "hull_drag_viscous_N": round(abs(fd_v_now), 1),
+            "cfd_model": self.cfd_summary,
             "thrusters_N": [round(float(x), 2) for x in self.thrust_act],
             "thrusters_rpm": [round(float(x), 0) for x in self.rpm_act],
             "dshot_cmd": [round(float(x), 3) for x in self.dshot_cmd],

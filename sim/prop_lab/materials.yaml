@@ -1,0 +1,268 @@
+# Verified Material Catalog for Project Squid V9.6 Custom Ø96mm Kort-19A Propellers
+# Sources: Official Formlabs TDS (now.formlabs.com), JLC3DP TDS (jlc3dp.com), Bambu Lab TDS.
+# All properties include conservative wet/marine service knockdowns (moisture plasticization,
+# cyclic fatigue in seawater, brittle notch sensitivity, and as-printed surface roughness Ra).
+
+materials:
+  # ============================================================================
+  # JLC3DP (JLCPCB) — METAL SLM (Selective Laser Melting)
+  # ============================================================================
+  jlc_slm_316l:
+    vendor: "JLC3DP (JLCPCB)"
+    process: "SLM Metal"
+    name: "SLM 316L Stainless Steel"
+    category: "metal"
+    density_kg_m3: 7950.0
+    E_MPa: 195000.0
+    nu: 0.30
+    yield_dry_MPa: 430.0
+    uts_dry_MPa: 570.0
+    elongation_pct: 35.0
+    wet_strength_factor: 1.00       # Zero water absorption
+    wet_modulus_factor: 1.00
+    fatigue_endurance_ratio: 0.42   # Seawater 10^7-cycle endurance ratio (~180 MPa)
+    brittle_notch_sf_req: 1.8       # Ductile metal min SF on peak shock
+    ra_um: 6.5                      # Bead-blasted SLM Ra (polishable to <1.5 um)
+    galvanic_note: "Noble match to SS316 shaft, Ø2 pin & M6 coupling nut (zero galvanic corrosion!)"
+    est_usd_per_prop: 26.0
+    est_usd_4x_set: 104.0
+    notes: "Bulletproof marine metal; ~235 g/prop (+800 g aft for 4x -> shifts CG aft ~16mm, easily re-trimmed!)"
+
+  jlc_slm_alsi10mg:
+    vendor: "JLC3DP (JLCPCB)"
+    process: "SLM Metal"
+    name: "SLM AlSi10Mg Aluminum"
+    category: "metal"
+    density_kg_m3: 2670.0
+    E_MPa: 70000.0
+    nu: 0.33
+    yield_dry_MPa: 240.0
+    uts_dry_MPa: 380.0
+    elongation_pct: 6.0
+    wet_strength_factor: 0.95       # Slight pitting sensitivity in SW unless coated
+    wet_modulus_factor: 1.00
+    fatigue_endurance_ratio: 0.35
+    brittle_notch_sf_req: 2.0
+    ra_um: 6.5
+    galvanic_note: "CAUTION: Anodic vs SS316 shaft/pin in saltwater! Requires Alodine/epoxy coat + freshwater rinse"
+    est_usd_per_prop: 24.0
+    est_usd_4x_set: 96.0
+    notes: "Ultra-light metal (~79 g/prop), zero pitch washout, >4x pin-bearing margin; coat bore & rinse after SW dives"
+
+  jlc_slm_ti6al4v:
+    vendor: "JLC3DP (JLCPCB)"
+    process: "SLM Metal"
+    name: "SLM TC4 Titanium (Ti6Al4V)"
+    category: "metal"
+    density_kg_m3: 4430.0
+    E_MPa: 110000.0
+    nu: 0.34
+    yield_dry_MPa: 830.0
+    uts_dry_MPa: 900.0
+    elongation_pct: 10.0
+    wet_strength_factor: 1.00
+    wet_modulus_factor: 1.00
+    fatigue_endurance_ratio: 0.48
+    brittle_notch_sf_req: 1.8
+    ra_um: 6.5
+    galvanic_note: "Zero marine corrosion, galvanically compatible with SS316"
+    est_usd_per_prop: 68.0
+    est_usd_4x_set: 272.0
+    notes: "Aerospace-grade ultimate option (~131 g/prop); overkill unless high-impact rocky seabed ops"
+
+  # ============================================================================
+  # FORM NOW (Formlabs On-Demand — now.formlabs.com)
+  # ============================================================================
+  formnow_nylon11_cf:
+    vendor: "Form Now (Formlabs)"
+    process: "SLS (Fuse 1+)"
+    name: "Nylon 11 CF Powder (Carbon-Filled)"
+    category: "composite_sls"
+    density_kg_m3: 1070.0
+    E_MPa: 5300.0
+    E_z_MPa: 2600.0                 # SLS CF alignment anisotropy (Z stiffer than FDM, softer than XY)
+    nu: 0.38
+    yield_dry_MPa: 55.0             # Conservative Z-aware effective yield (XY UTS=69, Flex=110)
+    uts_dry_MPa: 69.0
+    elongation_pct: 9.0
+    wet_strength_factor: 0.84       # PA11 absorbs ~1.4% water (much lower than PA6!)
+    wet_modulus_factor: 0.78
+    fatigue_endurance_ratio: 0.38
+    brittle_notch_sf_req: 2.2
+    ra_um: 8.5
+    galvanic_note: "Insulating polymer (zero corrosion; ~32 g/prop featherweight!)"
+    est_usd_per_prop: 38.0
+    est_usd_4x_set: 152.0
+    notes: "Best Form Now SLS candidate (Izod 74 J/m, high toughness + stiffness); verify Ø2 pin bearing!"
+
+  formnow_rigid_10k:
+    vendor: "Form Now (Formlabs)"
+    process: "SLA Resin"
+    name: "Rigid 10K Resin (Glass-Filled)"
+    category: "brittle_sla"
+    density_kg_m3: 1630.0
+    E_MPa: 10000.0
+    nu: 0.33
+    yield_dry_MPa: 65.0             # UV-cured UTS=65 MPa (88 MPa media-blasted thermal); brittle fracture!
+    uts_dry_MPa: 88.0
+    elongation_pct: 1.7             # VERY BRITTLE (Izod 20 J/m -> severe notch sensitivity at Ø2 pin!)
+    wet_strength_factor: 0.92
+    wet_modulus_factor: 0.95
+    fatigue_endurance_ratio: 0.30
+    brittle_notch_sf_req: 3.0       # Brittle ceramic-like SLA requires SF >= 3.0 & impact warning!
+    ra_um: 1.5                      # Mirror-smooth SLA blades -> highest hydro efficiency!
+    galvanic_note: "Zero corrosion; WARNING: brittle on debris/kelp strikes (1.7% elong, 20 J/m Izod)"
+    est_usd_per_prop: 42.0
+    est_usd_4x_set: 168.0
+    notes: "Ultra-stiff (10 GPa) & mirror-smooth Ra=1.5um, but low impact toughness makes Ø2 pin slot prone to cracking on shock"
+
+  formnow_nylon12_gf:
+    vendor: "Form Now (Formlabs)"
+    process: "SLS (Fuse 1+)"
+    name: "Nylon 12 GF Powder (Glass-Filled)"
+    category: "composite_sls"
+    density_kg_m3: 1220.0
+    E_MPa: 2800.0
+    nu: 0.38
+    yield_dry_MPa: 34.0
+    uts_dry_MPa: 38.0
+    elongation_pct: 4.0
+    wet_strength_factor: 0.88
+    wet_modulus_factor: 0.80
+    fatigue_endurance_ratio: 0.35
+    brittle_notch_sf_req: 2.5
+    ra_um: 10.0
+    galvanic_note: "Zero corrosion; ~36 g/prop"
+    est_usd_per_prop: 30.0
+    est_usd_4x_set: 120.0
+    notes: "Good stiffness vs plain PA12, but lower UTS (38 MPa) limits Ø2 pin bearing margin"
+
+  formnow_nylon12:
+    vendor: "Form Now (Formlabs)"
+    process: "SLS (Fuse 1+)"
+    name: "Nylon 12 Powder (SLS)"
+    category: "polymer_sls"
+    density_kg_m3: 1010.0
+    E_MPa: 1900.0
+    nu: 0.39
+    yield_dry_MPa: 42.0
+    uts_dry_MPa: 50.0
+    elongation_pct: 11.0
+    wet_strength_factor: 0.82
+    wet_modulus_factor: 0.72
+    fatigue_endurance_ratio: 0.35
+    brittle_notch_sf_req: 2.2
+    ra_um: 9.0
+    galvanic_note: "Zero corrosion; ~30 g/prop"
+    est_usd_per_prop: 26.0
+    est_usd_4x_set: 104.0
+    notes: "Tough baseline SLS nylon, but wet modulus ~1.37 GPa allows noticeable blade flex & pin creep"
+
+  formnow_tough_2000:
+    vendor: "Form Now (Formlabs)"
+    process: "SLA Resin"
+    name: "Tough 2000 Resin"
+    category: "polymer_sla"
+    density_kg_m3: 1180.0
+    E_MPa: 2200.0
+    nu: 0.38
+    yield_dry_MPa: 38.0
+    uts_dry_MPa: 46.0
+    elongation_pct: 48.0
+    wet_strength_factor: 0.80       # Acrylate SLA swells/softens under prolonged submersion
+    wet_modulus_factor: 0.75
+    fatigue_endurance_ratio: 0.28
+    brittle_notch_sf_req: 2.2
+    ra_um: 1.5
+    galvanic_note: "Zero corrosion; smooth hydro finish, softens slightly if left submerged long-term"
+    est_usd_per_prop: 34.0
+    est_usd_4x_set: 136.0
+    notes: "ABS-like ductile SLA resin; smooth blades, watch Ø2 pin bearing & wet creep"
+
+  # ============================================================================
+  # JLC3DP (JLCPCB) — POLYMER MJF / SLS / SLA / FDM
+  # ============================================================================
+  jlc_sls_pa12_gf:
+    vendor: "JLC3DP (JLCPCB)"
+    process: "SLS Polymer"
+    name: "SLS PA12-GF (Glass-Filled Nylon)"
+    category: "composite_sls"
+    density_kg_m3: 1220.0
+    E_MPa: 3200.0
+    nu: 0.38
+    yield_dry_MPa: 44.0
+    uts_dry_MPa: 50.0
+    elongation_pct: 4.5
+    wet_strength_factor: 0.88
+    wet_modulus_factor: 0.80
+    fatigue_endurance_ratio: 0.35
+    brittle_notch_sf_req: 2.4
+    ra_um: 9.5
+    galvanic_note: "Zero corrosion; ~36 g/prop"
+    est_usd_per_prop: 12.0
+    est_usd_4x_set: 48.0
+    notes: "High-value budget composite SLS (~$48 for full 4-prop set!)"
+
+  jlc_mjf_pa12:
+    vendor: "JLC3DP (JLCPCB)"
+    process: "HP MJF"
+    name: "HP MJF PA12 Nylon"
+    category: "polymer_sls"
+    density_kg_m3: 1010.0
+    E_MPa: 1750.0
+    nu: 0.39
+    yield_dry_MPa: 38.0
+    uts_dry_MPa: 48.0
+    elongation_pct: 18.0
+    wet_strength_factor: 0.82
+    wet_modulus_factor: 0.72
+    fatigue_endurance_ratio: 0.35
+    brittle_notch_sf_req: 2.2
+    ra_um: 7.5
+    galvanic_note: "Zero corrosion; ~30 g/prop"
+    est_usd_per_prop: 8.5
+    est_usd_4x_set: 34.0
+    notes: "Cheapest isotropic industrial nylon (~$34/set); great for cheap prototype/test props at <=25A"
+
+  jlc_fdm_pa12_cf:
+    vendor: "JLC3DP / Bambu H2D"
+    process: "FDM Composite"
+    name: "PA12-CF / PAHT-CF (FDM)"
+    category: "fdm_composite"
+    density_kg_m3: 1180.0
+    E_MPa: 5500.0
+    E_z_MPa: 2400.0                 # Strong FDM Z-layer anisotropy!
+    nu: 0.36
+    yield_dry_MPa: 32.0             # Governed by Z-interlayer strength at twisted blade root!
+    uts_dry_MPa: 68.0
+    elongation_pct: 4.0
+    wet_strength_factor: 0.86
+    wet_modulus_factor: 0.82
+    fatigue_endurance_ratio: 0.30
+    brittle_notch_sf_req: 2.5
+    ra_um: 14.0                     # FDM stair-stepping on twisted hydrofoil blades -> higher Cd!
+    galvanic_note: "Zero corrosion; print in-house on Bambu H2D ($4/set) for rapid hydro pitch testing!"
+    est_usd_per_prop: 3.0
+    est_usd_4x_set: 12.0
+    notes: "Fastest overnight prototype option on Bambu H2D (requires sanding blade faces & capping burst <35A)"
+
+  jlc_sla_8201:
+    vendor: "JLC3DP (JLCPCB)"
+    process: "SLA Resin"
+    name: "JLC SLA 8201 / C-UV 9400 Resin"
+    category: "polymer_sla"
+    density_kg_m3: 1160.0
+    E_MPa: 2100.0
+    nu: 0.38
+    yield_dry_MPa: 36.0
+    uts_dry_MPa: 45.0
+    elongation_pct: 12.0
+    wet_strength_factor: 0.78
+    wet_modulus_factor: 0.72
+    fatigue_endurance_ratio: 0.25
+    brittle_notch_sf_req: 2.5
+    ra_um: 1.5
+    galvanic_note: "Zero corrosion; ultra-cheap prototype SLA (~$18/set), avoid long seawater soak"
+    est_usd_per_prop: 4.5
+    est_usd_4x_set: 18.0
+    notes: "Ultra-cheap smooth hydro test props, not recommended for sustained 50A combat duty"

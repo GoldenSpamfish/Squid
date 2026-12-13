@@ -187,6 +187,7 @@
       <span class="badge" id="b-sitl">PYTHON SURROGATE</span>
       <span class="badge ok" id="b-bar30">BAR30 OK</span>
       <span class="badge ok" id="b-ctrl">ANGLE_HOLD</span>
+      <span class="badge ok" id="b-cfd">CFD LOADING</span>
       <span class="badge" id="b-cav">σ MIN --</span>
       <span class="badge" id="b-teth">TETHER 0 N</span>
     </div>
@@ -223,8 +224,8 @@
       <button id="btn-backend" class="active" onclick="toggleBackend()" title="Switch between real ArduSub SITL and Python surrogate">Engine: ArduSub SITL</button>
     </div>
     <div class="btn-row">
-      <button id="c-chase" class="active" onclick="setCam('chase')">Chase</button>
-      <button id="c-orbit" onclick="setCam('orbit')">Orbit</button>
+      <button id="c-chase" onclick="setCam('chase')">Chase</button>
+      <button id="c-orbit" class="active" onclick="setCam('orbit')">Orbit</button>
       <button id="c-side" onclick="setCam('side')">Side X-Z</button>
       <button id="c-fpv" onclick="setCam('fpv')">Nose FPV</button>
       <button onclick="levelPitch()" title="Snap pitch angle target to 0° (Hotkey: X)">Level 0° (X)</button>
@@ -243,7 +244,7 @@
       <button id="fx-cut" onclick="setFathomX('cut')" title="Unplug Fathom-X eth0 (100% drop -> triggers ArduSub GCS failsafe!)">CUT TETHER</button>
     </div>
     <div class="btn-row">
-      <button id="btn-uvc" class="active" onclick="toggleUvcPush()" title="Stream live 3D camera into BlueOS H.264/WebRTC pipeline">UVC→BlueOS: ON</button>
+      <button id="btn-uvc" class="active" onclick="toggleUvcPush()" title="Dedicated 1080p30 Nose Dome FPV feed into BlueOS H.264/WebRTC (independent of sim camera)">UVC FPV 1080p: ON</button>
       <button onclick="openBlueosUrl('blueos')" title="Open real BlueOS 1.4.7 web UI">BlueOS UI</button>
       <button onclick="openBlueosUrl('cockpit')" title="Open real BlueRobotics Cockpit GCS">Cockpit GCS</button>
     </div>
@@ -278,8 +279,8 @@
     <div class="btn-row">
       <button id="btn-bar30" class="ok" onclick="toggleBar30()">Bar30: ON</button>
       <button id="btn-noise" class="ok" onclick="toggleNoise()">IMU: REAL</button>
-      <button id="btn-teth" class="ok" onclick="toggleTether()">Tether: 50m</button>
-      <button id="btn-attach" class="ok" onclick="toggleAttach()" title="V8.8 CAD tail-tip vs legacy dorsal (+110mm) attach">Attach: Tail-Tip</button>
+      <button id="btn-teth" class="ok" onclick="toggleTether()">Tether: 50m Slim</button>
+      <button id="btn-attach" class="ok" onclick="toggleAttach()" title="V9.5 CAD tail-tip (-695mm) vs legacy dorsal (+110mm) attach">Attach: Tail-Tip</button>
       <button id="btn-leak" onclick="toggleLeak()">Leak: DRY</button>
       <button id="btn-buoy" onclick="toggleBuoy()">Trim: +0.7N</button>
     </div>
@@ -348,7 +349,7 @@
 const WS_URL = `ws://127.0.0.1:__WS_PORT__`;
 let ws = null;
 let mode = "ANGLE_HOLD";
-let camMode = "chase";
+let camMode = "orbit";
 let showVectors = false;
 let showHoops = true;
 let minimalHud = false;
@@ -362,13 +363,19 @@ let heavyBuoy = false;
 let pausedState = false;
 let lightLevel = 1.0; // 1.0 -> 0.5 -> 0.0
 let lakePresetKey = "lake";
+const UVC_W = 1920;
+const UVC_H = 1080;
+const UVC_INTERVAL_MS = 32; // ~30 fps matching Blue Robotics Low-Light HD USB Camera (1080p30)
+const UVC_CLIENT_ID = Math.random().toString(36).slice(2, 10);
 let uvcStreamEnabled = true;
-let uvcBusy = false;
-let uvcLastPushMs = 0;
+let uvcUploadBusy = false;
+let uvcLastCapMs = 0;
+let lastRafMs = performance.now();
 const uvcCanvas = document.createElement("canvas");
-uvcCanvas.width = 640;
-uvcCanvas.height = 360;
+uvcCanvas.width = UVC_W;
+uvcCanvas.height = UVC_H;
 const uvcCtx = uvcCanvas.getContext("2d");
+const uvcImgData = uvcCtx.createImageData(UVC_W, UVC_H);
 
 const LAKE_PRESETS = {
   clear: {
@@ -410,7 +417,7 @@ let tuningState = {
   enable_bank_to_turn: false
 };
 
-let orbitYaw = -0.78, orbitPitch = 0.24, orbitDist = 2.65;
+let orbitYaw = -0.78, orbitPitch = 0.24, orbitDist = 2.45;
 let dragging = false, lastMX = 0, lastMY = 0;
 
 let state = {
@@ -549,7 +556,7 @@ function toggleUvcPush() {
   uvcStreamEnabled = !uvcStreamEnabled;
   const b = document.getElementById("btn-uvc");
   if (b) {
-    b.textContent = uvcStreamEnabled ? "UVC→BlueOS: ON" : "UVC→BlueOS: OFF";
+    b.textContent = uvcStreamEnabled ? "UVC FPV 1080p: ON" : "UVC FPV 1080p: OFF";
     b.classList.toggle("active", uvcStreamEnabled);
   }
 }
@@ -810,6 +817,15 @@ function updateHUD() {
   else if ((c.roll_shed || 0) > 0.15) { bCtrl.textContent = `ROLL SHED ${(c.roll_shed*100).toFixed(0)}%`; bCtrl.className = "badge warn"; }
   else { bCtrl.textContent = c.mode || state.mode; bCtrl.className = "badge ok"; }
 
+  const bCfd = document.getElementById("b-cfd");
+  if (bCfd && state.cfd_model) {
+    const cm = state.cfd_model;
+    const fdNow = (state.hull_drag_N != null) ? Number(state.hull_drag_N) : 0;
+    bCfd.textContent = `CFD Cd=${Number(cm.cd_stl||0).toFixed(3)} · ${fdNow.toFixed(0)}N`;
+    bCfd.title = `${cm.source}: ${cm.drag_total_N}N (P=${cm.drag_pressure_N}N, V=${cm.drag_viscous_N}N) @ ${cm.speed_mps}m/s | Lift=${cm.lift_z_N>=0?'+':''}${cm.lift_z_N}N | A=${(Number(cm.frontal_area_m2||0)*1e4).toFixed(1)}cm² | ${cm.cells||0} cells`;
+    bCfd.className = "badge ok";
+  }
+
   const minSig = Math.min(...(state.cav_sigma || [9.9]));
   const bCav = document.getElementById("b-cav");
   bCav.textContent = minSig > 5 ? "CAV σ>5" : `CAV σ=${minSig.toFixed(2)}`;
@@ -832,7 +848,7 @@ function updateHUD() {
   document.getElementById("btn-bar30").className = bar30State ? "ok" : "danger";
   document.getElementById("btn-noise").textContent = `IMU: ${noiseState ? 'REAL' : 'IDEAL'}`;
   document.getElementById("btn-noise").className = noiseState ? "ok" : "";
-  document.getElementById("btn-teth").textContent = `Tether: ${tetherState ? '50m' : 'OFF'}`;
+  document.getElementById("btn-teth").textContent = `Tether: ${tetherState ? '50m Slim' : 'OFF'}`;
   document.getElementById("btn-teth").className = tetherState ? "ok" : "";
   attachMode = state.tether_attach_mode || attachMode;
   document.getElementById("btn-attach").textContent = attachMode === "axial" ? "Attach: Tail-Tip" : "Attach: Dorsal";
@@ -1313,6 +1329,121 @@ const LU = {
   uIsPoints: gl.getUniformLocation(lineProg, "uIsPoints"),
 };
 
+// ---- Dedicated 1080p30 Offscreen Nose FPV Dome Pipeline (4x MSAA + Y-Flip/Optics + Async PBO) ----
+const UVC_FLIP_VS = `#version 300 es
+precision highp float;
+out vec2 vUv;
+void main() {
+  vec2 p = vec2((gl_VertexID == 1) ? 3.0 : -1.0, (gl_VertexID == 2) ? 3.0 : -1.0);
+  vUv = p * 0.5 + 0.5;
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+
+const UVC_FLIP_FS = `#version 300 es
+precision highp float;
+in vec2 vUv;
+uniform sampler2D uTex;
+uniform float uLightLevel;
+uniform float uTurbidity;
+out vec4 fragColor;
+float uvcHash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+void main() {
+  // Flip Y so gl.readPixels produces top-down rows directly for Canvas2D putImageData!
+  vec2 uv = vec2(vUv.x, 1.0 - vUv.y);
+  vec3 col = texture(uTex, uv).rgb;
+  // Sony Starvis (IMX291/IMX322) Low-Light HD subsea auto-exposure + gentle gamma lift
+  // Uses full 8-bit dynamic range so dark emerald lake gradients never band in H.264!
+  col = pow(max(col * 1.42, vec3(0.0)), vec3(0.86));
+  // Subtle realistic 4-inch cast-acrylic dome vignette + chin Lumen R2 forward scatter
+  vec2 d = (vUv - 0.5) * vec2(1.0, 0.72);
+  float r = length(d);
+  float vig = 1.0 - smoothstep(0.38, 0.80, r) * 0.24;
+  col *= vig;
+  if (uLightLevel > 0.01) {
+    float gDist = length((vUv - vec2(0.5, 0.58)) * vec2(1.0, 0.85));
+    float glow = exp(-gDist * gDist * 5.0) * (0.02 + 0.055 * uTurbidity) * uLightLevel;
+    col += vec3(0.76, 0.88, 0.80) * glow;
+  }
+  // 1-LSB triangular sensor dither eliminates 8-bit underwater gradient banding cleanly
+  float n = (uvcHash(gl_FragCoord.xy) + uvcHash(gl_FragCoord.xy + 19.7) - 1.0) / 255.0;
+  fragColor = vec4(clamp(col + vec3(n), 0.0, 1.0), 1.0);
+}`;
+
+const uvcFlipProg = makeProg(UVC_FLIP_VS, UVC_FLIP_FS);
+const UFU = {
+  uTex: gl.getUniformLocation(uvcFlipProg, "uTex"),
+  uLightLevel: gl.getUniformLocation(uvcFlipProg, "uLightLevel"),
+  uTurbidity: gl.getUniformLocation(uvcFlipProg, "uTurbidity"),
+};
+const uvcEmptyVao = gl.createVertexArray();
+
+function initUvcOffscreen() {
+  try {
+    const maxSamples = Math.min(4, gl.getParameter(gl.MAX_SAMPLES) || 0);
+    const useMsaa = maxSamples >= 2;
+
+    const resolveTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, resolveTex);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, UVC_W, UVC_H);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+    const resolveFbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, resolveFbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, resolveTex, 0);
+
+    let msaaFbo = null;
+    if (useMsaa) {
+      msaaFbo = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, msaaFbo);
+      const msaaCol = gl.createRenderbuffer();
+      gl.bindRenderbuffer(gl.RENDERBUFFER, msaaCol);
+      gl.renderbufferStorageMultisample(gl.RENDERBUFFER, maxSamples, gl.RGBA8, UVC_W, UVC_H);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, msaaCol);
+      const msaaDep = gl.createRenderbuffer();
+      gl.bindRenderbuffer(gl.RENDERBUFFER, msaaDep);
+      gl.renderbufferStorageMultisample(gl.RENDERBUFFER, maxSamples, gl.DEPTH_COMPONENT24, UVC_W, UVC_H);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, msaaDep);
+    } else {
+      const depRb = gl.createRenderbuffer();
+      gl.bindRenderbuffer(gl.RENDERBUFFER, depRb);
+      gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, UVC_W, UVC_H);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depRb);
+    }
+
+    const flipFbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, flipFbo);
+    const flipCol = gl.createRenderbuffer();
+    gl.bindRenderbuffer(gl.RENDERBUFFER, flipCol);
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, UVC_W, UVC_H);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, flipCol);
+
+    const ok = (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, null);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+
+    const byteLen = UVC_W * UVC_H * 4;
+    const pbos = [gl.createBuffer(), gl.createBuffer()];
+    for (const b of pbos) {
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b);
+      gl.bufferData(gl.PIXEL_PACK_BUFFER, byteLen, gl.STREAM_READ);
+    }
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    return { ok, useMsaa, msaaFbo, resolveFbo, resolveTex, flipFbo, pbos, syncs: [null, null], writeIdx: 0, readIdx: 0 };
+  } catch (err) {
+    console.warn("UVC offscreen FBO init failed:", err);
+    return { ok: false };
+  }
+}
+const uvcGL = initUvcOffscreen();
+
 function uploadInterleaved(floatArr) {
   const vao = gl.createVertexArray();
   gl.bindVertexArray(vao);
@@ -1468,37 +1599,36 @@ class MeshBuilder {
 }
 
 // =============================================================================
-// 3. REAL SQUID V8.8 CAD MESH LOADER + EXACT PROPELLERS & HEADLIGHT CONE
+// 3. REAL SQUID V9.5 CAD MESH LOADER + REAL CAD PROPELLERS & RECESSED CHIN BEAM
 // =============================================================================
-// Exact Squid V8.8 CAD FRD coordinates (relative to CG [-0.1508, 0, +0.0116] m)
-// Kort shroud throat X spans [-0.115, +0.015] -> props seated flush at X = -0.068 m!
+// Exact Squid V9.5 CAD FRD coordinates (relative to CG [-0.1254, 0, +0.0045] m)
+// Ref_Propeller_Hub spans X=[-245.5, -211.5] mm -> center X=-228.5 mm (-0.1031 m rel to CG)!
 const tPosFRD = [
-  [-0.068, -0.0933, -0.105], // T1_UR
-  [-0.068, +0.0933, -0.105], // T2_UL
-  [-0.068, +0.0933, +0.082], // T3_LL
-  [-0.068, -0.0933, +0.082], // T4_LR
+  [-0.1031, -0.09334, -0.09784], // T1_UR
+  [-0.1031, +0.09334, -0.09784], // T2_UL
+  [-0.1031, +0.09334, +0.08884], // T3_LL
+  [-0.1031, -0.09334, +0.08884], // T4_LR
 ];
-const LUMEN_FRD = [+0.296, 0.0, -0.095];
-const FPV_EYE_FRD = [+0.370, 0.0, -0.012];
-const TAIL_ATTACH_FRD = [-0.578, 0.0, -0.0116];
-const DORSAL_ATTACH_FRD = [-0.318, 0.0, -0.110];
+const LUMEN_FRD = [+0.2599, 0.0, +0.0785];   // V9.5 Recessed Chin Lumen R2 (CAD +134.5, 0, -83.0 mm)
+const FPV_EYE_FRD = [+0.3434, 0.0, -0.0045]; // Front Dome Camera Optic (CAD +218, 0, 0 mm)
+const TAIL_ATTACH_FRD = [-0.5696, 0.0, -0.0045];
+const DORSAL_ATTACH_FRD = [-0.1926, 0.0, -0.1045];
 
 function buildFallbackAndSharedRovMeshes() {
-  // Compact V8.8-proportioned fallback shown only for ~100ms while /mesh/squid_v88_cad.bin streams in
+  // Compact V9.5-proportioned fallback shown only while /mesh/squid_v88_cad.bin streams in
   const solid = new MeshBuilder();
-  const C_HULL = [0.16, 0.18, 0.21, 1.0];
-  solid.addXCyl(-0.18, +0.33, 0.058, 0.058, 0, -0.012, 20, [0.24, 0.27, 0.31, 1.0]);
-  solid.addXCyl(+0.328, +0.340, 0.061, 0.061, 0, -0.012, 20, [0.92, 0.42, 0.11, 1.0]);
-  solid.addXCyl(-0.545, -0.18, 0.012, 0.072, 0, -0.012, 18, C_HULL);
+  const C_HULL = [0.15, 0.17, 0.20, 1.0];
+  solid.addXCyl(-0.18, +0.34, 0.068, 0.056, 0, -0.0045, 20, C_HULL);
+  solid.addXCyl(-0.565, -0.18, 0.010, 0.098, 0, -0.0045, 18, C_HULL);
   for (const tp of tPosFRD) {
-    solid.addXCyl(tp[0]-0.058, tp[0]+0.058, 0.066, 0.066, tp[1], tp[2], 18, C_HULL, false, false);
+    solid.addXCyl(tp[0]-0.036, tp[0]+0.036, 0.066, 0.066, tp[1], tp[2], 18, C_HULL, false, false);
   }
   const lens = new MeshBuilder();
-  lens.addXCyl(LUMEN_FRD[0]-0.005, LUMEN_FRD[0]+0.006, 0.018, 0.018, LUMEN_FRD[1], LUMEN_FRD[2], 14, [0.55, 0.90, 1.0, 1.0]);
+  lens.addXCyl(LUMEN_FRD[0]-0.005, LUMEN_FRD[0]+0.006, 0.018, 0.018, LUMEN_FRD[1], LUMEN_FRD[2], 14, [0.36, 0.84, 1.0, 1.0]);
 
   const glass = new MeshBuilder();
-  // Hemisphere dome centered at +0.369
-  const segs = 18, rings = 8, xc = 0.369, r = 0.056, zc = -0.012;
+  // Hemisphere dome centered at CAD X=+218mm (+0.3434 FRD)
+  const segs = 18, rings = 8, xc = 0.3434, r = 0.0472, zc = -0.0045;
   for (let j = 0; j < rings; j++) {
     const p0 = (j / rings) * (Math.PI * 0.5), p1 = ((j + 1) / rings) * (Math.PI * 0.5);
     const x0 = xc + r * Math.sin(p0), r0 = r * Math.cos(p0);
@@ -1582,11 +1712,27 @@ async function loadRealCadMesh() {
     squidMesh.hull = uploadInterleaved(opArr);
     if (nLn > 0) squidMesh.lens = uploadInterleaved(lnArr);
     if (nGl > 0) squidMesh.glass = uploadInterleaved(glArr);
+    let propTris = 0;
+    try {
+      const pResp = await fetch("/mesh/squid_prop_cad.bin", { cache: "no-store" });
+      if (pResp.ok) {
+        const pBuf = await pResp.arrayBuffer();
+        const pDv = new DataView(pBuf);
+        const pMagic = String.fromCharCode(pDv.getUint8(0), pDv.getUint8(1), pDv.getUint8(2), pDv.getUint8(3));
+        if (pMagic === "SQPR") {
+          const nPv = pDv.getUint32(4, true);
+          if (nPv > 0) {
+            squidMesh.prop = uploadInterleaved(new Float32Array(pBuf, 8, nPv * 10));
+            propTris = Math.round(nPv / 3);
+          }
+        }
+      }
+    } catch (_) {}
     squidMesh.isRealCad = true;
-    squidMesh.cadTris = Math.round((nOp + nLn + nGl) / 3);
+    squidMesh.cadTris = Math.round((nOp + nLn + nGl) / 3) + propTris * 4;
     window.__SQUID_CAD_LOADED__ = true;
     window.__SQUID_CAD_TRIS__ = squidMesh.cadTris;
-    bCad.textContent = `CAD · ${(squidMesh.cadTris/1000).toFixed(1)}k TRIS`;
+    bCad.textContent = `V9.5 CAD · ${(squidMesh.cadTris/1000).toFixed(0)}k TRIS`;
     bCad.className = "badge ok";
   } catch (err) {
     console.warn("Real CAD mesh load fell back to procedural mesh:", err);
@@ -1863,8 +2009,8 @@ function catmullRomSample(p0, p1, p2, p3, t) {
   ];
 }
 
-function drawSmoothTether3D(nodesNed, tensionN, anchorGL, rovAttachGL) {
-  if (!nodesNed || nodesNed.length < 2) return;
+function uploadSmoothTether3D(nodesNed, tensionN, anchorGL, rovAttachGL) {
+  if (!nodesNed || nodesNed.length < 2) return 0;
   const rawAll = nodesNed.map(nedToGL);
   rawAll[0] = anchorGL;
   rawAll[rawAll.length - 1] = rovAttachGL;
@@ -1942,7 +2088,7 @@ function drawSmoothTether3D(nodesNed, tensionN, anchorGL, rovAttachGL) {
   const cr = 0.96;
   const cg = 0.80 - 0.42 * tensFrac;
   const cb = 0.14 - 0.06 * tensFrac;
-  const radius = 0.015; // Realistic sleek 30mm visual dia (crisp at 2-15m without looking chunky)
+  const radius = 0.010; // Sleek Ø4.0mm Fathom Slim subsea tether visual (crisp at 2-15m)
 
   const cosA = [], sinA = [];
   for (let k = 0; k < TETH_SIDES; k++) {
@@ -1982,15 +2128,22 @@ function drawSmoothTether3D(nodesNed, tensionN, anchorGL, rovAttachGL) {
     }
   }
 
-  gl.uniformMatrix4fv(SU.uModel, false, mat4Identity());
-  gl.uniform1i(SU.uMode, 0);
   gl.bindVertexArray(tethVao);
   gl.bindBuffer(gl.ARRAY_BUFFER, tethVbo);
   gl.bufferData(gl.ARRAY_BUFFER, tethFloatBuf.subarray(0, ptr), gl.DYNAMIC_DRAW);
-  gl.drawArrays(gl.TRIANGLES, 0, ptr / 10);
+  gl.bindVertexArray(null);
+  return ptr / 10;
 }
 
-// Dynamic buffer for lines, lake silt & thruster bubbles
+function drawUploadedTether3D(vertCount) {
+  if (vertCount <= 0) return;
+  gl.uniformMatrix4fv(SU.uModel, false, mat4Identity());
+  gl.uniform1i(SU.uMode, 0);
+  gl.bindVertexArray(tethVao);
+  gl.drawArrays(gl.TRIANGLES, 0, vertCount);
+}
+
+// Dynamic buffers: separate line overlay buffer (Main Sim) and shared particle buffer (Main + Nose FPV)
 const dynVao = gl.createVertexArray();
 const dynVbo = gl.createBuffer();
 gl.bindVertexArray(dynVao);
@@ -1999,7 +2152,15 @@ gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28,
 gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12);
 gl.bindVertexArray(null);
 
-// Suspended freshwater lake silt / organic detritus particles (wrapped in 18m cube around camera)
+const ptVao = gl.createVertexArray();
+const ptVbo = gl.createBuffer();
+gl.bindVertexArray(ptVao);
+gl.bindBuffer(gl.ARRAY_BUFFER, ptVbo);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0);
+gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12);
+gl.bindVertexArray(null);
+
+// Suspended freshwater lake silt / organic detritus particles (wrapped in 18m cube around ROV)
 const SILT_N = 420;
 const siltPts = Array.from({length: SILT_N}, () => [
   (Math.random()-0.5)*18, (Math.random()-0.5)*14, (Math.random()-0.5)*18,
@@ -2026,6 +2187,22 @@ function drawDyn(arr, prim, isPoints) {
   gl.bindBuffer(gl.ARRAY_BUFFER, dynVbo);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.DYNAMIC_DRAW);
   gl.drawArrays(prim, 0, arr.length / 7);
+}
+
+function uploadParticles(arr) {
+  if (arr.length === 0) return 0;
+  gl.bindVertexArray(ptVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, ptVbo);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.DYNAMIC_DRAW);
+  gl.bindVertexArray(null);
+  return arr.length / 7;
+}
+
+function drawUploadedParticles(vertCount) {
+  if (vertCount <= 0) return;
+  gl.uniform1i(LU.uIsPoints, 1);
+  gl.bindVertexArray(ptVao);
+  gl.drawArrays(gl.POINTS, 0, vertCount);
 }
 
 // =============================================================================
@@ -2165,10 +2342,205 @@ function drawOverlayHUD() {
 }
 
 // =============================================================================
-// 7. MAIN 60 FPS RENDER LOOP
+// 7. SHARED SCENE RENDER PASS + MAIN 60 FPS ORBIT LOOP + DEDICATED 1080p30 FPV
 // =============================================================================
-function render(nowMs) {
-  const dt = Math.min(0.05, (nowMs - lastFrameMs) / 1000.0);
+const I4 = mat4Identity();
+
+function renderScenePass(
+  vpW, vpH, camPos, camTgt, camUp, fovRad, hideRovBody, includeDebugLines,
+  timeSec, fogCol, fogDensity, preset, spotPos, spotDir, cFlow, buoyBobY, mRov,
+  tethVertCount, ptVertCount, lineVerts
+) {
+  gl.viewport(0, 0, vpW, vpH);
+  gl.clearColor(fogCol[0], fogCol[1], fogCol[2], 1.0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthMask(true);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+  const aspect = vpW / Math.max(vpH, 1);
+  const proj = mat4Persp(fovRad, aspect, 0.06, 135.0);
+  const view = mat4LookAt(camPos, camTgt, camUp);
+
+  // ---- Pass 1: Opaque World, Kelp, Real Squid V9.5 CAD Hull & Smooth Tether ----
+  gl.useProgram(solidProg);
+  gl.uniformMatrix4fv(SU.uProj, false, proj);
+  gl.uniformMatrix4fv(SU.uView, false, view);
+  gl.uniform3fv(SU.uCamPos, camPos);
+  gl.uniform3fv(SU.uFogCol, fogCol);
+  gl.uniform1f(SU.uFogDensity, fogDensity);
+  gl.uniform1f(SU.uTime, timeSec);
+  gl.uniform3fv(SU.uSpotPos, spotPos);
+  gl.uniform3fv(SU.uSpotDir, spotDir);
+  gl.uniform1f(SU.uLightLevel, lightLevel);
+  gl.uniform1f(SU.uTurbidity, preset.turbidity);
+  gl.uniform1f(SU.uSunStrength, preset.sunStrength);
+  gl.uniform2f(SU.uCurrentXZ, cFlow[0], cFlow[2]);
+
+  drawSolid(envMesh.seabed, I4, 1);
+  drawSolid(envMesh.props, I4, 0);
+  drawSolid(envMesh.kelp, I4, 4);
+  drawSolid(envMesh.buoy, mat4Trans(0, buoyBobY, 0), 0);
+  if (showHoops) {
+    drawSolid(envMesh.hoopAnchors, I4, 0);
+    drawSolid(envMesh.hoops, I4, 0);
+  }
+
+  if (!hideRovBody) {
+    drawSolid(squidMesh.hull, mRov, 7);
+    drawSolid(squidMesh.lens, mRov, lightLevel > 0.01 ? 2 : 0);
+    for (let i = 0; i < 4; i++) {
+      const tp = tPosFRD[i];
+      const mProp = mat4Mul(mRov, mat4Mul(mat4Trans(tp[0], tp[1], tp[2]), mat4RotX(propAngles[i])));
+      drawSolid(squidMesh.prop, mProp, 7);
+    }
+  }
+  drawUploadedTether3D(tethVertCount);
+
+  // ---- Pass 2: Dynamic Debug Lines (Main Sim Only), Lake Silt & Thruster Bubbles ----
+  gl.useProgram(lineProg);
+  gl.uniformMatrix4fv(LU.uProj, false, proj);
+  gl.uniformMatrix4fv(LU.uView, false, view);
+  gl.uniform3fv(LU.uCamPos, camPos);
+  gl.uniform3fv(LU.uFogCol, fogCol);
+  gl.uniform1f(LU.uFogDensity, fogDensity);
+  gl.uniform3fv(LU.uSpotPos, spotPos);
+  gl.uniform3fv(LU.uSpotDir, spotDir);
+  gl.uniform1f(LU.uLightLevel, lightLevel);
+
+  if (includeDebugLines && lineVerts && lineVerts.length > 0) {
+    drawDyn(lineVerts, gl.LINES, false);
+  }
+  drawUploadedParticles(ptVertCount);
+
+  // ---- Pass 3: Translucent Meshes (Snell's Surface, God-Rays, Acrylic Dome, Headlight Cone, Plumes) ----
+  gl.depthMask(false);
+  gl.useProgram(solidProg);
+  drawSolid(envMesh.surface, I4, 3);
+  if (preset.sunStrength > 0.35) {
+    drawSolid(envMesh.godrays, I4, 6);
+  }
+  if (!hideRovBody) {
+    drawSolid(squidMesh.glass, mRov, 5);
+    if (lightLevel > 0.01) {
+      drawSolid(squidMesh.beam, mRov, 6);
+    }
+    for (let i = 0; i < 4; i++) {
+      const f = state.thrusters_N[i] || 0;
+      if (Math.abs(f) < 2.5) continue;
+      const tp = tPosFRD[i];
+      const len = Math.min(0.95, Math.abs(f) / 145.0);
+      const sx = f > 0 ? len : -len;
+      const mS = new Float32Array([sx,0,0,0, 0,1,0,0, 0,0,1,0, tp[0] + (f>0?-0.062:0.062), tp[1], tp[2], 1]);
+      drawSolid(squidMesh.plume, mat4Mul(mRov, mS), 2);
+    }
+  }
+  gl.depthMask(true);
+}
+
+function pollUvcPbo(forceWait) {
+  if (!uvcGL.ok) return;
+  const idx = uvcGL.readIdx;
+  const sync = uvcGL.syncs[idx];
+  if (!sync) return;
+
+  if (forceWait) {
+    gl.clientWaitSync(sync, gl.SYNC_FLUSH_COMMANDS_BIT, 0);
+    gl.finish();
+  }
+  const status = gl.getSyncParameter(sync, gl.SYNC_STATUS);
+  if (!forceWait && status !== gl.SIGNALED) return;
+
+  gl.deleteSync(sync);
+  uvcGL.syncs[idx] = null;
+  uvcGL.readIdx = (idx + 1) % uvcGL.pbos.length;
+
+  if (uvcUploadBusy) return;
+  uvcUploadBusy = true;
+  gl.bindBuffer(gl.PIXEL_PACK_BUFFER, uvcGL.pbos[idx]);
+  gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, uvcImgData.data);
+  gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+
+  uvcCtx.putImageData(uvcImgData, 0, 0);
+  uvcCanvas.toBlob(blob => {
+    if (!blob) { uvcUploadBusy = false; return; }
+    fetch("/uvc_frame", {
+      method: "POST",
+      headers: {
+        "Content-Type": "image/jpeg",
+        "X-UVC-Client": UVC_CLIENT_ID,
+        "X-UVC-Visible": document.hidden ? "0" : "1",
+      },
+      body: blob,
+    })
+      .catch(() => {})
+      .finally(() => { uvcUploadBusy = false; });
+  }, "image/jpeg", 0.93);
+}
+
+function captureUvcFpvPass(
+  nowMs, fpvEye, fpvTgt, fpvUp, timeSec, fogCol, fogDensity, preset,
+  spotPos, spotDir, cFlow, buoyBobY, mRov, tethVertCount, ptVertCount, syncFlush
+) {
+  if (!uvcGL.ok) return;
+  pollUvcPbo(false);
+
+  if ((nowMs - uvcLastCapMs) < UVC_INTERVAL_MS) return;
+  const wIdx = uvcGL.writeIdx;
+  if (uvcGL.syncs[wIdx] !== null) return;
+  uvcLastCapMs = nowMs;
+
+  // 1. Render dedicated ALWAYS-FPV Nose Dome view into 1920x1080 MSAA FBO
+  gl.bindFramebuffer(gl.FRAMEBUFFER, uvcGL.useMsaa ? uvcGL.msaaFbo : uvcGL.resolveFbo);
+  renderScenePass(
+    UVC_W, UVC_H, fpvEye, fpvTgt, fpvUp, 1.15, true, false,
+    timeSec, fogCol, fogDensity, preset, spotPos, spotDir, cFlow, buoyBobY, mRov,
+    tethVertCount, ptVertCount, null
+  );
+
+  // 2. Resolve MSAA -> uvcResolveTex
+  if (uvcGL.useMsaa) {
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, uvcGL.msaaFbo);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, uvcGL.resolveFbo);
+    gl.blitFramebuffer(0, 0, UVC_W, UVC_H, 0, 0, UVC_W, UVC_H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+  }
+
+  // 3. Top-down Y-flip + acrylic dome vignette/scatter -> uvcFlipFbo
+  gl.bindFramebuffer(gl.FRAMEBUFFER, uvcGL.flipFbo);
+  gl.viewport(0, 0, UVC_W, UVC_H);
+  gl.disable(gl.DEPTH_TEST);
+  gl.disable(gl.BLEND);
+  gl.useProgram(uvcFlipProg);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, uvcGL.resolveTex);
+  gl.uniform1i(UFU.uTex, 0);
+  gl.uniform1f(UFU.uLightLevel, lightLevel);
+  gl.uniform1f(UFU.uTurbidity, preset.turbidity);
+  gl.bindVertexArray(uvcEmptyVao);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindTexture(gl.TEXTURE_2D, null);
+  gl.bindVertexArray(null);
+
+  // 4. Async GPU->CPU DMA into PIXEL_PACK_BUFFER (zero main-thread GPU stall!)
+  gl.bindBuffer(gl.PIXEL_PACK_BUFFER, uvcGL.pbos[wIdx]);
+  gl.readPixels(0, 0, UVC_W, UVC_H, gl.RGBA, gl.UNSIGNED_BYTE, 0);
+  gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+  uvcGL.syncs[wIdx] = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  uvcGL.writeIdx = (wIdx + 1) % uvcGL.pbos.length;
+  gl.flush();
+
+  // Restore default framebuffer cleanly
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+
+  if (syncFlush) {
+    pollUvcPbo(true);
+  }
+}
+
+function renderFrameCore(nowMs, skipMainView) {
+  const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastFrameMs) / 1000.0));
   lastFrameMs = nowMs;
   const timeSec = nowMs * 0.001;
 
@@ -2186,148 +2558,30 @@ function render(nowMs) {
   ];
   const fogDensity = preset.fogBase + preset.fogDepth * dFrac;
 
-  gl.clearColor(fogCol[0], fogCol[1], fogCol[2], 1.0);
-  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  gl.enable(gl.DEPTH_TEST);
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-
   const R = quatToRotMat(state.quat);
   const rovPosGL = nedToGL(state.pos_ned);
   const fwdGL = nedToGL(mulR3(R, [1, 0, 0]));
   const upBodyGL = nedToGL(mulR3(R, [0, 0, -1]));
-
-  // Camera placement
-  let camPos, camTgt, camUp = [0, 1, 0];
-  if (camMode === "fpv") {
-    camPos = add3(rovPosGL, nedToGL(mulR3(R, FPV_EYE_FRD)));
-    camTgt = add3(camPos, fwdGL);
-    camUp = upBodyGL;
-    camPosSmooth = camPos; camTgtSmooth = camTgt;
-  } else if (camMode === "chase") {
-    const desiredPos = add3(rovPosGL, nedToGL(mulR3(R, [-2.25, 0.22, -0.68])));
-    const desiredTgt = add3(rovPosGL, nedToGL(mulR3(R, [0.95, 0, 0])));
-    const k = Math.min(1.0, dt * 6.5);
-    camPosSmooth = [0,1,2].map(i => camPosSmooth[i] + k*(desiredPos[i] - camPosSmooth[i]));
-    camTgtSmooth = [0,1,2].map(i => camTgtSmooth[i] + k*(desiredTgt[i] - camTgtSmooth[i]));
-    camPos = camPosSmooth; camTgt = camTgtSmooth;
-  } else if (camMode === "side") {
-    const desiredPos = [rovPosGL[0] + 4.4, rovPosGL[1] + 0.5, rovPosGL[2]];
-    const k = Math.min(1.0, dt * 8.0);
-    camPosSmooth = [0,1,2].map(i => camPosSmooth[i] + k*(desiredPos[i] - camPosSmooth[i]));
-    camTgtSmooth = [0,1,2].map(i => camTgtSmooth[i] + k*(rovPosGL[i] - camTgtSmooth[i]));
-    camPos = camPosSmooth; camTgt = camTgtSmooth;
-  } else {
-    camPos = [
-      rovPosGL[0] + orbitDist * Math.cos(orbitPitch) * Math.sin(orbitYaw),
-      rovPosGL[1] + orbitDist * Math.sin(orbitPitch),
-      rovPosGL[2] + orbitDist * Math.cos(orbitPitch) * Math.cos(orbitYaw),
-    ];
-    camTgt = rovPosGL;
-    camPosSmooth = camPos; camTgtSmooth = camTgt;
-  }
-
-  const aspect = glCanvas.width / Math.max(glCanvas.height, 1);
-  const proj = mat4Persp(camMode === "fpv" ? 1.15 : 0.88, aspect, 0.06, 135.0);
-  const view = mat4LookAt(camPos, camTgt, camUp);
+  const fpvEye = add3(rovPosGL, nedToGL(mulR3(R, FPV_EYE_FRD)));
+  const fpvTgt = add3(fpvEye, fwdGL);
+  const fpvUp = upBodyGL;
 
   const spotPos = add3(rovPosGL, nedToGL(mulR3(R, LUMEN_FRD)));
   const spotDir = norm3(fwdGL);
   const cFlow = nedToGL(state.current_ned || [0,0,0]);
   const buoyBobY = 0.06 * Math.sin(timeSec * 2.15);
-
-  // ---- Pass 1: Opaque World, Kelp, Real Squid V8.8 CAD Hull & Smooth Tether ----
-  gl.useProgram(solidProg);
-  gl.uniformMatrix4fv(SU.uProj, false, proj);
-  gl.uniformMatrix4fv(SU.uView, false, view);
-  gl.uniform3fv(SU.uCamPos, camPos);
-  gl.uniform3fv(SU.uFogCol, fogCol);
-  gl.uniform1f(SU.uFogDensity, fogDensity);
-  gl.uniform1f(SU.uTime, timeSec);
-  gl.uniform3fv(SU.uSpotPos, spotPos);
-  gl.uniform3fv(SU.uSpotDir, spotDir);
-  gl.uniform1f(SU.uLightLevel, lightLevel);
-  gl.uniform1f(SU.uTurbidity, preset.turbidity);
-  gl.uniform1f(SU.uSunStrength, preset.sunStrength);
-  gl.uniform2f(SU.uCurrentXZ, cFlow[0], cFlow[2]);
-
-  const I4 = mat4Identity();
-  drawSolid(envMesh.seabed, I4, 1);
-  drawSolid(envMesh.props, I4, 0);
-  drawSolid(envMesh.kelp, I4, 4);
-  drawSolid(envMesh.buoy, mat4Trans(0, buoyBobY, 0), 0);
-  if (showHoops) {
-    drawSolid(envMesh.hoopAnchors, I4, 0);
-    drawSolid(envMesh.hoops, I4, 0);
-  }
-
   const mRov = rovModelMatrix(state.pos_ned, state.quat);
-  if (camMode !== "fpv") {
-    drawSolid(squidMesh.hull, mRov, 7);
-    if (lightLevel > 0.01) {
-      drawSolid(squidMesh.lens, mRov, 2);
-    } else {
-      drawSolid(squidMesh.lens, mRov, 0);
-    }
-    for (let i = 0; i < 4; i++) {
-      const tp = tPosFRD[i];
-      const mProp = mat4Mul(mRov, mat4Mul(mat4Trans(tp[0], tp[1], tp[2]), mat4RotX(propAngles[i])));
-      drawSolid(squidMesh.prop, mProp, 7);
-    }
-  }
 
-  // Smooth Catmull-Rom + Bishop-Frame 8-sided Fathom Tether Tube!
+  // Upload smooth Catmull-Rom Fathom Tether ONCE per frame (shared by Orbit + Nose FPV!)
+  let tethVertCount = 0;
   if (state.tether_enabled && state.tether_nodes && state.tether_nodes.length > 1) {
     const attachFRD = (attachMode === "axial") ? TAIL_ATTACH_FRD : DORSAL_ATTACH_FRD;
     const rovAttachGL = add3(rovPosGL, nedToGL(mulR3(R, attachFRD)));
     const anchorGL = [0, buoyBobY - 0.32, 0];
-    drawSmoothTether3D(state.tether_nodes, state.tether_tension_N || 0, anchorGL, rovAttachGL);
+    tethVertCount = uploadSmoothTether3D(state.tether_nodes, state.tether_tension_N || 0, anchorGL, rovAttachGL);
   }
 
-  // ---- Pass 2: Dynamic Lines, Lake Silt Particles & Thruster Bubbles ----
-  gl.useProgram(lineProg);
-  gl.uniformMatrix4fv(LU.uProj, false, proj);
-  gl.uniformMatrix4fv(LU.uView, false, view);
-  gl.uniform3fv(LU.uCamPos, camPos);
-  gl.uniform3fv(LU.uFogCol, fogCol);
-  gl.uniform1f(LU.uFogDensity, fogDensity);
-  gl.uniform3fv(LU.uSpotPos, spotPos);
-  gl.uniform3fv(LU.uSpotDir, spotDir);
-  gl.uniform1f(LU.uLightLevel, lightLevel);
-
-  const lineVerts = [];
-  const pushLine = (a, b, col) => {
-    lineVerts.push(a[0],a[1],a[2],col[0],col[1],col[2],col[3], b[0],b[1],b[2],col[0],col[1],col[2],col[3]);
-  };
-
-  if (showVectors) {
-    for (let i = 1; i < trail.length; i++) {
-      const al = (i / trail.length) * 0.65;
-      pushLine(nedToGL(trail[i-1]), nedToGL(trail[i]), [0.95, 0.42, 0.11, al]);
-    }
-    const vGL = nedToGL(state.vel_ned || [0,0,0]);
-    if (Math.hypot(...vGL) > 0.08) {
-      pushLine(rovPosGL, add3(rovPosGL, vGL.map(c => c * 0.55)), [0.30, 0.85, 0.45, 0.92]);
-    }
-    const cur = state.current_ned || [0,0,0];
-    if (Math.hypot(...cur) > 0.05) {
-      const cGL = nedToGL(cur);
-      const base = [rovPosGL[0], rovPosGL[1] + 0.50, rovPosGL[2]];
-      pushLine(base, add3(base, cGL.map(c => c * 1.4)), [0.95, 0.68, 0.18, 0.92]);
-    }
-  }
-  if (state.mode === "DEPTH_CRUISE" || state.mode === "TRACK_HOLD") {
-    const ry = -state.target_depth;
-    const nSeg = 28, rad = 0.82;
-    for (let i = 0; i < nSeg; i++) {
-      const a0 = 2*Math.PI*i/nSeg, a1 = 2*Math.PI*(i+1)/nSeg;
-      pushLine([rovPosGL[0]+rad*Math.cos(a0), ry, rovPosGL[2]+rad*Math.sin(a0)],
-               [rovPosGL[0]+rad*Math.cos(a1), ry, rovPosGL[2]+rad*Math.sin(a1)], [0.30, 0.80, 0.45, 0.55]);
-    }
-  }
-  drawDyn(lineVerts, gl.LINES, false);
-
-  // Suspended Freshwater Lake Silt / Detritus + Thruster Wash Bubbles
+  // Update suspended lake silt (wrapped around ROV) + thruster bubbles ONCE per frame
   const ptVerts = [];
   for (let i = 0; i < SILT_N; i++) {
     const p = siltPts[i];
@@ -2336,16 +2590,14 @@ function render(nowMs) {
     p[2] += (cFlow[2] * 0.75 - p[3] * 0.6) * dt;
     for (let k = 0; k < 3; k++) {
       const sp = (k === 1) ? 14 : 18;
-      while (p[k] - camPos[k] > sp * 0.5) p[k] -= sp;
-      while (p[k] - camPos[k] < -sp * 0.5) p[k] += sp;
+      while (p[k] - rovPosGL[k] > sp * 0.5) p[k] -= sp;
+      while (p[k] - rovPosGL[k] < -sp * 0.5) p[k] += sp;
     }
     const bedY = lakebedHeightGL(p[0], p[2]);
     if (p[1] < -0.15 && p[1] > bedY + 0.08) {
-      // Slightly greener/ochre silt tint in realistic lake water
       ptVerts.push(p[0], p[1], p[2], 0.62, 0.68, 0.54, preset.siltAlpha * p[4]);
     }
   }
-
   for (let i = 0; i < 4; i++) {
     const f = state.thrusters_N[i] || 0;
     const sig = state.cav_sigma[i] || 9.9;
@@ -2369,49 +2621,100 @@ function render(nowMs) {
     if (b.cav) ptVerts.push(b.p[0], b.p[1], b.p[2], 1.0, 1.0, 1.0, a);
     else ptVerts.push(b.p[0], b.p[1], b.p[2], 0.74, 0.90, 0.88, a * 0.68);
   }
-  drawDyn(ptVerts, gl.POINTS, true);
+  const ptVertCount = uploadParticles(ptVerts);
 
-  // ---- Pass 3: Translucent Meshes (Snell's Surface, God-Rays, Acrylic Dome, Headlight Cone, Plumes) ----
-  gl.depthMask(false);
-  gl.useProgram(solidProg);
-  drawSolid(envMesh.surface, I4, 3);
-  if (preset.sunStrength > 0.35) {
-    drawSolid(envMesh.godrays, I4, 6);
-  }
-  if (camMode !== "fpv") {
-    drawSolid(squidMesh.glass, mRov, 5);
-    if (lightLevel > 0.01) {
-      drawSolid(squidMesh.beam, mRov, 6);
+  // ---- Main Sim Viewport (Default: Orbit; user can freely orbit/chase/side/fpv) ----
+  if (!skipMainView) {
+    let camPos, camTgt, camUp = [0, 1, 0];
+    if (camMode === "fpv") {
+      camPos = fpvEye; camTgt = fpvTgt; camUp = fpvUp;
+      camPosSmooth = camPos; camTgtSmooth = camTgt;
+    } else if (camMode === "chase") {
+      const desiredPos = add3(rovPosGL, nedToGL(mulR3(R, [-2.25, 0.22, -0.68])));
+      const desiredTgt = add3(rovPosGL, nedToGL(mulR3(R, [0.95, 0, 0])));
+      const k = Math.min(1.0, dt * 6.5);
+      camPosSmooth = [0,1,2].map(i => camPosSmooth[i] + k*(desiredPos[i] - camPosSmooth[i]));
+      camTgtSmooth = [0,1,2].map(i => camTgtSmooth[i] + k*(desiredTgt[i] - camTgtSmooth[i]));
+      camPos = camPosSmooth; camTgt = camTgtSmooth;
+    } else if (camMode === "side") {
+      const desiredPos = [rovPosGL[0] + 4.4, rovPosGL[1] + 0.5, rovPosGL[2]];
+      const k = Math.min(1.0, dt * 8.0);
+      camPosSmooth = [0,1,2].map(i => camPosSmooth[i] + k*(desiredPos[i] - camPosSmooth[i]));
+      camTgtSmooth = [0,1,2].map(i => camTgtSmooth[i] + k*(rovPosGL[i] - camTgtSmooth[i]));
+      camPos = camPosSmooth; camTgt = camTgtSmooth;
+    } else {
+      camPos = [
+        rovPosGL[0] + orbitDist * Math.cos(orbitPitch) * Math.sin(orbitYaw),
+        rovPosGL[1] + orbitDist * Math.sin(orbitPitch),
+        rovPosGL[2] + orbitDist * Math.cos(orbitPitch) * Math.cos(orbitYaw),
+      ];
+      camTgt = rovPosGL;
+      camPosSmooth = camPos; camTgtSmooth = camTgt;
     }
-    for (let i = 0; i < 4; i++) {
-      const f = state.thrusters_N[i] || 0;
-      if (Math.abs(f) < 2.5) continue;
-      const tp = tPosFRD[i];
-      const len = Math.min(0.95, Math.abs(f) / 145.0);
-      const sx = f > 0 ? len : -len;
-      const mS = new Float32Array([sx,0,0,0, 0,1,0,0, 0,0,1,0, tp[0] + (f>0?-0.062:0.062), tp[1], tp[2], 1]);
-      drawSolid(squidMesh.plume, mat4Mul(mRov, mS), 2);
+
+    const lineVerts = [];
+    const pushLine = (a, b, col) => {
+      lineVerts.push(a[0],a[1],a[2],col[0],col[1],col[2],col[3], b[0],b[1],b[2],col[0],col[1],col[2],col[3]);
+    };
+    if (showVectors) {
+      for (let i = 1; i < trail.length; i++) {
+        const al = (i / trail.length) * 0.65;
+        pushLine(nedToGL(trail[i-1]), nedToGL(trail[i]), [0.95, 0.42, 0.11, al]);
+      }
+      const vGL = nedToGL(state.vel_ned || [0,0,0]);
+      if (Math.hypot(...vGL) > 0.08) {
+        pushLine(rovPosGL, add3(rovPosGL, vGL.map(c => c * 0.55)), [0.30, 0.85, 0.45, 0.92]);
+      }
+      const cur = state.current_ned || [0,0,0];
+      if (Math.hypot(...cur) > 0.05) {
+        const cGL = nedToGL(cur);
+        const base = [rovPosGL[0], rovPosGL[1] + 0.50, rovPosGL[2]];
+        pushLine(base, add3(base, cGL.map(c => c * 1.4)), [0.95, 0.68, 0.18, 0.92]);
+      }
     }
+    if (state.mode === "DEPTH_CRUISE" || state.mode === "TRACK_HOLD") {
+      const ry = -state.target_depth;
+      const nSeg = 28, rad = 0.82;
+      for (let i = 0; i < nSeg; i++) {
+        const a0 = 2*Math.PI*i/nSeg, a1 = 2*Math.PI*(i+1)/nSeg;
+        pushLine([rovPosGL[0]+rad*Math.cos(a0), ry, rovPosGL[2]+rad*Math.sin(a0)],
+                 [rovPosGL[0]+rad*Math.cos(a1), ry, rovPosGL[2]+rad*Math.sin(a1)], [0.30, 0.80, 0.45, 0.55]);
+      }
+    }
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    renderScenePass(
+      glCanvas.width, glCanvas.height, camPos, camTgt, camUp,
+      camMode === "fpv" ? 1.15 : 0.88, camMode === "fpv", true,
+      timeSec, fogCol, fogDensity, preset, spotPos, spotDir, cFlow, buoyBobY, mRov,
+      tethVertCount, ptVertCount, lineVerts
+    );
+    drawOverlayHUD();
   }
-  gl.depthMask(true);
 
-  drawOverlayHUD();
-
-  // Stream live 3D frame into BlueOS emulated USB UVC camera -> GStreamer x264enc H.264 / WebRTC!
-  if (state.blueos_active && uvcStreamEnabled && !uvcBusy && (nowMs - uvcLastPushMs) >= 75) {
-    uvcBusy = true;
-    uvcLastPushMs = nowMs;
-    uvcCtx.drawImage(glCanvas, 0, 0, uvcCanvas.width, uvcCanvas.height);
-    uvcCanvas.toBlob(blob => {
-      if (!blob) { uvcBusy = false; return; }
-      fetch("/uvc_frame", { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: blob })
-        .catch(() => {})
-        .finally(() => { uvcBusy = false; });
-    }, "image/jpeg", 0.72);
+  // ---- Dedicated 1080p30 ALWAYS-FPV Nose Camera Feed into BlueOS H.264/WebRTC ----
+  if (state.blueos_active && uvcStreamEnabled) {
+    captureUvcFpvPass(
+      nowMs, fpvEye, fpvTgt, fpvUp, timeSec, fogCol, fogDensity, preset,
+      spotPos, spotDir, cFlow, buoyBobY, mRov, tethVertCount, ptVertCount, skipMainView
+    );
   }
+}
 
+function render(nowMs) {
+  lastRafMs = nowMs;
+  renderFrameCore(nowMs, false);
   requestAnimationFrame(render);
 }
+
+// Keep live 3D Nose FPV streaming into BlueOS/Cockpit ONLY when sim tab is actually hidden
+// (never touches WebGL between rAF frames while visible, preventing default-framebuffer flicker!)
+setInterval(() => {
+  if (!document.hidden || !state.blueos_active || !uvcStreamEnabled || !uvcGL.ok) return;
+  const nowMs = performance.now();
+  if ((nowMs - lastRafMs) < 200) return;
+  renderFrameCore(nowMs, true);
+}, 120);
 
 requestAnimationFrame(render);
 </script>

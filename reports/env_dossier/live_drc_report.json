@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-07T18:00:43",
+    "date": "2026-12-13T00:48:41",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -30,7 +30,3548 @@
         "exclusion"
     ],
     "kicad_version": "10.0.8",
-    "schematic_parity": [],
+    "schematic_parity": [
+        {
+            "description": "C_1210_3225Metric doesn't match footprint given by symbol (Capacitor_SMD:C_1210_3225Metric)",
+            "items": [
+                {
+                    "description": "Footprint C1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 25.5
+                    },
+                    "uuid": "a8b1c515-762b-444f-906f-7e9afb6d8033"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 25.5
+                    },
+                    "uuid": "a8b1c515-762b-444f-906f-7e9afb6d8033"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_SENSE) doesn't match net given by schematic (/VBAT_SENSE)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_SENSE] of C1 on B.Cu",
+                    "pos": {
+                        "x": 26.475,
+                        "y": 25.5
+                    },
+                    "uuid": "d7919d7a-9b3a-4258-b476-d2b437ffcbe7"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (PGND_12S) doesn't match net given by schematic (/PGND_12S)",
+            "items": [
+                {
+                    "description": "Pad 2 [PGND_12S] of C1 on B.Cu",
+                    "pos": {
+                        "x": 23.525,
+                        "y": 25.5
+                    },
+                    "uuid": "13742556-ee9a-4adc-89cf-8bf16ffebcbe"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_1210_3225Metric doesn't match footprint given by symbol (Capacitor_SMD:C_1210_3225Metric)",
+            "items": [
+                {
+                    "description": "Footprint C2",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 15.8
+                    },
+                    "uuid": "f896c84f-f8e3-4b49-8302-5411de86de8f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C2",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 15.8
+                    },
+                    "uuid": "f896c84f-f8e3-4b49-8302-5411de86de8f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_CM) doesn't match net given by schematic (/VBAT_CM)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_CM] of C2 on B.Cu",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 17.275
+                    },
+                    "uuid": "135208a5-280e-4c98-a7f0-7ab96aaae9e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (PGND_CM) doesn't match net given by schematic (/PGND_CM)",
+            "items": [
+                {
+                    "description": "Pad 2 [PGND_CM] of C2 on B.Cu",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 14.325
+                    },
+                    "uuid": "75afe080-3a8f-4b8d-90d8-1b09757c84e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "CP_Radial_D8.0mm_P3.50mm doesn't match footprint given by symbol (Capacitor_THT:CP_Radial_D8.0mm_P3.50mm)",
+            "items": [
+                {
+                    "description": "Footprint C3",
+                    "pos": {
+                        "x": 25.9,
+                        "y": 33.1
+                    },
+                    "uuid": "b82e6c48-cb8e-4bf8-8a92-e4372928b8c5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C3",
+                    "pos": {
+                        "x": 25.9,
+                        "y": 33.1
+                    },
+                    "uuid": "b82e6c48-cb8e-4bf8-8a92-e4372928b8c5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_FILT) doesn't match net given by schematic (/VBAT_FILT)",
+            "items": [
+                {
+                    "description": "PTH pad 1 [VBAT_FILT] of C3",
+                    "pos": {
+                        "x": 25.9,
+                        "y": 33.1
+                    },
+                    "uuid": "807efe4a-1ef1-470a-ae78-f4573778af20"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (DAMP_MID) doesn't match net given by schematic (/DAMP_MID)",
+            "items": [
+                {
+                    "description": "PTH pad 2 [DAMP_MID] of C3",
+                    "pos": {
+                        "x": 29.4,
+                        "y": 33.1
+                    },
+                    "uuid": "67994a3b-38d5-4626-a0e0-0acf5ecc6f23"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_1210_3225Metric doesn't match footprint given by symbol (Capacitor_SMD:C_1210_3225Metric)",
+            "items": [
+                {
+                    "description": "Footprint C4",
+                    "pos": {
+                        "x": 31.2,
+                        "y": 21.8
+                    },
+                    "uuid": "ebf40975-9e4b-4ee7-adc8-731908b75fc3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C4",
+                    "pos": {
+                        "x": 31.2,
+                        "y": 21.8
+                    },
+                    "uuid": "ebf40975-9e4b-4ee7-adc8-731908b75fc3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_FILT) doesn't match net given by schematic (/VBAT_FILT)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_FILT] of C4 on B.Cu",
+                    "pos": {
+                        "x": 31.2,
+                        "y": 20.325
+                    },
+                    "uuid": "b8c57128-1100-4046-8860-3b11d76791cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (PGND_CM) doesn't match net given by schematic (/PGND_CM)",
+            "items": [
+                {
+                    "description": "Pad 2 [PGND_CM] of C4 on B.Cu",
+                    "pos": {
+                        "x": 31.2,
+                        "y": 23.275
+                    },
+                    "uuid": "17118418-2979-468a-95d8-b3dbb5d6f779"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_0603_1608Metric doesn't match footprint given by symbol (Capacitor_SMD:C_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint C5",
+                    "pos": {
+                        "x": 31.2,
+                        "y": 17.0
+                    },
+                    "uuid": "5bc72fd0-12c6-4a30-be47-f92dd4a86b53"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C5",
+                    "pos": {
+                        "x": 31.2,
+                        "y": 17.0
+                    },
+                    "uuid": "5bc72fd0-12c6-4a30-be47-f92dd4a86b53"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_FILT) doesn't match net given by schematic (/VBAT_FILT)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_FILT] of C5 on B.Cu",
+                    "pos": {
+                        "x": 31.2,
+                        "y": 17.775
+                    },
+                    "uuid": "26631581-eb7f-4afe-bd59-3f9da349ef5c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (PGND_CM) doesn't match net given by schematic (/PGND_CM)",
+            "items": [
+                {
+                    "description": "Pad 2 [PGND_CM] of C5 on B.Cu",
+                    "pos": {
+                        "x": 31.2,
+                        "y": 16.225
+                    },
+                    "uuid": "f92ea5b0-154a-4de3-a5da-27d34e62b139"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_1206_3216Metric doesn't match footprint given by symbol (Capacitor_SMD:C_1206_3216Metric)",
+            "items": [
+                {
+                    "description": "Footprint C6",
+                    "pos": {
+                        "x": 38.8,
+                        "y": 25.4
+                    },
+                    "uuid": "fa6e0840-ce6d-4744-aa92-0ce412163136"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C6",
+                    "pos": {
+                        "x": 38.8,
+                        "y": 25.4
+                    },
+                    "uuid": "fa6e0840-ce6d-4744-aa92-0ce412163136"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_FILT) doesn't match net given by schematic (/VBAT_FILT)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_FILT] of C6 on B.Cu",
+                    "pos": {
+                        "x": 38.8,
+                        "y": 26.875
+                    },
+                    "uuid": "60b318f2-7880-4413-90e4-e2a193b483bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_1206_3216Metric doesn't match footprint given by symbol (Capacitor_SMD:C_1206_3216Metric)",
+            "items": [
+                {
+                    "description": "Footprint C7",
+                    "pos": {
+                        "x": 38.8,
+                        "y": 20.5
+                    },
+                    "uuid": "9da388d6-11ff-42fe-9e12-c385f6194e34"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C7",
+                    "pos": {
+                        "x": 38.8,
+                        "y": 20.5
+                    },
+                    "uuid": "9da388d6-11ff-42fe-9e12-c385f6194e34"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (PGND_CM) doesn't match net given by schematic (/PGND_CM)",
+            "items": [
+                {
+                    "description": "Pad 1 [PGND_CM] of C7 on B.Cu",
+                    "pos": {
+                        "x": 38.8,
+                        "y": 21.975
+                    },
+                    "uuid": "5ac23854-e9e2-4ce6-8f68-0f09660a8db9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "CP_Radial_D8.0mm_P3.50mm doesn't match footprint given by symbol (Capacitor_THT:CP_Radial_D8.0mm_P3.50mm)",
+            "items": [
+                {
+                    "description": "Footprint C8",
+                    "pos": {
+                        "x": 61.9,
+                        "y": 23.6
+                    },
+                    "uuid": "bfb345d7-1b95-40ea-91cf-f8a278c41a1e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C8",
+                    "pos": {
+                        "x": 61.9,
+                        "y": 23.6
+                    },
+                    "uuid": "bfb345d7-1b95-40ea-91cf-f8a278c41a1e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "C_1206_3216Metric doesn't match footprint given by symbol (Capacitor_SMD:C_1206_3216Metric)",
+            "items": [
+                {
+                    "description": "Footprint C9",
+                    "pos": {
+                        "x": 52.2,
+                        "y": 24.5
+                    },
+                    "uuid": "61d3eb6c-a8e4-4fb6-86e1-c164a1b1e57e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C9",
+                    "pos": {
+                        "x": 52.2,
+                        "y": 24.5
+                    },
+                    "uuid": "61d3eb6c-a8e4-4fb6-86e1-c164a1b1e57e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "C_0603_1608Metric doesn't match footprint given by symbol (Capacitor_SMD:C_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint C10",
+                    "pos": {
+                        "x": 58.5,
+                        "y": 24.5
+                    },
+                    "uuid": "23c70e6a-4c26-4bd7-8e30-f8561dab767c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C10",
+                    "pos": {
+                        "x": 58.5,
+                        "y": 24.5
+                    },
+                    "uuid": "23c70e6a-4c26-4bd7-8e30-f8561dab767c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "C_1206_3216Metric doesn't match footprint given by symbol (Capacitor_SMD:C_1206_3216Metric)",
+            "items": [
+                {
+                    "description": "Footprint C12",
+                    "pos": {
+                        "x": 69.5,
+                        "y": 18.8
+                    },
+                    "uuid": "6980cf04-4dcb-4eb9-a8db-6fef80e87855"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C12",
+                    "pos": {
+                        "x": 69.5,
+                        "y": 18.8
+                    },
+                    "uuid": "6980cf04-4dcb-4eb9-a8db-6fef80e87855"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (V12_U2) doesn't match net given by schematic (/V12_U2)",
+            "items": [
+                {
+                    "description": "Pad 1 [V12_U2] of C12 on B.Cu",
+                    "pos": {
+                        "x": 69.5,
+                        "y": 20.275
+                    },
+                    "uuid": "38b824f4-e094-4056-8890-3611737691b7"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_1206_3216Metric doesn't match footprint given by symbol (Capacitor_SMD:C_1206_3216Metric)",
+            "items": [
+                {
+                    "description": "Footprint C13",
+                    "pos": {
+                        "x": 72.5,
+                        "y": 18.8
+                    },
+                    "uuid": "f29d918e-2a54-46de-82a8-2312ade1ca94"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C13",
+                    "pos": {
+                        "x": 72.5,
+                        "y": 18.8
+                    },
+                    "uuid": "f29d918e-2a54-46de-82a8-2312ade1ca94"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (V12_U2) doesn't match net given by schematic (/V12_U2)",
+            "items": [
+                {
+                    "description": "Pad 1 [V12_U2] of C13 on B.Cu",
+                    "pos": {
+                        "x": 72.5,
+                        "y": 20.275
+                    },
+                    "uuid": "85bc5288-01ba-444c-af9c-e0cc23ece5ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_0603_1608Metric doesn't match footprint given by symbol (Capacitor_SMD:C_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint C14",
+                    "pos": {
+                        "x": 69.5,
+                        "y": 12.8
+                    },
+                    "uuid": "ba1aa3e0-a55a-4fbf-bcd7-43c6cad08796"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C14",
+                    "pos": {
+                        "x": 69.5,
+                        "y": 12.8
+                    },
+                    "uuid": "ba1aa3e0-a55a-4fbf-bcd7-43c6cad08796"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (V12_U2) doesn't match net given by schematic (/V12_U2)",
+            "items": [
+                {
+                    "description": "Pad 1 [V12_U2] of C14 on B.Cu",
+                    "pos": {
+                        "x": 69.5,
+                        "y": 13.575
+                    },
+                    "uuid": "c4967a3e-af20-4ad5-ac6e-2d65eeb307e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "CP_Radial_D8.0mm_P3.50mm doesn't match footprint given by symbol (Capacitor_THT:CP_Radial_D8.0mm_P3.50mm)",
+            "items": [
+                {
+                    "description": "Footprint C15",
+                    "pos": {
+                        "x": 61.9,
+                        "y": 32.799999
+                    },
+                    "uuid": "129d27cd-d9f5-46dc-9e75-649a36271555"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C15",
+                    "pos": {
+                        "x": 61.9,
+                        "y": 32.799999
+                    },
+                    "uuid": "129d27cd-d9f5-46dc-9e75-649a36271555"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "C_1206_3216Metric doesn't match footprint given by symbol (Capacitor_SMD:C_1206_3216Metric)",
+            "items": [
+                {
+                    "description": "Footprint C16",
+                    "pos": {
+                        "x": 77.5,
+                        "y": 17.5
+                    },
+                    "uuid": "85067fec-864c-4bf1-8d3a-fd40e94cc5ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C16",
+                    "pos": {
+                        "x": 77.5,
+                        "y": 17.5
+                    },
+                    "uuid": "85067fec-864c-4bf1-8d3a-fd40e94cc5ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "C_1206_3216Metric doesn't match footprint given by symbol (Capacitor_SMD:C_1206_3216Metric)",
+            "items": [
+                {
+                    "description": "Footprint C17",
+                    "pos": {
+                        "x": 77.5,
+                        "y": 21.2
+                    },
+                    "uuid": "d08d0a20-2bab-4d7d-9e58-c26c5f2e2817"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C17",
+                    "pos": {
+                        "x": 77.5,
+                        "y": 21.2
+                    },
+                    "uuid": "d08d0a20-2bab-4d7d-9e58-c26c5f2e2817"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "C_0603_1608Metric doesn't match footprint given by symbol (Capacitor_SMD:C_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint C18",
+                    "pos": {
+                        "x": 81.8,
+                        "y": 15.8
+                    },
+                    "uuid": "5f375bca-aa68-4282-91bf-b4172026f99f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C18",
+                    "pos": {
+                        "x": 81.8,
+                        "y": 15.8
+                    },
+                    "uuid": "5f375bca-aa68-4282-91bf-b4172026f99f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "C_0603_1608Metric doesn't match footprint given by symbol (Capacitor_SMD:C_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint C19",
+                    "pos": {
+                        "x": 42.6,
+                        "y": 14.5
+                    },
+                    "uuid": "a7602f1f-d18c-4ecf-8352-bd3c7e97ba3a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C19",
+                    "pos": {
+                        "x": 42.6,
+                        "y": 14.5
+                    },
+                    "uuid": "a7602f1f-d18c-4ecf-8352-bd3c7e97ba3a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (SHUNT_P) doesn't match net given by schematic (/SHUNT_P)",
+            "items": [
+                {
+                    "description": "Pad 1 [SHUNT_P] of C19 on B.Cu",
+                    "pos": {
+                        "x": 42.6,
+                        "y": 13.725
+                    },
+                    "uuid": "09aa6d31-72d3-4441-a174-ea6911266364"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (SHUNT_N) doesn't match net given by schematic (/SHUNT_N)",
+            "items": [
+                {
+                    "description": "Pad 2 [SHUNT_N] of C19 on B.Cu",
+                    "pos": {
+                        "x": 42.6,
+                        "y": 15.275
+                    },
+                    "uuid": "7abf76f6-8c3d-4bdb-ab8f-6d24a7b6821b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_0603_1608Metric doesn't match footprint given by symbol (Capacitor_SMD:C_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint C20",
+                    "pos": {
+                        "x": 49.4,
+                        "y": 10.8
+                    },
+                    "uuid": "cd51774e-3fab-4a30-a26c-999ec2ce59e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C20",
+                    "pos": {
+                        "x": 49.4,
+                        "y": 10.8
+                    },
+                    "uuid": "cd51774e-3fab-4a30-a26c-999ec2ce59e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "C_0603_1608Metric doesn't match footprint given by symbol (Capacitor_SMD:C_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint C21",
+                    "pos": {
+                        "x": 48.2,
+                        "y": 25.8
+                    },
+                    "uuid": "36f21bf2-1ba0-4de7-afaa-3f29cff81133"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C21",
+                    "pos": {
+                        "x": 48.2,
+                        "y": 25.8
+                    },
+                    "uuid": "36f21bf2-1ba0-4de7-afaa-3f29cff81133"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "C_0603_1608Metric doesn't match footprint given by symbol (Capacitor_SMD:C_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint C22",
+                    "pos": {
+                        "x": 44.2,
+                        "y": 10.2
+                    },
+                    "uuid": "5b407f5a-0870-4ef4-9307-530f3a3eaa51"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C22",
+                    "pos": {
+                        "x": 44.2,
+                        "y": 10.2
+                    },
+                    "uuid": "5b407f5a-0870-4ef4-9307-530f3a3eaa51"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (LEAK_PROBE) doesn't match net given by schematic (/LEAK_PROBE)",
+            "items": [
+                {
+                    "description": "Pad 1 [LEAK_PROBE] of C22 on B.Cu",
+                    "pos": {
+                        "x": 44.975,
+                        "y": 10.2
+                    },
+                    "uuid": "f33a373a-db15-4736-b5bc-eea3c330fe5b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "C_0603_1608Metric doesn't match footprint given by symbol (Capacitor_SMD:C_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint C23",
+                    "pos": {
+                        "x": 35.3,
+                        "y": 16.6
+                    },
+                    "uuid": "6f38277c-4009-4f72-9c98-0ac3a13e7bf0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C23",
+                    "pos": {
+                        "x": 35.3,
+                        "y": 16.6
+                    },
+                    "uuid": "6f38277c-4009-4f72-9c98-0ac3a13e7bf0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (U1_CTRL) doesn't match net given by schematic (/U1_CTRL)",
+            "items": [
+                {
+                    "description": "Pad 1 [U1_CTRL] of C23 on B.Cu",
+                    "pos": {
+                        "x": 36.075,
+                        "y": 16.6
+                    },
+                    "uuid": "50917223-af76-485d-be3c-c941297810dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (PGND_CM) doesn't match net given by schematic (/PGND_CM)",
+            "items": [
+                {
+                    "description": "Pad 2 [PGND_CM] of C23 on B.Cu",
+                    "pos": {
+                        "x": 34.525,
+                        "y": 16.6
+                    },
+                    "uuid": "69058e54-fd34-4540-a116-7e4cb8b4cca0"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "D_SMB doesn't match footprint given by symbol (Diode_SMD:D_SMB)",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 19.2,
+                        "y": 27.3
+                    },
+                    "uuid": "c0b6c07d-5fb4-4c54-8501-1084367dde4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 19.2,
+                        "y": 27.3
+                    },
+                    "uuid": "c0b6c07d-5fb4-4c54-8501-1084367dde4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_SENSE) doesn't match net given by schematic (/VBAT_SENSE)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_SENSE] of D1 on F.Cu",
+                    "pos": {
+                        "x": 19.2,
+                        "y": 29.45
+                    },
+                    "uuid": "5708e3b6-3e8c-4b3f-9811-5845a7dfa387"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (PGND_12S) doesn't match net given by schematic (/PGND_12S)",
+            "items": [
+                {
+                    "description": "Pad 2 [PGND_12S] of D1 on F.Cu",
+                    "pos": {
+                        "x": 19.2,
+                        "y": 25.15
+                    },
+                    "uuid": "b03f9b9d-bd00-4b51-a27f-e4fda6dc5055"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Fuseholder_Blade_Mini_Keystone_3568 doesn't match footprint given by symbol (Fuse:Fuseholder_Blade_Mini_Keystone_3568)",
+            "items": [
+                {
+                    "description": "Footprint F1",
+                    "pos": {
+                        "x": 16.8,
+                        "y": 20.1
+                    },
+                    "uuid": "d2df43a1-39db-4f46-9939-cd2f113bcd8c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint F1",
+                    "pos": {
+                        "x": 16.8,
+                        "y": 20.1
+                    },
+                    "uuid": "d2df43a1-39db-4f46-9939-cd2f113bcd8c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_RAW) doesn't match net given by schematic (/VBAT_RAW)",
+            "items": [
+                {
+                    "description": "PTH pad 1 [VBAT_RAW] of F1",
+                    "pos": {
+                        "x": 16.8,
+                        "y": 20.1
+                    },
+                    "uuid": "d8a92805-b240-4afa-a0ac-3eca23f271a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (VBAT_RAW) doesn't match net given by schematic (/VBAT_RAW)",
+            "items": [
+                {
+                    "description": "PTH pad 1 [VBAT_RAW] of F1",
+                    "pos": {
+                        "x": 20.2,
+                        "y": 20.1
+                    },
+                    "uuid": "7d12a912-d8b5-48e4-9cd8-48a0ef7096f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (VBAT_FUSED) doesn't match net given by schematic (/VBAT_FUSED)",
+            "items": [
+                {
+                    "description": "PTH pad 2 [VBAT_FUSED] of F1",
+                    "pos": {
+                        "x": 16.8,
+                        "y": 10.18
+                    },
+                    "uuid": "424f8b54-31b9-436f-a2a8-98ea13bc6cfb"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (VBAT_FUSED) doesn't match net given by schematic (/VBAT_FUSED)",
+            "items": [
+                {
+                    "description": "PTH pad 2 [VBAT_FUSED] of F1",
+                    "pos": {
+                        "x": 20.2,
+                        "y": 10.18
+                    },
+                    "uuid": "0b28d0d6-25db-42b3-90dd-389df300c9a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "L_1206_3216Metric doesn't match footprint given by symbol (Inductor_SMD:L_1206_3216Metric)",
+            "items": [
+                {
+                    "description": "Footprint FB1",
+                    "pos": {
+                        "x": 78.8,
+                        "y": 12.5
+                    },
+                    "uuid": "3478849d-ae8f-414b-8e21-41c81644055b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint FB1",
+                    "pos": {
+                        "x": 78.8,
+                        "y": 12.5
+                    },
+                    "uuid": "3478849d-ae8f-414b-8e21-41c81644055b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (V5_RAW) doesn't match net given by schematic (/V5_RAW)",
+            "items": [
+                {
+                    "description": "Pad 1 [V5_RAW] of FB1 on B.Cu",
+                    "pos": {
+                        "x": 80.375,
+                        "y": 12.5
+                    },
+                    "uuid": "62198b52-b5ca-4a07-b322-130bf1035d6c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "AMASS_XT30PW-M_1x02_P2.50mm_Horizontal doesn't match footprint given by symbol (Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal)",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 28.2
+                    },
+                    "uuid": "caa96804-7adc-4937-96b3-2628c7a10ec6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 28.2
+                    },
+                    "uuid": "caa96804-7adc-4937-96b3-2628c7a10ec6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (PGND_12S) doesn't match net given by schematic (/PGND_12S)",
+            "items": [
+                {
+                    "description": "PTH pad 1 [PGND_12S] of J1",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 28.2
+                    },
+                    "uuid": "dff46f48-df17-484f-a0df-ac8248fb76df"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (VBAT_RAW) doesn't match net given by schematic (/VBAT_RAW)",
+            "items": [
+                {
+                    "description": "PTH pad 2 [VBAT_RAW] of J1",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 33.2
+                    },
+                    "uuid": "aef46bc8-a997-488c-b634-3e3bf42b9874"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Molex_Micro-Fit_3.0_43045-1200_2x06_P3.00mm_Horizontal doesn't match footprint given by symbol (Connector_Molex:Molex_Micro-Fit_3.0_43045-1200_2x06_P3.00mm_Horizontal)",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 9.8,
+                        "y": 19.3
+                    },
+                    "uuid": "b788f9ab-66d2-4bec-8a84-94dd55492b35"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 9.8,
+                        "y": 19.3
+                    },
+                    "uuid": "b788f9ab-66d2-4bec-8a84-94dd55492b35"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (DSHOT_M3) doesn't match net given by schematic (/DSHOT_M3)",
+            "items": [
+                {
+                    "description": "PTH pad 1 [DSHOT_M3] of J2",
+                    "pos": {
+                        "x": 9.8,
+                        "y": 19.3
+                    },
+                    "uuid": "9609cf4c-718e-43db-9695-2176a4d9de7a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (DSHOT_M2) doesn't match net given by schematic (/DSHOT_M2)",
+            "items": [
+                {
+                    "description": "PTH pad 2 [DSHOT_M2] of J2",
+                    "pos": {
+                        "x": 9.8,
+                        "y": 16.3
+                    },
+                    "uuid": "8813096e-4b0b-4a60-b27f-52da55275d1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (DSHOT_M1) doesn't match net given by schematic (/DSHOT_M1)",
+            "items": [
+                {
+                    "description": "PTH pad 3 [DSHOT_M1] of J2",
+                    "pos": {
+                        "x": 9.8,
+                        "y": 13.3
+                    },
+                    "uuid": "8c0129a7-ef40-41de-9b6f-4e5d0ac8511a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (TETHER_N) doesn't match net given by schematic (/TETHER_N)",
+            "items": [
+                {
+                    "description": "PTH pad 5 [TETHER_N] of J2",
+                    "pos": {
+                        "x": 9.8,
+                        "y": 7.3
+                    },
+                    "uuid": "8b455376-c7ce-41b1-b62b-20aaa70b11c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (TETHER_P) doesn't match net given by schematic (/TETHER_P)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [TETHER_P] of J2",
+                    "pos": {
+                        "x": 9.8,
+                        "y": 4.3
+                    },
+                    "uuid": "c8bf8bdc-ab1d-43ae-aea1-fece4caa5dd1"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (DSHOT_M4) doesn't match net given by schematic (/DSHOT_M4)",
+            "items": [
+                {
+                    "description": "PTH pad 7 [DSHOT_M4] of J2",
+                    "pos": {
+                        "x": 12.8,
+                        "y": 19.3
+                    },
+                    "uuid": "a97c1860-67be-4c99-a9ac-a83b23468c15"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (ESC_TELEM) doesn't match net given by schematic (/ESC_TELEM)",
+            "items": [
+                {
+                    "description": "PTH pad 8 [ESC_TELEM] of J2",
+                    "pos": {
+                        "x": 12.8,
+                        "y": 16.3
+                    },
+                    "uuid": "f2906071-d4db-467a-8c9c-69c8154c62d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (LUMEN_PWM) doesn't match net given by schematic (/LUMEN_PWM)",
+            "items": [
+                {
+                    "description": "PTH pad 12 [LUMEN_PWM] of J2",
+                    "pos": {
+                        "x": 12.8,
+                        "y": 4.3
+                    },
+                    "uuid": "509e543b-bc03-417c-a617-4a22bddbfca9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal doesn't match footprint given by symbol (Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal)",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 86.4,
+                        "y": 29.8
+                    },
+                    "uuid": "8964032e-b02f-4cf2-87f9-36540998e310"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 86.4,
+                        "y": 29.8
+                    },
+                    "uuid": "8964032e-b02f-4cf2-87f9-36540998e310"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(J3-Pin_1-Pad1))",
+            "items": [
+                {
+                    "description": "Pad 1 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 84.4,
+                        "y": 33.3
+                    },
+                    "uuid": "21776d19-bef4-44ac-916b-6d2da807889d"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (DSHOT_M1) doesn't match net given by schematic (/DSHOT_M1)",
+            "items": [
+                {
+                    "description": "Pad 3 [DSHOT_M1] of J3 on F.Cu",
+                    "pos": {
+                        "x": 84.4,
+                        "y": 31.3
+                    },
+                    "uuid": "900f005a-7fe8-479c-9e61-09faf9bdf45f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (DSHOT_M2) doesn't match net given by schematic (/DSHOT_M2)",
+            "items": [
+                {
+                    "description": "Pad 4 [DSHOT_M2] of J3 on F.Cu",
+                    "pos": {
+                        "x": 84.4,
+                        "y": 30.3
+                    },
+                    "uuid": "f7b976a2-ab03-4466-b45b-99c2ea1e0f76"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (DSHOT_M3) doesn't match net given by schematic (/DSHOT_M3)",
+            "items": [
+                {
+                    "description": "Pad 5 [DSHOT_M3] of J3 on F.Cu",
+                    "pos": {
+                        "x": 84.4,
+                        "y": 29.3
+                    },
+                    "uuid": "89892756-cdec-49ef-9fe5-54d72b929719"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (DSHOT_M4) doesn't match net given by schematic (/DSHOT_M4)",
+            "items": [
+                {
+                    "description": "Pad 6 [DSHOT_M4] of J3 on F.Cu",
+                    "pos": {
+                        "x": 84.4,
+                        "y": 28.3
+                    },
+                    "uuid": "fe97403d-9eeb-41fc-8df0-0ebcac194ff9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (ESC_TELEM) doesn't match net given by schematic (/ESC_TELEM)",
+            "items": [
+                {
+                    "description": "Pad 7 [ESC_TELEM] of J3 on F.Cu",
+                    "pos": {
+                        "x": 84.4,
+                        "y": 27.3
+                    },
+                    "uuid": "195e389a-7635-490f-bb01-04a13002735e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (LUMEN_PWM) doesn't match net given by schematic (/LUMEN_PWM)",
+            "items": [
+                {
+                    "description": "Pad 8 [LUMEN_PWM] of J3 on F.Cu",
+                    "pos": {
+                        "x": 84.4,
+                        "y": 26.3
+                    },
+                    "uuid": "59ab85d5-cf7c-4d2a-97a3-de0c6846c40c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal doesn't match footprint given by symbol (Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal)",
+            "items": [
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 55.7,
+                        "y": 6.9
+                    },
+                    "uuid": "4698148a-a4eb-4a16-a74a-f94caee42974"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 55.7,
+                        "y": 6.9
+                    },
+                    "uuid": "4698148a-a4eb-4a16-a74a-f94caee42974"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical doesn't match footprint given by symbol (Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical)",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 85.8,
+                        "y": 11.2
+                    },
+                    "uuid": "4e6695e3-81d2-4873-b934-18889b65966c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 85.8,
+                        "y": 11.2
+                    },
+                    "uuid": "4e6695e3-81d2-4873-b934-18889b65966c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (TETHER_P) doesn't match net given by schematic (/TETHER_P)",
+            "items": [
+                {
+                    "description": "PTH pad 3 [TETHER_P] of J5",
+                    "pos": {
+                        "x": 85.8,
+                        "y": 6.2
+                    },
+                    "uuid": "fda4e37d-00b7-4171-9f1d-6a83b2ed9b99"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (TETHER_N) doesn't match net given by schematic (/TETHER_N)",
+            "items": [
+                {
+                    "description": "PTH pad 4 [TETHER_N] of J5",
+                    "pos": {
+                        "x": 85.8,
+                        "y": 3.7
+                    },
+                    "uuid": "4ba607f1-8ff4-4e2e-aa47-c093accba949"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "PinHeader_2x03_P2.54mm_Vertical doesn't match footprint given by symbol (Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical)",
+            "items": [
+                {
+                    "description": "Footprint J6",
+                    "pos": {
+                        "x": 85.1,
+                        "y": 16.399999
+                    },
+                    "uuid": "4418658a-944d-49e7-b1c9-faa8bea94757"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J6",
+                    "pos": {
+                        "x": 85.1,
+                        "y": 16.399999
+                    },
+                    "uuid": "4418658a-944d-49e7-b1c9-faa8bea94757"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical doesn't match footprint given by symbol (Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical)",
+            "items": [
+                {
+                    "description": "Footprint J7",
+                    "pos": {
+                        "x": 62.6,
+                        "y": 6.4
+                    },
+                    "uuid": "784749cb-fba2-4133-a6c4-c77f6f2d6387"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J7",
+                    "pos": {
+                        "x": 62.6,
+                        "y": 6.4
+                    },
+                    "uuid": "784749cb-fba2-4133-a6c4-c77f6f2d6387"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (LEAK_PROBE) doesn't match net given by schematic (/LEAK_PROBE)",
+            "items": [
+                {
+                    "description": "PTH pad 1 [LEAK_PROBE] of J7",
+                    "pos": {
+                        "x": 62.6,
+                        "y": 6.4
+                    },
+                    "uuid": "d0439d7c-cabe-44a7-83cf-a54018d6fe67"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal doesn't match footprint given by symbol (Connector_JST:JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal)",
+            "items": [
+                {
+                    "description": "Footprint J8",
+                    "pos": {
+                        "x": 46.4,
+                        "y": 6.9
+                    },
+                    "uuid": "1893358f-ec8e-427d-b6b9-9a01a34b21bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J8",
+                    "pos": {
+                        "x": 46.4,
+                        "y": 6.9
+                    },
+                    "uuid": "1893358f-ec8e-427d-b6b9-9a01a34b21bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (I2C_SCL) doesn't match net given by schematic (/I2C_SCL)",
+            "items": [
+                {
+                    "description": "Pad 2 [I2C_SCL] of J8 on F.Cu",
+                    "pos": {
+                        "x": 47.65,
+                        "y": 8.75
+                    },
+                    "uuid": "208d05a4-749c-4ea3-a9f5-d4f2a11ca5c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (I2C_SDA) doesn't match net given by schematic (/I2C_SDA)",
+            "items": [
+                {
+                    "description": "Pad 3 [I2C_SDA] of J8 on F.Cu",
+                    "pos": {
+                        "x": 46.4,
+                        "y": 8.75
+                    },
+                    "uuid": "df7c2e29-a696-433e-ad1a-dee223dc7952"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (LEAK_FLAG) doesn't match net given by schematic (/LEAK_FLAG)",
+            "items": [
+                {
+                    "description": "Pad 4 [LEAK_FLAG] of J8 on F.Cu",
+                    "pos": {
+                        "x": 45.15,
+                        "y": 8.75
+                    },
+                    "uuid": "4e728559-435e-4f52-9d72-426b4a5229ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal doesn't match footprint given by symbol (Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal)",
+            "items": [
+                {
+                    "description": "Footprint J9",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 27.3
+                    },
+                    "uuid": "a60444e4-e5d0-465f-bb94-f2c1eb30ded4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J9",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 27.3
+                    },
+                    "uuid": "a60444e4-e5d0-465f-bb94-f2c1eb30ded4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (REED_RESET) doesn't match net given by schematic (/REED_RESET)",
+            "items": [
+                {
+                    "description": "Pad 1 [REED_RESET] of J9 on F.Cu",
+                    "pos": {
+                        "x": 73.65,
+                        "y": 27.925
+                    },
+                    "uuid": "c63d5b87-05fc-4f24-8655-1285a56509e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "L_CommonMode_Wuerth_WE-SL2 doesn't match footprint given by symbol (Inductor_SMD:L_CommonMode_Wuerth_WE-SL2)",
+            "items": [
+                {
+                    "description": "Footprint L1",
+                    "pos": {
+                        "x": 27.2,
+                        "y": 22.3
+                    },
+                    "uuid": "04bd5017-4b84-40e2-a669-8f6062efab2e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint L1",
+                    "pos": {
+                        "x": 27.2,
+                        "y": 22.3
+                    },
+                    "uuid": "04bd5017-4b84-40e2-a669-8f6062efab2e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_SENSE) doesn't match net given by schematic (/VBAT_SENSE)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_SENSE] of L1 on F.Cu",
+                    "pos": {
+                        "x": 25.93,
+                        "y": 26.05
+                    },
+                    "uuid": "733194de-4f4e-4ed1-ad57-e3025efb92ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (PGND_12S) doesn't match net given by schematic (/PGND_12S)",
+            "items": [
+                {
+                    "description": "Pad 2 [PGND_12S] of L1 on F.Cu",
+                    "pos": {
+                        "x": 28.47,
+                        "y": 26.05
+                    },
+                    "uuid": "dc00af34-aec8-4ed9-8d03-0f3f8d3c0581"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (PGND_CM) doesn't match net given by schematic (/PGND_CM)",
+            "items": [
+                {
+                    "description": "Pad 3 [PGND_CM] of L1 on F.Cu",
+                    "pos": {
+                        "x": 28.47,
+                        "y": 18.55
+                    },
+                    "uuid": "04d0051f-8768-4531-a7bc-5a681ec20349"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (VBAT_CM) doesn't match net given by schematic (/VBAT_CM)",
+            "items": [
+                {
+                    "description": "Pad 4 [VBAT_CM] of L1 on F.Cu",
+                    "pos": {
+                        "x": 25.93,
+                        "y": 18.55
+                    },
+                    "uuid": "c8b9a296-c718-4234-8ebc-0e97a9ea05eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "L_Wuerth_WE-PD-Typ-7345 doesn't match footprint given by symbol (Inductor_SMD:L_Wuerth_WE-PD-Typ-7345)",
+            "items": [
+                {
+                    "description": "Footprint L2",
+                    "pos": {
+                        "x": 27.2,
+                        "y": 12.6
+                    },
+                    "uuid": "2a86b43f-380f-4ac6-a534-ed5868a189eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint L2",
+                    "pos": {
+                        "x": 27.2,
+                        "y": 12.6
+                    },
+                    "uuid": "2a86b43f-380f-4ac6-a534-ed5868a189eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_CM) doesn't match net given by schematic (/VBAT_CM)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_CM] of L2 on F.Cu",
+                    "pos": {
+                        "x": 24.2,
+                        "y": 12.6
+                    },
+                    "uuid": "01b30b9b-281c-409a-8584-252648560937"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (VBAT_FILT) doesn't match net given by schematic (/VBAT_FILT)",
+            "items": [
+                {
+                    "description": "Pad 2 [VBAT_FILT] of L2 on F.Cu",
+                    "pos": {
+                        "x": 30.2,
+                        "y": 12.6
+                    },
+                    "uuid": "5971a212-6f3f-40f4-b6be-756e40e01821"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "L_Wuerth_WE-PD-Typ-7345 doesn't match footprint given by symbol (Inductor_SMD:L_Wuerth_WE-PD-Typ-7345)",
+            "items": [
+                {
+                    "description": "Footprint L3",
+                    "pos": {
+                        "x": 63.6,
+                        "y": 14.8
+                    },
+                    "uuid": "8512dc57-7576-471f-9a63-79b6585ea249"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint L3",
+                    "pos": {
+                        "x": 63.6,
+                        "y": 14.8
+                    },
+                    "uuid": "8512dc57-7576-471f-9a63-79b6585ea249"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (V12_U2) doesn't match net given by schematic (/V12_U2)",
+            "items": [
+                {
+                    "description": "Pad 2 [V12_U2] of L3 on F.Cu",
+                    "pos": {
+                        "x": 66.6,
+                        "y": 14.8
+                    },
+                    "uuid": "d2c57289-d043-4fad-af8a-48ddf98eee4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "LED_0603_1608Metric doesn't match footprint given by symbol (LED_SMD:LED_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint LED1",
+                    "pos": {
+                        "x": 24.8,
+                        "y": 6.2
+                    },
+                    "uuid": "3435435b-f160-4efa-9dd9-5d77d6fecbd0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint LED1",
+                    "pos": {
+                        "x": 24.8,
+                        "y": 6.2
+                    },
+                    "uuid": "3435435b-f160-4efa-9dd9-5d77d6fecbd0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (PGND_CM) doesn't match net given by schematic (/PGND_CM)",
+            "items": [
+                {
+                    "description": "Pad 1 [PGND_CM] of LED1 on F.Cu",
+                    "pos": {
+                        "x": 24.0125,
+                        "y": 6.2
+                    },
+                    "uuid": "62c3dd8b-ebdc-4aec-9ad7-aea97a91f865"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "LED_0603_1608Metric doesn't match footprint given by symbol (LED_SMD:LED_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint LED2",
+                    "pos": {
+                        "x": 28.2,
+                        "y": 6.2
+                    },
+                    "uuid": "396c0055-7177-4f6b-8b4e-4ef29b684317"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint LED2",
+                    "pos": {
+                        "x": 28.2,
+                        "y": 6.2
+                    },
+                    "uuid": "396c0055-7177-4f6b-8b4e-4ef29b684317"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "LED_0603_1608Metric doesn't match footprint given by symbol (LED_SMD:LED_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint LED3",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 7.9
+                    },
+                    "uuid": "e2ed5354-1ef9-430c-945f-cc335f41d3f6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint LED3",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 7.9
+                    },
+                    "uuid": "e2ed5354-1ef9-430c-945f-cc335f41d3f6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "MountingHole_2.7mm_M2.5 doesn't match footprint given by symbol (MountingHole:MountingHole_2.7mm_M2.5)",
+            "items": [
+                {
+                    "description": "Footprint MH1",
+                    "pos": {
+                        "x": 19.5,
+                        "y": 3.7
+                    },
+                    "uuid": "dadb6b92-a38d-46f6-8ca0-f0e9f69d81bb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ",
+            "items": [
+                {
+                    "description": "Footprint MH1",
+                    "pos": {
+                        "x": 19.5,
+                        "y": 3.7
+                    },
+                    "uuid": "dadb6b92-a38d-46f6-8ca0-f0e9f69d81bb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint MH1",
+                    "pos": {
+                        "x": 19.5,
+                        "y": 3.7
+                    },
+                    "uuid": "dadb6b92-a38d-46f6-8ca0-f0e9f69d81bb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "MountingHole_2.7mm_M2.5 doesn't match footprint given by symbol (MountingHole:MountingHole_2.7mm_M2.5)",
+            "items": [
+                {
+                    "description": "Footprint MH2",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 3.7
+                    },
+                    "uuid": "993cc3f3-8e17-441e-a666-806637066302"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ",
+            "items": [
+                {
+                    "description": "Footprint MH2",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 3.7
+                    },
+                    "uuid": "993cc3f3-8e17-441e-a666-806637066302"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint MH2",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 3.7
+                    },
+                    "uuid": "993cc3f3-8e17-441e-a666-806637066302"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "MountingHole_2.7mm_M2.5 doesn't match footprint given by symbol (MountingHole:MountingHole_2.7mm_M2.5)",
+            "items": [
+                {
+                    "description": "Footprint MH3",
+                    "pos": {
+                        "x": 19.5,
+                        "y": 34.3
+                    },
+                    "uuid": "f948f4be-575f-4f1d-bec6-466e4980fb9c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ",
+            "items": [
+                {
+                    "description": "Footprint MH3",
+                    "pos": {
+                        "x": 19.5,
+                        "y": 34.3
+                    },
+                    "uuid": "f948f4be-575f-4f1d-bec6-466e4980fb9c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint MH3",
+                    "pos": {
+                        "x": 19.5,
+                        "y": 34.3
+                    },
+                    "uuid": "f948f4be-575f-4f1d-bec6-466e4980fb9c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "MountingHole_2.7mm_M2.5 doesn't match footprint given by symbol (MountingHole:MountingHole_2.7mm_M2.5)",
+            "items": [
+                {
+                    "description": "Footprint MH4",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 34.3
+                    },
+                    "uuid": "20ba87c1-1e1f-43a3-ae78-5303d4f61cbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ",
+            "items": [
+                {
+                    "description": "Footprint MH4",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 34.3
+                    },
+                    "uuid": "20ba87c1-1e1f-43a3-ae78-5303d4f61cbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint MH4",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 34.3
+                    },
+                    "uuid": "20ba87c1-1e1f-43a3-ae78-5303d4f61cbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "R_1206_3216Metric doesn't match footprint given by symbol (Resistor_SMD:R_1206_3216Metric)",
+            "items": [
+                {
+                    "description": "Footprint R1",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 25.0
+                    },
+                    "uuid": "dd35070c-da04-4429-9604-58aaf3825760"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R1",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 25.0
+                    },
+                    "uuid": "dd35070c-da04-4429-9604-58aaf3825760"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_FUSED) doesn't match net given by schematic (/VBAT_FUSED)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_FUSED] of R1 on B.Cu",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 26.4625
+                    },
+                    "uuid": "334084e5-78c4-4f20-80c7-632a5165dbd1"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (VBAT_SENSE) doesn't match net given by schematic (/VBAT_SENSE)",
+            "items": [
+                {
+                    "description": "Pad 2 [VBAT_SENSE] of R1 on B.Cu",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 23.5375
+                    },
+                    "uuid": "35caa956-34a5-48ff-9b48-2b0f1b46410b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0603_1608Metric doesn't match footprint given by symbol (Resistor_SMD:R_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 39.2,
+                        "y": 14.2
+                    },
+                    "uuid": "0deaed1e-437c-4bf4-b35b-2acfa294c4eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 39.2,
+                        "y": 14.2
+                    },
+                    "uuid": "0deaed1e-437c-4bf4-b35b-2acfa294c4eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_FUSED) doesn't match net given by schematic (/VBAT_FUSED)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_FUSED] of R2 on B.Cu",
+                    "pos": {
+                        "x": 38.375,
+                        "y": 14.2
+                    },
+                    "uuid": "7f0e8284-60c5-483e-90db-72e2a011c510"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (SHUNT_P) doesn't match net given by schematic (/SHUNT_P)",
+            "items": [
+                {
+                    "description": "Pad 2 [SHUNT_P] of R2 on B.Cu",
+                    "pos": {
+                        "x": 40.025,
+                        "y": 14.2
+                    },
+                    "uuid": "2dd2ace1-f90c-401a-9133-1329a81fa4e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0603_1608Metric doesn't match footprint given by symbol (Resistor_SMD:R_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint R3",
+                    "pos": {
+                        "x": 39.2,
+                        "y": 16.8
+                    },
+                    "uuid": "27820f64-787b-464f-8bb4-f854efcb6ec6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R3",
+                    "pos": {
+                        "x": 39.2,
+                        "y": 16.8
+                    },
+                    "uuid": "27820f64-787b-464f-8bb4-f854efcb6ec6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_SENSE) doesn't match net given by schematic (/VBAT_SENSE)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_SENSE] of R3 on B.Cu",
+                    "pos": {
+                        "x": 38.375,
+                        "y": 16.8
+                    },
+                    "uuid": "818a8b95-09a5-4107-b07b-22f71c151825"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (SHUNT_N) doesn't match net given by schematic (/SHUNT_N)",
+            "items": [
+                {
+                    "description": "Pad 2 [SHUNT_N] of R3 on B.Cu",
+                    "pos": {
+                        "x": 40.025,
+                        "y": 16.8
+                    },
+                    "uuid": "1d1dfcae-8f95-4b54-b549-134c705c6bec"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_1206_3216Metric doesn't match footprint given by symbol (Resistor_SMD:R_1206_3216Metric)",
+            "items": [
+                {
+                    "description": "Footprint R4",
+                    "pos": {
+                        "x": 30.6,
+                        "y": 28.8
+                    },
+                    "uuid": "346ca078-7774-4f51-9810-39e4cbaf6983"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R4",
+                    "pos": {
+                        "x": 30.6,
+                        "y": 28.8
+                    },
+                    "uuid": "346ca078-7774-4f51-9810-39e4cbaf6983"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (DAMP_MID) doesn't match net given by schematic (/DAMP_MID)",
+            "items": [
+                {
+                    "description": "Pad 1 [DAMP_MID] of R4 on B.Cu",
+                    "pos": {
+                        "x": 30.6,
+                        "y": 30.2625
+                    },
+                    "uuid": "6706cb92-5e6b-44f5-8c86-a734c490542c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (PGND_CM) doesn't match net given by schematic (/PGND_CM)",
+            "items": [
+                {
+                    "description": "Pad 2 [PGND_CM] of R4 on B.Cu",
+                    "pos": {
+                        "x": 30.6,
+                        "y": 27.3375
+                    },
+                    "uuid": "dc526c3a-a383-48dd-b9a5-c7717e063db2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0603_1608Metric doesn't match footprint given by symbol (Resistor_SMD:R_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint R5",
+                    "pos": {
+                        "x": 69.8,
+                        "y": 24.0
+                    },
+                    "uuid": "666c17b3-fae3-47c2-8e34-e46ec31e464d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R5",
+                    "pos": {
+                        "x": 69.8,
+                        "y": 24.0
+                    },
+                    "uuid": "666c17b3-fae3-47c2-8e34-e46ec31e464d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (V12_U2) doesn't match net given by schematic (/V12_U2)",
+            "items": [
+                {
+                    "description": "Pad 1 [V12_U2] of R5 on B.Cu",
+                    "pos": {
+                        "x": 70.625,
+                        "y": 24.0
+                    },
+                    "uuid": "23fa5da8-f4ef-4a92-8615-b2b33f700464"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0603_1608Metric doesn't match footprint given by symbol (Resistor_SMD:R_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint R8",
+                    "pos": {
+                        "x": 52.8,
+                        "y": 12.0
+                    },
+                    "uuid": "54dfc471-01cc-4bc0-8587-43fe0771eded"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R8",
+                    "pos": {
+                        "x": 52.8,
+                        "y": 12.0
+                    },
+                    "uuid": "54dfc471-01cc-4bc0-8587-43fe0771eded"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (I2C_SDA) doesn't match net given by schematic (/I2C_SDA)",
+            "items": [
+                {
+                    "description": "Pad 2 [I2C_SDA] of R8 on B.Cu",
+                    "pos": {
+                        "x": 52.8,
+                        "y": 12.825
+                    },
+                    "uuid": "ced69b05-85f1-4d56-8bdc-ea07c663c5f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0603_1608Metric doesn't match footprint given by symbol (Resistor_SMD:R_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint R9",
+                    "pos": {
+                        "x": 52.8,
+                        "y": 17.5
+                    },
+                    "uuid": "3dc95316-6671-4b31-8552-fb6de4443f2d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R9",
+                    "pos": {
+                        "x": 52.8,
+                        "y": 17.5
+                    },
+                    "uuid": "3dc95316-6671-4b31-8552-fb6de4443f2d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (I2C_SCL) doesn't match net given by schematic (/I2C_SCL)",
+            "items": [
+                {
+                    "description": "Pad 2 [I2C_SCL] of R9 on B.Cu",
+                    "pos": {
+                        "x": 52.8,
+                        "y": 16.675
+                    },
+                    "uuid": "384aa0c2-5b02-4723-b846-7ca561c06ed9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0603_1608Metric doesn't match footprint given by symbol (Resistor_SMD:R_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint R10",
+                    "pos": {
+                        "x": 34.0,
+                        "y": 10.2
+                    },
+                    "uuid": "08c610fb-e0d6-4778-8c65-e1564f803a77"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R10",
+                    "pos": {
+                        "x": 34.0,
+                        "y": 10.2
+                    },
+                    "uuid": "08c610fb-e0d6-4778-8c65-e1564f803a77"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (LEAK_REF) doesn't match net given by schematic (/LEAK_REF)",
+            "items": [
+                {
+                    "description": "Pad 2 [LEAK_REF] of R10 on B.Cu",
+                    "pos": {
+                        "x": 34.825,
+                        "y": 10.2
+                    },
+                    "uuid": "f208007e-217f-4370-93e6-3b0429df75b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0603_1608Metric doesn't match footprint given by symbol (Resistor_SMD:R_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint R11",
+                    "pos": {
+                        "x": 37.4,
+                        "y": 10.2
+                    },
+                    "uuid": "b7f601d0-6c98-4e20-8ed3-bc48e5c9d816"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R11",
+                    "pos": {
+                        "x": 37.4,
+                        "y": 10.2
+                    },
+                    "uuid": "b7f601d0-6c98-4e20-8ed3-bc48e5c9d816"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (LEAK_REF) doesn't match net given by schematic (/LEAK_REF)",
+            "items": [
+                {
+                    "description": "Pad 1 [LEAK_REF] of R11 on B.Cu",
+                    "pos": {
+                        "x": 36.575,
+                        "y": 10.2
+                    },
+                    "uuid": "b1ac4130-1c9e-475b-a4df-47b76e6a37be"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0603_1608Metric doesn't match footprint given by symbol (Resistor_SMD:R_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint R12",
+                    "pos": {
+                        "x": 40.8,
+                        "y": 10.2
+                    },
+                    "uuid": "3784fa7f-9111-4b05-9666-2f9468ecf4b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R12",
+                    "pos": {
+                        "x": 40.8,
+                        "y": 10.2
+                    },
+                    "uuid": "3784fa7f-9111-4b05-9666-2f9468ecf4b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (LEAK_PROBE) doesn't match net given by schematic (/LEAK_PROBE)",
+            "items": [
+                {
+                    "description": "Pad 2 [LEAK_PROBE] of R12 on B.Cu",
+                    "pos": {
+                        "x": 39.975,
+                        "y": 10.2
+                    },
+                    "uuid": "da4d725a-5688-48fa-92bf-cea058845cdc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0603_1608Metric doesn't match footprint given by symbol (Resistor_SMD:R_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint R13",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 25.8
+                    },
+                    "uuid": "984d4790-57cd-403b-8ab4-c7a40b4c0e82"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R13",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 25.8
+                    },
+                    "uuid": "984d4790-57cd-403b-8ab4-c7a40b4c0e82"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (LEAK_PROBE) doesn't match net given by schematic (/LEAK_PROBE)",
+            "items": [
+                {
+                    "description": "Pad 1 [LEAK_PROBE] of R13 on B.Cu",
+                    "pos": {
+                        "x": 44.325,
+                        "y": 25.8
+                    },
+                    "uuid": "add2578b-52eb-438d-af80-392916f645fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (LEAK_FLAG) doesn't match net given by schematic (/LEAK_FLAG)",
+            "items": [
+                {
+                    "description": "Pad 2 [LEAK_FLAG] of R13 on B.Cu",
+                    "pos": {
+                        "x": 42.675,
+                        "y": 25.8
+                    },
+                    "uuid": "c1987898-bbfc-40df-a4fd-f70a6e3cebd8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0603_1608Metric doesn't match footprint given by symbol (Resistor_SMD:R_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint R14",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 23.0
+                    },
+                    "uuid": "08f92505-e293-467c-98b3-6aa57676784d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R14",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 23.0
+                    },
+                    "uuid": "08f92505-e293-467c-98b3-6aa57676784d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (LEAK_FLAG) doesn't match net given by schematic (/LEAK_FLAG)",
+            "items": [
+                {
+                    "description": "Pad 2 [LEAK_FLAG] of R14 on B.Cu",
+                    "pos": {
+                        "x": 48.175,
+                        "y": 23.0
+                    },
+                    "uuid": "3dc460bf-b1fd-4320-8d9d-9d6c8560e5e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_1206_3216Metric doesn't match footprint given by symbol (Resistor_SMD:R_1206_3216Metric)",
+            "items": [
+                {
+                    "description": "Footprint R15",
+                    "pos": {
+                        "x": 29.8,
+                        "y": 10.6
+                    },
+                    "uuid": "c4d17291-1638-4fa2-a6e0-91822120f805"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R15",
+                    "pos": {
+                        "x": 29.8,
+                        "y": 10.6
+                    },
+                    "uuid": "c4d17291-1638-4fa2-a6e0-91822120f805"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_FILT) doesn't match net given by schematic (/VBAT_FILT)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_FILT] of R15 on B.Cu",
+                    "pos": {
+                        "x": 31.2625,
+                        "y": 10.6
+                    },
+                    "uuid": "21bc23b5-ba59-4ed6-9704-9bea99dd3dad"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0603_1608Metric doesn't match footprint given by symbol (Resistor_SMD:R_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint R16",
+                    "pos": {
+                        "x": 25.4,
+                        "y": 10.6
+                    },
+                    "uuid": "8247554a-7700-40f0-9d5f-f1221300eb94"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R16",
+                    "pos": {
+                        "x": 25.4,
+                        "y": 10.6
+                    },
+                    "uuid": "8247554a-7700-40f0-9d5f-f1221300eb94"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "R_0603_1608Metric doesn't match footprint given by symbol (Resistor_SMD:R_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint R17",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 14.2
+                    },
+                    "uuid": "a19f9414-9f60-4cb9-90bd-446cb2ec7599"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R17",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 14.2
+                    },
+                    "uuid": "a19f9414-9f60-4cb9-90bd-446cb2ec7599"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "R_1206_3216Metric doesn't match footprint given by symbol (Resistor_SMD:R_1206_3216Metric)",
+            "items": [
+                {
+                    "description": "Footprint R18",
+                    "pos": {
+                        "x": 44.8,
+                        "y": 22.8
+                    },
+                    "uuid": "f5fdd41a-8f2c-44fe-9760-c3e63fa61a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R18",
+                    "pos": {
+                        "x": 44.8,
+                        "y": 22.8
+                    },
+                    "uuid": "f5fdd41a-8f2c-44fe-9760-c3e63fa61a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (PGND_CM) doesn't match net given by schematic (/PGND_CM)",
+            "items": [
+                {
+                    "description": "Pad 1 [PGND_CM] of R18 on B.Cu",
+                    "pos": {
+                        "x": 46.2625,
+                        "y": 22.8
+                    },
+                    "uuid": "276b0aec-a50e-4ff2-865e-15c73b0c30f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0603_1608Metric doesn't match footprint given by symbol (Resistor_SMD:R_0603_1608Metric)",
+            "items": [
+                {
+                    "description": "Footprint R19",
+                    "pos": {
+                        "x": 35.3,
+                        "y": 18.5
+                    },
+                    "uuid": "aad6b4de-70e5-48a0-a614-ae73cd3e55d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R19",
+                    "pos": {
+                        "x": 35.3,
+                        "y": 18.5
+                    },
+                    "uuid": "aad6b4de-70e5-48a0-a614-ae73cd3e55d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (REED_RESET) doesn't match net given by schematic (/REED_RESET)",
+            "items": [
+                {
+                    "description": "Pad 1 [REED_RESET] of R19 on B.Cu",
+                    "pos": {
+                        "x": 36.125,
+                        "y": 18.5
+                    },
+                    "uuid": "73a90f95-6fdd-48d4-bc77-d798af632caa"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (U1_CTRL) doesn't match net given by schematic (/U1_CTRL)",
+            "items": [
+                {
+                    "description": "Pad 2 [U1_CTRL] of R19 on B.Cu",
+                    "pos": {
+                        "x": 34.475,
+                        "y": 18.5
+                    },
+                    "uuid": "5ab8b8b9-648d-43db-be0a-20a4cc68f2ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Converter_DCDC_TRACO_THL40-xxxxWI_THT doesn't match footprint given by symbol (Converter_DCDC:Converter_DCDC_TRACO_THL40-xxxxWI_THT)",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 35.3,
+                        "y": 26.5
+                    },
+                    "uuid": "aa780600-0e1d-43a5-940d-255cc5b06379"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 35.3,
+                        "y": 26.5
+                    },
+                    "uuid": "aa780600-0e1d-43a5-940d-255cc5b06379"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (VBAT_FILT) doesn't match net given by schematic (/VBAT_FILT)",
+            "items": [
+                {
+                    "description": "PTH pad 1 [VBAT_FILT] of U1",
+                    "pos": {
+                        "x": 35.3,
+                        "y": 26.5
+                    },
+                    "uuid": "f5393683-b926-4cbe-9212-a39bf5bcc9fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (PGND_CM) doesn't match net given by schematic (/PGND_CM)",
+            "items": [
+                {
+                    "description": "PTH pad 2 [PGND_CM] of U1",
+                    "pos": {
+                        "x": 35.3,
+                        "y": 21.42
+                    },
+                    "uuid": "0a0ab5bd-bec9-4402-8c0d-8e5aa487e02a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-Trim-Pad4))",
+            "items": [
+                {
+                    "description": "PTH pad 4 [<no net>] of U1",
+                    "pos": {
+                        "x": 55.62,
+                        "y": 23.96
+                    },
+                    "uuid": "40f7c1e8-a261-444d-82fe-00c013f379db"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (U1_CTRL) doesn't match net given by schematic (/U1_CTRL)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [U1_CTRL] of U1",
+                    "pos": {
+                        "x": 35.3,
+                        "y": 13.8
+                    },
+                    "uuid": "6cd1c66c-d4a5-4ca5-95b4-5461a1402191"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Converter_DCDC_RECOM_RPMx.x-x.0 doesn't match footprint given by symbol (Converter_DCDC:Converter_DCDC_RECOM_RPMx.x-x.0)",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 16.3
+                    },
+                    "uuid": "bb244723-88c3-4e79-87db-c6e89c8d8c60"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 16.3
+                    },
+                    "uuid": "bb244723-88c3-4e79-87db-c6e89c8d8c60"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (V12_U2) doesn't match net given by schematic (/V12_U2)",
+            "items": [
+                {
+                    "description": "Pad A1 [V12_U2] of U2 on F.Cu",
+                    "pos": {
+                        "x": 70.92,
+                        "y": 11.72
+                    },
+                    "uuid": "a3998327-452d-4160-94b7-db6b3010ffd0"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (V12_U2) doesn't match net given by schematic (/V12_U2)",
+            "items": [
+                {
+                    "description": "Pad A2 [V12_U2] of U2 on F.Cu",
+                    "pos": {
+                        "x": 73.21,
+                        "y": 11.72
+                    },
+                    "uuid": "d1ace846-55e7-4a81-a46d-5e36497c1f5a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (V5_RAW) doesn't match net given by schematic (/V5_RAW)",
+            "items": [
+                {
+                    "description": "Pad A5 [V5_RAW] of U2 on F.Cu",
+                    "pos": {
+                        "x": 80.08,
+                        "y": 11.72
+                    },
+                    "uuid": "ab01c9bd-8870-4cf2-8556-a4053125ec33"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (V5_RAW) doesn't match net given by schematic (/V5_RAW)",
+            "items": [
+                {
+                    "description": "Pad B5 [V5_RAW] of U2 on F.Cu",
+                    "pos": {
+                        "x": 80.08,
+                        "y": 14.01
+                    },
+                    "uuid": "be3a9c7f-1a43-4f8f-b70e-2b2ec7d486ce"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U2-PGood-PadD1))",
+            "items": [
+                {
+                    "description": "Pad D1 [<no net>] of U2 on F.Cu",
+                    "pos": {
+                        "x": 70.92,
+                        "y": 18.59
+                    },
+                    "uuid": "65f8f1f7-b3b3-402c-bc52-e97b29d9136f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U2-SEQ-PadE1))",
+            "items": [
+                {
+                    "description": "Pad E1 [<no net>] of U2 on F.Cu",
+                    "pos": {
+                        "x": 70.92,
+                        "y": 20.88
+                    },
+                    "uuid": "1cd0d46c-dd00-4836-97ab-112afbdf2309"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U2-NC-PadE2))",
+            "items": [
+                {
+                    "description": "Pad E2 [<no net>] of U2 on F.Cu",
+                    "pos": {
+                        "x": 73.21,
+                        "y": 20.88
+                    },
+                    "uuid": "9e5cf0c4-28a9-410e-a086-27636dd67898"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U2-Trim-PadE5))",
+            "items": [
+                {
+                    "description": "Pad E5 [<no net>] of U2 on F.Cu",
+                    "pos": {
+                        "x": 80.08,
+                        "y": 20.88
+                    },
+                    "uuid": "54fb3e4a-fd09-440c-9896-35f96d23ab90"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "MSOP-10_3x3mm_P0.5mm doesn't match footprint given by symbol (Package_SO:MSOP-10_3x3mm_P0.5mm)",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 48.2,
+                        "y": 15.8
+                    },
+                    "uuid": "ed4b33b1-cea1-4069-9433-d1c660e229eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 48.2,
+                        "y": 15.8
+                    },
+                    "uuid": "ed4b33b1-cea1-4069-9433-d1c660e229eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U3-~{Alert}-Pad3))",
+            "items": [
+                {
+                    "description": "Pad 3 [<no net>] of U3 on B.Cu",
+                    "pos": {
+                        "x": 50.3,
+                        "y": 15.8
+                    },
+                    "uuid": "325b7b5c-2088-4f6f-94bc-c21837136065"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (I2C_SDA) doesn't match net given by schematic (/I2C_SDA)",
+            "items": [
+                {
+                    "description": "Pad 4 [I2C_SDA] of U3 on B.Cu",
+                    "pos": {
+                        "x": 50.3,
+                        "y": 16.3
+                    },
+                    "uuid": "2e89bd8c-2e1f-457f-b46d-b27db7b93d7d"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (I2C_SCL) doesn't match net given by schematic (/I2C_SCL)",
+            "items": [
+                {
+                    "description": "Pad 5 [I2C_SCL] of U3 on B.Cu",
+                    "pos": {
+                        "x": 50.3,
+                        "y": 16.8
+                    },
+                    "uuid": "249f6cc4-01ef-4f8e-8c33-2c04c840c79c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (VBAT_FUSED) doesn't match net given by schematic (/VBAT_FUSED)",
+            "items": [
+                {
+                    "description": "Pad 8 [VBAT_FUSED] of U3 on B.Cu",
+                    "pos": {
+                        "x": 46.1,
+                        "y": 15.8
+                    },
+                    "uuid": "aa3f7887-4cbf-4a87-aae6-5d0d6898046a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (SHUNT_N) doesn't match net given by schematic (/SHUNT_N)",
+            "items": [
+                {
+                    "description": "Pad 9 [SHUNT_N] of U3 on B.Cu",
+                    "pos": {
+                        "x": 46.1,
+                        "y": 15.3
+                    },
+                    "uuid": "34caf22e-25c9-42ef-ba4b-ffdbdd63457e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (SHUNT_P) doesn't match net given by schematic (/SHUNT_P)",
+            "items": [
+                {
+                    "description": "Pad 10 [SHUNT_P] of U3 on B.Cu",
+                    "pos": {
+                        "x": 46.1,
+                        "y": 14.8
+                    },
+                    "uuid": "3a38f289-cc28-45c7-93f7-4b4a214ae24e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "SOIC-8_3.9x4.9mm_P1.27mm doesn't match footprint given by symbol (Package_SO:SOIC-8_3.9x4.9mm_P1.27mm)",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 36.8,
+                        "y": 7.1
+                    },
+                    "uuid": "7a3aa98d-e0e1-4c15-b848-661f8c595f1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 36.8,
+                        "y": 7.1
+                    },
+                    "uuid": "7a3aa98d-e0e1-4c15-b848-661f8c595f1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (LEAK_FLAG) doesn't match net given by schematic (/LEAK_FLAG)",
+            "items": [
+                {
+                    "description": "Pad 1 [LEAK_FLAG] of U4 on F.Cu",
+                    "pos": {
+                        "x": 34.325,
+                        "y": 5.195
+                    },
+                    "uuid": "a77cca87-0547-4273-a89b-c56e6f88255c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (LEAK_REF) doesn't match net given by schematic (/LEAK_REF)",
+            "items": [
+                {
+                    "description": "Pad 2 [LEAK_REF] of U4 on F.Cu",
+                    "pos": {
+                        "x": 34.325,
+                        "y": 6.465
+                    },
+                    "uuid": "5621ea15-0392-4f3a-8789-8b7517837cbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (LEAK_PROBE) doesn't match net given by schematic (/LEAK_PROBE)",
+            "items": [
+                {
+                    "description": "Pad 3 [LEAK_PROBE] of U4 on F.Cu",
+                    "pos": {
+                        "x": 34.325,
+                        "y": 7.735
+                    },
+                    "uuid": "c213723f-4f91-4a56-bd39-069e3224f4f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U4-Pad7))",
+            "items": [
+                {
+                    "description": "Pad 7 [<no net>] of U4 on F.Cu",
+                    "pos": {
+                        "x": 39.275,
+                        "y": 6.465
+                    },
+                    "uuid": "457c8a31-2199-416f-895a-6f1ef2cc11e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        }
+    ],
     "source": "Squid_Carrier_PDU_v3.kicad_pcb",
     "unconnected_items": [],
     "violations": []

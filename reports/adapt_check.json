@@ -1,13 +1,13 @@
 {
-  "sc_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\cad\\parts\\02_quad_shroud_module.sc",
+  "sc_path": "cad\\parts\\02c_fairings_upper.sc",
   "pass": true,
-  "elapsed_s": 52.13,
+  "elapsed_s": 58.2,
   "cases": [
     {
       "param": "tube_od",
-      "expression": "116.3",
+      "expression": "116.3 mm",
       "pass": true,
-      "elapsed_s": 25.76,
+      "elapsed_s": 28.2,
       "errors": [],
       "failures": [],
       "gaps": [],
@@ -15,9 +15,9 @@
     },
     {
       "param": "tube_od",
-      "expression": "112.3",
+      "expression": "112.3 mm",
       "pass": true,
-      "elapsed_s": 22.7,
+      "elapsed_s": 28.16,
       "errors": [],
       "failures": [],
       "gaps": [],

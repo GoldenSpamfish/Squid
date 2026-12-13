@@ -1,10 +1,10 @@
 {
   "sc_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\cad\\parts\\02c_fairings_upper.sc",
   "pass": true,
-  "elapsed_s": 5.2,
+  "elapsed_s": 2.14,
   "summary": {
-    "components_audited": 4,
-    "sketches_audited": 68,
+    "components_audited": 3,
+    "sketches_audited": 62,
     "offending_sketches": 0,
     "bad_fixed_pts": 0,
     "nonzero_dof_sketches": 0,
@@ -12,15 +12,15 @@
     "axis_aligned_custom_planes": 0,
     "compound_custom_planes_allowed": 0,
     "root_sketches": 0,
-    "visible_dims": 546,
-    "edge_or_local_dims": 190,
-    "origin_dims": 356,
-    "proj_curves": 4
+    "visible_dims": 166,
+    "edge_or_local_dims": 84,
+    "origin_dims": 82,
+    "proj_curves": 2
   },
   "per_component": {
-    "ForeBlend_Upper_R_Comp": {
-      "sketches_total": 19,
-      "sketches_audited": 19,
+    "ForeBlend_Aft_Upper_Comp": {
+      "sketches_total": 24,
+      "sketches_audited": 24,
       "procedural_sketches_skipped": 0,
       "custom_planes": 0,
       "axis_aligned_custom_planes": 0,
@@ -29,15 +29,15 @@
       "nonzero_dof_sketches": 0,
       "bad_status_sketches": 0,
       "zero_dim_no_proj_sketches": 0,
-      "visible_dims": 166,
-      "edge_or_local_dims": 54,
-      "origin_dims": 112,
+      "visible_dims": 100,
+      "edge_or_local_dims": 42,
+      "origin_dims": 58,
       "proj_curves": 0,
       "proj_pts": 0
     },
-    "ForeBlend_Upper_L_Comp": {
-      "sketches_total": 19,
-      "sketches_audited": 19,
+    "ForeBlend_Nose_Upper_Comp": {
+      "sketches_total": 18,
+      "sketches_audited": 18,
       "procedural_sketches_skipped": 0,
       "custom_planes": 0,
       "axis_aligned_custom_planes": 0,
@@ -46,15 +46,15 @@
       "nonzero_dof_sketches": 0,
       "bad_status_sketches": 0,
       "zero_dim_no_proj_sketches": 0,
-      "visible_dims": 166,
-      "edge_or_local_dims": 54,
-      "origin_dims": 112,
+      "visible_dims": 40,
+      "edge_or_local_dims": 20,
+      "origin_dims": 20,
       "proj_curves": 0,
       "proj_pts": 0
     },
-    "Tailboom_Mid_Upper_R_Comp": {
-      "sketches_total": 15,
-      "sketches_audited": 15,
+    "Tailboom_Mid_Upper_Comp": {
+      "sketches_total": 20,
+      "sketches_audited": 20,
       "procedural_sketches_skipped": 0,
       "custom_planes": 0,
       "axis_aligned_custom_planes": 0,
@@ -63,26 +63,9 @@
       "nonzero_dof_sketches": 0,
       "bad_status_sketches": 0,
       "zero_dim_no_proj_sketches": 0,
-      "visible_dims": 107,
-      "edge_or_local_dims": 41,
-      "origin_dims": 66,
-      "proj_curves": 2,
-      "proj_pts": 4
-    },
-    "Tailboom_Mid_Upper_L_Comp": {
-      "sketches_total": 15,
-      "sketches_audited": 15,
-      "procedural_sketches_skipped": 0,
-      "custom_planes": 0,
-      "axis_aligned_custom_planes": 0,
-      "bad_fixed_sketches": 0,
-      "bad_fixed_pts": 0,
-      "nonzero_dof_sketches": 0,
-      "bad_status_sketches": 0,
-      "zero_dim_no_proj_sketches": 0,
-      "visible_dims": 107,
-      "edge_or_local_dims": 41,
-      "origin_dims": 66,
+      "visible_dims": 26,
+      "edge_or_local_dims": 22,
+      "origin_dims": 4,
       "proj_curves": 2,
       "proj_pts": 4
     }

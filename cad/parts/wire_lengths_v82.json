@@ -1,224 +1,326 @@
 {
+  "Cable_Motor_UR_PhaseA": {
+    "cad_length_mm": 118.56,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Flipsky wet UR phase A (smooth 42\u00b0 chute -> Potted Splice Boot @ (+38.8,+5.5))"
+  },
+  "Cable_Motor_UR_PhaseB": {
+    "cad_length_mm": 119.39,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Flipsky wet UR phase B (smooth 42\u00b0 chute -> Potted Splice Boot @ (+38.8,+5.5))"
+  },
+  "Cable_Motor_UR_PhaseC": {
+    "cad_length_mm": 120.84,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Flipsky wet UR phase C (smooth 42\u00b0 chute -> Potted Splice Boot @ (+38.8,+5.5))"
+  },
+  "Cable_MotorPUR_UR": {
+    "cad_length_mm": 143.92,
+    "diameter_mm": 9.0,
+    "awg": "12AWG\u00d73 PUR",
+    "desc": "Blue Robotics \u00d89.0mm 12/3 PUR subsea whip (UR Splice Boot -> WLP-M14-9.5MM-HC @ (+26.97,+24.27))"
+  },
+  "Cable_Motor_UL_PhaseA": {
+    "cad_length_mm": 120.84,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Flipsky wet UL phase A (smooth 42\u00b0 chute -> Potted Splice Boot @ (-38.8,+5.5))"
+  },
+  "Cable_Motor_UL_PhaseB": {
+    "cad_length_mm": 119.39,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Flipsky wet UL phase B (smooth 42\u00b0 chute -> Potted Splice Boot @ (-38.8,+5.5))"
+  },
+  "Cable_Motor_UL_PhaseC": {
+    "cad_length_mm": 118.56,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Flipsky wet UL phase C (smooth 42\u00b0 chute -> Potted Splice Boot @ (-38.8,+5.5))"
+  },
+  "Cable_MotorPUR_UL": {
+    "cad_length_mm": 143.92,
+    "diameter_mm": 9.0,
+    "awg": "12AWG\u00d73 PUR",
+    "desc": "Blue Robotics \u00d89.0mm 12/3 PUR subsea whip (UL Splice Boot -> WLP-M14-9.5MM-HC @ (-26.97,+24.27))"
+  },
+  "Cable_Motor_LL_PhaseA": {
+    "cad_length_mm": 114.44,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Flipsky wet LL phase A (smooth 42\u00b0 chute -> Potted Splice Boot @ (-13.0,-36.5))"
+  },
+  "Cable_Motor_LL_PhaseB": {
+    "cad_length_mm": 113.41,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Flipsky wet LL phase B (smooth 42\u00b0 chute -> Potted Splice Boot @ (-13.0,-36.5))"
+  },
+  "Cable_Motor_LL_PhaseC": {
+    "cad_length_mm": 112.84,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Flipsky wet LL phase C (smooth 42\u00b0 chute -> Potted Splice Boot @ (-13.0,-36.5))"
+  },
+  "Cable_MotorPUR_LL": {
+    "cad_length_mm": 145.64,
+    "diameter_mm": 9.0,
+    "awg": "12AWG\u00d73 PUR",
+    "desc": "Blue Robotics \u00d89.0mm 12/3 PUR subsea whip (LL Splice Boot -> WLP-M14-9.5MM-HC @ (-30.28,-19.99))"
+  },
+  "Cable_Motor_LR_PhaseA": {
+    "cad_length_mm": 112.84,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Flipsky wet LR phase A (smooth 42\u00b0 chute -> Potted Splice Boot @ (+13.0,-36.5))"
+  },
+  "Cable_Motor_LR_PhaseB": {
+    "cad_length_mm": 113.41,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Flipsky wet LR phase B (smooth 42\u00b0 chute -> Potted Splice Boot @ (+13.0,-36.5))"
+  },
+  "Cable_Motor_LR_PhaseC": {
+    "cad_length_mm": 114.44,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Flipsky wet LR phase C (smooth 42\u00b0 chute -> Potted Splice Boot @ (+13.0,-36.5))"
+  },
+  "Cable_MotorPUR_LR": {
+    "cad_length_mm": 145.64,
+    "diameter_mm": 9.0,
+    "awg": "12AWG\u00d73 PUR",
+    "desc": "Blue Robotics \u00d89.0mm 12/3 PUR subsea whip (LR Splice Boot -> WLP-M14-9.5MM-HC @ (+30.28,-19.99))"
+  },
   "Cable_Lumen_R2": {
-    "cad_length_mm": 363.29,
+    "cad_length_mm": 514.74,
     "diameter_mm": 5.6,
     "awg": "18AWG\u00d73",
-    "desc": "Exterior Lumen R2 wet cable (Lumen -> M10 penetrator)"
+    "desc": "Exterior chin-mounted Lumen R2 wet cable (bottom chase -> aft bay -> BR-102993-007 M10 (+9.72,+37.03))"
   },
   "Cable_Fathom_Tether": {
-    "cad_length_mm": 567.48,
-    "diameter_mm": 7.4,
-    "awg": "26AWG 4pr",
-    "desc": "Exterior Fathom tether routed straight down centerline conduit out tail tip (X=-695, Y=0, Z=0)"
+    "cad_length_mm": 574.01,
+    "diameter_mm": 4.0,
+    "awg": "26AWG 1pr Slim",
+    "desc": "Exterior Fathom Slim 1-pair tether (\u00d84.0mm) from BR-102993-007 (0,+20.18) straight out tail tip (X=-695)"
   },
   "Wire_IntMotor_UR_A": {
-    "cad_length_mm": 54.19,
+    "cad_length_mm": 45.63,
     "diameter_mm": 3.5,
     "awg": "14AWG",
-    "desc": "Internal UR phase A (real \u00d83.5mm 14AWG -> U-portal -> Rear ESC)"
+    "desc": "Internal UR phase A (BR-102993-007 M14 -> MAD ESC edge pad X=-159.2)"
   },
   "Wire_IntMotor_UR_B": {
-    "cad_length_mm": 58.69,
+    "cad_length_mm": 53.1,
     "diameter_mm": 3.5,
     "awg": "14AWG",
-    "desc": "Internal UR phase B (real \u00d83.5mm 14AWG -> U-portal -> Rear ESC)"
+    "desc": "Internal UR phase B (BR-102993-007 M14 -> MAD ESC edge pad X=-154.8)"
   },
   "Wire_IntMotor_UR_C": {
-    "cad_length_mm": 63.19,
+    "cad_length_mm": 60.95,
     "diameter_mm": 3.5,
     "awg": "14AWG",
-    "desc": "Internal UR phase C (real \u00d83.5mm 14AWG -> U-portal -> Rear ESC)"
+    "desc": "Internal UR phase C (BR-102993-007 M14 -> MAD ESC edge pad X=-150.5)"
   },
   "Wire_IntMotor_UL_A": {
-    "cad_length_mm": 54.19,
+    "cad_length_mm": 45.63,
     "diameter_mm": 3.5,
     "awg": "14AWG",
-    "desc": "Internal UL phase A (real \u00d83.5mm 14AWG -> U-portal -> Rear ESC)"
+    "desc": "Internal UL phase A (BR-102993-007 M14 -> MAD ESC edge pad X=-159.2)"
   },
   "Wire_IntMotor_UL_B": {
-    "cad_length_mm": 58.69,
+    "cad_length_mm": 53.1,
     "diameter_mm": 3.5,
     "awg": "14AWG",
-    "desc": "Internal UL phase B (real \u00d83.5mm 14AWG -> U-portal -> Rear ESC)"
+    "desc": "Internal UL phase B (BR-102993-007 M14 -> MAD ESC edge pad X=-154.8)"
   },
   "Wire_IntMotor_UL_C": {
-    "cad_length_mm": 63.19,
+    "cad_length_mm": 60.95,
     "diameter_mm": 3.5,
     "awg": "14AWG",
-    "desc": "Internal UL phase C (real \u00d83.5mm 14AWG -> U-portal -> Rear ESC)"
-  },
-  "Wire_IntMotor_LR_A": {
-    "cad_length_mm": 102.29,
-    "diameter_mm": 3.5,
-    "awg": "14AWG",
-    "desc": "Internal LR phase A (real \u00d83.5mm 14AWG -> U-portal -> Rear ESC)"
-  },
-  "Wire_IntMotor_LR_B": {
-    "cad_length_mm": 106.29,
-    "diameter_mm": 3.5,
-    "awg": "14AWG",
-    "desc": "Internal LR phase B (real \u00d83.5mm 14AWG -> U-portal -> Rear ESC)"
+    "desc": "Internal UL phase C (BR-102993-007 M14 -> MAD ESC edge pad X=-150.5)"
   },
   "Wire_IntMotor_LR_C": {
-    "cad_length_mm": 113.19,
+    "cad_length_mm": 146.01,
     "diameter_mm": 3.5,
     "awg": "14AWG",
-    "desc": "Internal LR phase C (real \u00d83.5mm 14AWG -> U-portal -> Rear ESC)"
+    "desc": "Internal LR phase C (BR-102993-007 M14 -> MAD ESC edge pad X=-137.85)"
   },
-  "Wire_IntMotor_LL_A": {
-    "cad_length_mm": 102.29,
+  "Wire_IntMotor_LR_B": {
+    "cad_length_mm": 138.71,
     "diameter_mm": 3.5,
     "awg": "14AWG",
-    "desc": "Internal LL phase A (real \u00d83.5mm 14AWG -> U-portal -> Rear ESC)"
+    "desc": "Internal LR phase B (BR-102993-007 M14 -> MAD ESC edge pad X=-141.6)"
   },
-  "Wire_IntMotor_LL_B": {
-    "cad_length_mm": 106.29,
+  "Wire_IntMotor_LR_A": {
+    "cad_length_mm": 131.43,
     "diameter_mm": 3.5,
     "awg": "14AWG",
-    "desc": "Internal LL phase B (real \u00d83.5mm 14AWG -> U-portal -> Rear ESC)"
+    "desc": "Internal LR phase A (BR-102993-007 M14 -> MAD ESC edge pad X=-145.6)"
   },
   "Wire_IntMotor_LL_C": {
-    "cad_length_mm": 113.19,
+    "cad_length_mm": 146.01,
     "diameter_mm": 3.5,
     "awg": "14AWG",
-    "desc": "Internal LL phase C (real \u00d83.5mm 14AWG -> U-portal -> Rear ESC)"
+    "desc": "Internal LL phase C (BR-102993-007 M14 -> MAD ESC edge pad X=-137.85)"
+  },
+  "Wire_IntMotor_LL_B": {
+    "cad_length_mm": 138.71,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Internal LL phase B (BR-102993-007 M14 -> MAD ESC edge pad X=-141.6)"
+  },
+  "Wire_IntMotor_LL_A": {
+    "cad_length_mm": 131.43,
+    "diameter_mm": 3.5,
+    "awg": "14AWG",
+    "desc": "Internal LL phase A (BR-102993-007 M14 -> MAD ESC edge pad X=-145.6)"
   },
   "Cable_12S_PackStub_Red": {
-    "cad_length_mm": 50.53,
+    "cad_length_mm": 128.69,
     "diameter_mm": 5.5,
     "awg": "10AWG",
-    "desc": "12S stick pack (+) real \u00d85.5mm 10AWG -> transverse 41mm XT90"
+    "desc": "12S pack (+) pigtail -> clamped front-port XT90-S (0 screws to unplug!)"
   },
   "Cable_12S_PackStub_Blk": {
-    "cad_length_mm": 50.53,
+    "cad_length_mm": 101.01,
     "diameter_mm": 5.5,
     "awg": "10AWG",
-    "desc": "12S stick pack (-) real \u00d85.5mm 10AWG -> transverse 41mm XT90"
+    "desc": "12S pack (-) pigtail -> clamped front-port XT90-S (0 screws to unplug!)"
   },
   "Cable_12S_ChasePos_Red": {
-    "cad_length_mm": 203.85,
+    "cad_length_mm": 208.32,
     "diameter_mm": 5.5,
     "awg": "8AWG",
-    "desc": "Continuous single-body 8AWG M22759/16-8 ETFE (\u00d85.0mm + sleeve) (+) bus: Pack XT90 -> -Y conduit -> deck slot 1 -> 100A MIDI"
+    "desc": "Drop-in 8AWG ETFE (+) trunk: Clamped -Y XT90-S -> open -Y channel -> open U-notch 1 -> 100A MIDI"
   },
   "Cable_12S_FuseOut_Red": {
-    "cad_length_mm": 13.05,
+    "cad_length_mm": 7.55,
     "diameter_mm": 5.5,
     "awg": "8AWG",
-    "desc": "8AWG M22759/16-8 ETFE (+) straight bridge: 100A MIDI -> 41mm XT90-S (+) cup"
+    "desc": "8AWG ETFE (+) straight bridge: 100A MIDI -> aft service XT90 (+)"
   },
   "Cable_12S_ChaseNeg_Blk": {
-    "cad_length_mm": 142.99,
+    "cad_length_mm": 251.89,
     "diameter_mm": 5.5,
     "awg": "8AWG",
-    "desc": "Continuous single-body 8AWG M22759/16-8 ETFE (\u00d85.0mm + sleeve) (-) bus: Pack XT90 -> -Y conduit -> deck slot 2 -> XT90-S (-)"
+    "desc": "Drop-in 8AWG ETFE (-) trunk: Clamped -Y XT90-S -> open -Y channel -> open U-notch 2 -> aft service XT90 (-)"
   },
   "Wire_12S_PDUTap_Pos": {
-    "cad_length_mm": 71.23,
+    "cad_length_mm": 74.08,
     "diameter_mm": 1.8,
     "awg": "20AWG",
-    "desc": "Continuous single-body 20AWG (+) tap from 100A MIDI -> Carrier PDU v3 J1 XT30 (+)"
+    "desc": "Continuous single-body 20AWG (+) tap from 100A MIDI stud -> Carrier PDU v3.1 J1 XT30 (+)"
   },
   "Wire_12S_PDUTap_Neg": {
-    "cad_length_mm": 79.83,
+    "cad_length_mm": 87.63,
     "diameter_mm": 1.8,
     "awg": "20AWG",
-    "desc": "Continuous single-body 20AWG (-) tap from NegIn -> Carrier PDU v3 J1 XT30 (-)"
+    "desc": "Continuous single-body 20AWG (-) tap from NegIn bus -> Carrier PDU v3.1 J1 XT30 (-)"
   },
   "Cable_12S_SplitLoop_Red": {
-    "cad_length_mm": 365.08,
+    "cad_length_mm": 242.06,
     "diameter_mm": 5.5,
     "awg": "8AWG",
-    "desc": "Continuous single-body 12S (+) 8AWG M22759/16-8 ETFE dome U-loop: Rear ESC -> XT90-S (+)"
+    "desc": "Compact aft service 8AWG ETFE (+) arch: MAD ESC BAT+ tab -> Aft Service XT90 (+)"
   },
   "Cable_12S_SplitLoop_Blk": {
-    "cad_length_mm": 416.09,
+    "cad_length_mm": 315.09,
     "diameter_mm": 5.5,
     "awg": "8AWG",
-    "desc": "Continuous single-body 12S (-) 8AWG M22759/16-8 ETFE dome U-loop: Rear ESC -> XT90-S (-)"
+    "desc": "Compact aft service 8AWG ETFE (-) arch: MAD ESC GND tab -> Aft Service XT90 (-)"
   },
   "Wire_IntESC_DShot": {
-    "cad_length_mm": 344.71,
+    "cad_length_mm": 234.91,
     "diameter_mm": 3.8,
     "awg": "26AWG\u00d76",
-    "desc": "Continuous single-body ESC 4xDShot+GND+Telem U-loop (real \u00d83.8mm, VBAT depinned!)"
+    "desc": "Compact aft ESC 4xDShot+GND+Telem loop from bottom 8-pin JST-SH (VBAT depinned!)"
   },
   "Wire_IntLumen_PWM": {
-    "cad_length_mm": 404.23,
+    "cad_length_mm": 286.14,
     "diameter_mm": 1.6,
     "awg": "24AWG",
-    "desc": "Continuous single-body Lumen PWM dimming real \u00d81.6mm -> PDU Micro-Fit"
-  },
-  "Wire_IntTether_Yel": {
-    "cad_length_mm": 409.74,
-    "diameter_mm": 2.4,
-    "awg": "26AWG 1pr",
-    "desc": "Continuous single-body Fathom HomePlug pair real \u00d82.4mm -> PDU Micro-Fit"
+    "desc": "Compact Lumen PWM dimming real \u00d81.6mm -> PDU J2 Micro-Fit"
   },
   "Wire_IntLumen_PwrNeg": {
-    "cad_length_mm": 420.33,
+    "cad_length_mm": 295.89,
     "diameter_mm": 2.3,
     "awg": "18AWG",
-    "desc": "Continuous single-body Lumen GND real \u00d82.3mm 18AWG -> PDU Micro-Fit"
+    "desc": "Compact Lumen GND real \u00d82.3mm 18AWG -> PDU J2 Micro-Fit"
   },
   "Wire_IntLumen_PwrPos": {
-    "cad_length_mm": 425.68,
+    "cad_length_mm": 295.97,
     "diameter_mm": 2.3,
     "awg": "18AWG",
-    "desc": "Continuous single-body Lumen +12V real \u00d82.3mm 18AWG -> PDU Micro-Fit"
+    "desc": "Compact Lumen +12V real \u00d82.3mm 18AWG -> PDU J2 Micro-Fit"
   },
-  "Wire_PDU_ToFC_DShot": {
-    "cad_length_mm": 4.6,
-    "diameter_mm": 3.6,
-    "awg": "26AWG\u00d77",
-    "desc": "Keyed JST-SH 7-wire bundle (real \u00d83.6mm; J3 Pin 1 VBAT NC!)"
-  },
-  "Wire_PDU_ToFC_12V_Pos": {
-    "cad_length_mm": 4.6,
-    "diameter_mm": 1.8,
-    "awg": "20AWG",
-    "desc": "12V (+) regulated JST-GH jumper (real \u00d81.8mm 20AWG -> Lucid H7 FC)"
-  },
-  "Wire_PDU_ToFC_12V_Neg": {
-    "cad_length_mm": 4.6,
-    "diameter_mm": 1.8,
-    "awg": "20AWG",
-    "desc": "12V (-) GND JST-GH jumper (real \u00d81.8mm 20AWG -> Lucid H7 FC)"
+  "Wire_IntTether_Yel": {
+    "cad_length_mm": 305.71,
+    "diameter_mm": 2.4,
+    "awg": "26AWG 1pr",
+    "desc": "Compact Fathom Slim HomePlug pair real \u00d82.4mm -> PDU J2 Micro-Fit"
   },
   "Wire_PDU_ToFathomX": {
-    "cad_length_mm": 44.6,
+    "cad_length_mm": 14.6,
     "diameter_mm": 3.6,
     "awg": "20G\u00d72+26G\u00d72",
-    "desc": "Combined 12V + HomePlug 4-wire sleeve (real \u00d83.6mm -> Fathom-X)"
-  },
-  "Wire_PDU_ToPi_5V_Pos": {
-    "cad_length_mm": 148.3,
-    "diameter_mm": 2.3,
-    "awg": "18AWG",
-    "desc": "5V 5A BEC (+) rail in +Y raceway (real \u00d82.3mm 18AWG -> Pi GPIO 5V)"
-  },
-  "Wire_PDU_ToPi_5V_Neg": {
-    "cad_length_mm": 148.3,
-    "diameter_mm": 2.3,
-    "awg": "18AWG",
-    "desc": "5V 5A BEC (-) GND rail in +Y raceway (real \u00d82.3mm 18AWG -> Pi GPIO GND)"
-  },
-  "Wire_FC_ToPi_USB": {
-    "cad_length_mm": 52.6,
-    "diameter_mm": 3.2,
-    "awg": "28AWG\u00d74 Shld",
-    "desc": "Direct MAVLink shielded USB cable (real \u00d83.2mm -> Pi 4B/5 USB-A)"
+    "desc": "Short 15mm combined 12V + HomePlug sleeve: PDU J5 -> Fathom-X"
   },
   "Wire_FathomX_ToPi_Eth": {
-    "cad_length_mm": 17.0,
+    "cad_length_mm": 12.0,
     "diameter_mm": 3.8,
     "awg": "Cat5e Slim",
-    "desc": "Direct RJ45-to-RJ45 slim Ethernet patch (real \u00d83.8mm, no OTG!)"
+    "desc": "Direct 12mm RJ45-to-RJ45 slim Ethernet patch: Fathom-X -> Pi 5"
   },
-  "Wire_IntCam_USB": {
-    "cad_length_mm": 153.46,
+  "Wire_PDU_ToPi_5V_Pos": {
+    "cad_length_mm": 152.67,
+    "diameter_mm": 2.3,
+    "awg": "18AWG",
+    "desc": "5V 5A BEC (+) rail: PDU J6 -> +Y recessed trough -> Pi 5 GPIO +5V"
+  },
+  "Wire_PDU_ToPi_5V_Neg": {
+    "cad_length_mm": 159.59,
+    "diameter_mm": 2.3,
+    "awg": "18AWG",
+    "desc": "5V 5A BEC (-) GND rail: PDU J6 -> +Y recessed trough -> Pi 5 GPIO GND"
+  },
+  "Wire_PDU_ToFC_DShot": {
+    "cad_length_mm": 205.42,
+    "diameter_mm": 3.6,
+    "awg": "26AWG\u00d77",
+    "desc": "Sleeved +Y signal loom: PDU J3 (P1 NC!) -> FRONT Lucid H7 FC"
+  },
+  "Wire_PDU_ToFC_12V_Pos": {
+    "cad_length_mm": 233.14,
+    "diameter_mm": 1.8,
+    "awg": "20AWG",
+    "desc": "12V (+) regulated tucked +Y loom: PDU J4 -> FRONT Lucid H7 FC"
+  },
+  "Wire_PDU_ToFC_12V_Neg": {
+    "cad_length_mm": 237.11,
+    "diameter_mm": 1.8,
+    "awg": "20AWG",
+    "desc": "12V (-) GND tucked +Y loom: PDU J4 -> FRONT Lucid H7 FC"
+  },
+  "Wire_FC_ToPi_USB": {
+    "cad_length_mm": 133.09,
     "diameter_mm": 3.2,
     "awg": "28AWG\u00d74 Shld",
-    "desc": "Shielded USB 2.0 camera cable (real \u00d83.2mm -> over Pi -> Cam JST-PH)"
+    "desc": "MAVLink UART cable (-Y lane): Pi 5 -> FRONT Lucid H7 FC TELEM1 (USB-C stays open!)"
+  },
+  "Wire_IntCam_USB": {
+    "cad_length_mm": 226.23,
+    "diameter_mm": 3.2,
+    "awg": "28AWG\u00d74 Shld",
+    "desc": "Shielded USB 2.0 camera cable (tucked -Y clear of Pi 5 Active Cooler -> Cam JST-PH)"
+  },
+  "Wire_ReedSwitch_Reset": {
+    "cad_length_mm": 270.36,
+    "diameter_mm": 2.2,
+    "awg": "24AWG\u00d72",
+    "desc": "Starboard-side dome Littelfuse 59140-1-S-02-A reed switch twisted pair (tucked +Y -> Carrier PDU v3.1 J9 JST-GH 2P)"
   }
 }

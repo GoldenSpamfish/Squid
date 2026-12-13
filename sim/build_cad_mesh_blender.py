@@ -1,20 +1,25 @@
-"""Build glass-smooth WebGL2 binary CAD mesh (`squid_v88_cad.bin`) using Blender 4.4 QEM decimation.
+"""Build glass-smooth high-res WebGL2 binary CAD meshes (`squid_v88_cad.bin` & `squid_prop_cad.bin`)
+using Blender 4.4 Garland-Heckbert QEM decimation (`DECIMATE` COLLAPSE + crease `EDGE_SPLIT`).
 
 Run via:
-  "C:\Program Files\Blender Foundation\Blender 4.4\blender.exe" --background --python sim\build_cad_mesh_blender.py
+  "C:\\Program Files\\Blender Foundation\\Blender 4.4\\blender.exe" --background --python sim\\build_cad_mesh_blender.py
 
-Replaces coarse voxel vertex clustering (which crumpled thin-walled Kort shrouds and dome shells)
-with true Garland-Heckbert Quadric Error Metrics (`DECIMATE` COLLAPSE) + `EDGE_SPLIT` (35 deg)
-crease-aware smooth normals across all 44 pristine B-Rep STLs from SolidCraft's STL cache.
+Key Guarantees:
+  1. Reads the canonical active exterior body list directly from `system.yaml` (`fluids.cfd.body_groups`),
+     so stale/deleted parts from older CAD versions can NEVER leak into the 3D cockpit mesh.
+  2. Excludes `Ref_Propeller_Hub` / `Ref_Propeller_Blade_*` from the static hull mesh and exports them
+     centered at local (0,0,0) into `sim/squid_prop_cad.bin` so all 4 real CAD Kaplan propellers spin live!
+  3. Dynamically anchors internal camera optics & tail strain-relief boot to `system.yaml` `fluids.cg_mm`.
 """
 
 from __future__ import annotations
 
 import math
 from pathlib import Path
+import re
 import struct
 import time
-from typing import List, Tuple
+from typing import Dict, List, Set, Tuple
 
 import bmesh
 import bpy
@@ -23,18 +28,57 @@ import numpy as np
 SIM_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SIM_DIR.parent
 OUT_BIN = SIM_DIR / "squid_v88_cad.bin"
+OUT_PROP_BIN = SIM_DIR / "squid_prop_cad.bin"
+
+# Exact UR propeller CAD center in mm (Ref_Propeller_Hub X=[-245.5,-211.5], Y/Z=[69.50,117.18])
+PROP_CENTER_CAD_MM = np.array([-228.5, 93.34, 93.34], dtype=np.float64)
+PROP_BODIES = [
+    "Ref_Propeller_Hub",
+    "Ref_Propeller_Blade_1",
+    "Ref_Propeller_Blade_2",
+    "Ref_Propeller_Blade_3",
+]
 
 
-def _read_cg_frd_m() -> np.ndarray:
-    """Parse fluids.cg_mm from system.yaml without requiring PyYAML inside Blender's Python."""
-    txt = (PROJECT_ROOT / "system.yaml").read_text(encoding="utf-8")
-    for line in txt.splitlines():
+def _safe_filename(name: str) -> str:
+    """Match antigravity_cad.fea_check._safe_filename exactly."""
+    return re.sub(r"[^A-Za-z0-9_.-]", "_", str(name).strip())
+
+
+def _parse_system_yaml_no_pyyaml() -> Tuple[np.ndarray, List[str]]:
+    """Parse `fluids.cg_mm` and `fluids.cfd.body_groups` from system.yaml without requiring PyYAML in Blender."""
+    lines = (PROJECT_ROOT / "system.yaml").read_text(encoding="utf-8").splitlines()
+    cg_frd = np.array([-0.1254, 0.0, 0.0045], dtype=np.float64)
+    for line in lines:
         s = line.strip()
         if s.startswith("cg_mm:"):
             inside = s.split("[", 1)[1].split("]", 1)[0]
             vals = [float(x.strip()) for x in inside.split(",")]
-            return np.array([vals[0], -vals[1], -vals[2]], dtype=np.float64) / 1000.0
-    return np.array([-0.1508, 0.0, 0.0116], dtype=np.float64)
+            cg_frd = np.array([vals[0], -vals[1], -vals[2]], dtype=np.float64) / 1000.0
+            break
+
+    body_names: List[str] = []
+    in_bg = False
+    bg_indent = -1
+    for line in lines:
+        raw = line.split("#", 1)[0].rstrip()
+        if not raw.strip():
+            continue
+        indent = len(raw) - len(raw.lstrip(" "))
+        s = raw.strip()
+        if s == "body_groups:":
+            in_bg = True
+            bg_indent = indent
+            continue
+        if in_bg:
+            if indent <= bg_indent:
+                in_bg = False
+                continue
+            if s.startswith("- "):
+                val = s[2:].strip().strip('"').strip("'")
+                if val:
+                    body_names.append(val)
+    return cg_frd, body_names
 
 
 def _find_stl_cache_dir() -> Path:
@@ -46,42 +90,64 @@ def _find_stl_cache_dir() -> Path:
 
 
 def _part_spec(stem: str) -> Tuple[Tuple[float, float, float, float], int, float, str]:
-    """Return ((r,g,b,a), target_tris, crease_deg, layer: 'opaque'|'glass'|'lens')."""
+    """Return ((r,g,b,a), target_tris, crease_deg, layer: 'opaque'|'glass'|'lens').
+
+    High-resolution QEM triangle budgets preserve every G2 R=2mm fillet, NACA motor scoop,
+    recessed chin Lumen scoop, flush stainless ballast bar, and MARIN Kort 19A nozzle lip.
+    """
     s = stem.lower()
     if "ref_wte_dome" in s:
-        return (0.76, 0.90, 0.96, 0.28), 3800, 75.0, "glass"
+        return (0.76, 0.90, 0.96, 0.26), 6000, 75.0, "glass"
     if "ref_lumen_r2_lens" in s:
-        return (0.45, 0.88, 1.00, 1.00), 1700, 60.0, "lens"
+        return (0.36, 0.84, 1.00, 1.00), 2000, 60.0, "lens"
     if "ref_lumen_r2" in s:
-        return (0.16, 0.18, 0.21, 1.00), 2200, 35.0, "opaque"
+        return (0.14, 0.16, 0.19, 1.00), 5000, 35.0, "opaque"
     if "quadshroud" in s:
-        return (0.17, 0.19, 0.22, 1.00), 6500, 35.0, "opaque"
+        return (0.15, 0.17, 0.20, 1.00), 11500, 34.0, "opaque"
     if "motor_nosecone" in s or "motor_aftspinner" in s:
-        return (0.27, 0.30, 0.34, 1.00), 2200, 40.0, "opaque"
+        return (0.24, 0.27, 0.31, 1.00), 4200, 40.0, "opaque"
     if "ref_f5085_motor" in s:
-        return (0.34, 0.37, 0.42, 1.00), 2000, 32.0, "opaque"
-    if "motor_nosebackplate" in s:
-        return (0.24, 0.27, 0.31, 1.00), 900, 32.0, "opaque"
-    if "ref_wte_tube" in s:
-        return (0.26, 0.29, 0.34, 1.00), 2800, 40.0, "opaque"
-    if "ref_wte_flange" in s or "ref_wte_endcap" in s:
+        return (0.31, 0.34, 0.39, 1.00), 3600, 32.0, "opaque"
+    if "spinner_nosebackplate" in s or "motor_nosebackplate" in s:
         return (0.22, 0.25, 0.29, 1.00), 2400, 32.0, "opaque"
+    if "ref_wte_tube" in s:
+        return (0.24, 0.27, 0.32, 1.00), 4000, 40.0, "opaque"
+    if "ref_wte_flange" in s or "ref_wte_endcap" in s:
+        return (0.20, 0.23, 0.27, 1.00), 3600, 32.0, "opaque"
     if "ref_ballast" in s:
-        return (0.40, 0.43, 0.47, 1.00), 1200, 32.0, "opaque"
+        # Brushed SS316 stainless steel flush belly ballast bars (matching v95_belly_closeup.png)
+        return (0.56, 0.59, 0.63, 1.00), 3200, 30.0, "opaque"
     if "tailboom_aft" in s:
-        return (0.17, 0.19, 0.22, 1.00), 3200, 38.0, "opaque"
-    if "dorsal" in s or "cowl" in s or "nose_bezel" in s:
-        return (0.19, 0.21, 0.24, 1.00), 3200, 35.0, "opaque"
-    if "foreblend" in s or "tailboom_mid" in s:
-        return (0.17, 0.19, 0.22, 1.00), 3400, 35.0, "opaque"
-    return (0.18, 0.20, 0.23, 1.00), 2200, 35.0, "opaque"
+        return (0.15, 0.17, 0.20, 1.00), 12000, 38.0, "opaque"
+    if "tailboom_mid" in s:
+        return (0.15, 0.17, 0.20, 1.00), 11000, 36.0, "opaque"
+    if "nose_bezel" in s:
+        return (0.17, 0.19, 0.22, 1.00), 10000, 34.0, "opaque"
+    if "foreblend_nose_lower" in s or "foreblend_aft_lower" in s:
+        return (0.15, 0.17, 0.20, 1.00), 18500, 34.0, "opaque"
+    if "foreblend_nose_upper" in s or "foreblend_aft_upper" in s:
+        return (0.15, 0.17, 0.20, 1.00), 14500, 35.0, "opaque"
+    return (0.16, 0.18, 0.21, 1.00), 4000, 35.0, "opaque"
 
 
-def _add_internal_camera_and_tail_accent() -> np.ndarray:
-    """Smooth-normal internal UVC lens behind clear dome + subtle nose collar + aft strain-relief sleeve."""
+def _add_internal_camera_and_tail_accent(cg_frd: np.ndarray) -> np.ndarray:
+    """Smooth-normal internal UVC camera optic inside clear nose dome + yellow Fathom tail strain-relief."""
     verts: List[float] = []
 
-    def add_smooth_cyl_x(x0: float, x1: float, r0: float, r1: float, cy: float, cz: float, segs: int, col: Tuple[float, ...], cap_front: bool = True) -> None:
+    def c2f(x_mm: float, y_mm: float, z_mm: float) -> np.ndarray:
+        return np.array([x_mm, -y_mm, -z_mm], dtype=np.float64) / 1000.0 - cg_frd
+
+    def add_smooth_cyl_x(
+        x0: float,
+        x1: float,
+        r0: float,
+        r1: float,
+        cy: float,
+        cz: float,
+        segs: int,
+        col: Tuple[float, ...],
+        cap_front: bool = True,
+    ) -> None:
         slope = (r0 - r1) / max(abs(x1 - x0), 1e-5)
         for i in range(segs):
             a0 = 2.0 * math.pi * i / segs
@@ -103,26 +169,29 @@ def _add_internal_camera_and_tail_accent() -> np.ndarray:
                 for p in (ctr, p10, p11):
                     verts.extend([p[0], p[1], p[2], 1.0, 0.0, 0.0, col[0], col[1], col[2], col[3]])
 
-    # Internal camera barrel + dark sapphire lens inside clear acrylic dome
-    add_smooth_cyl_x(0.320, 0.368, 0.025, 0.019, 0.0, -0.0116, 28, (0.10, 0.11, 0.13, 1.0), True)
-    add_smooth_cyl_x(0.368, 0.374, 0.014, 0.013, 0.0, -0.0116, 28, (0.18, 0.45, 0.68, 1.0), True)
-    # Crisp high-vis burnt-orange orientation ring at front WTE flange
-    add_smooth_cyl_x(0.328, 0.338, 0.0605, 0.0605, 0.0, -0.0116, 40, (0.92, 0.42, 0.11, 1.0), False)
-    # Smooth tapered yellow Fathom strain-relief boot at exact aft tail-tip (-0.592 .. -0.540 m FRD)
-    add_smooth_cyl_x(-0.592, -0.540, 0.0060, 0.0105, 0.0, -0.0116, 24, (0.95, 0.78, 0.14, 1.0), False)
+    # Internal camera barrel + dark sapphire lens behind V9.5 clear acrylic dome (CAD X=+195..+225 mm)
+    p_cam0 = c2f(195.0, 0.0, 0.0)
+    p_cam1 = c2f(220.0, 0.0, 0.0)
+    p_lens = c2f(226.0, 0.0, 0.0)
+    add_smooth_cyl_x(float(p_cam0[0]), float(p_cam1[0]), 0.025, 0.019, float(p_cam0[1]), float(p_cam0[2]), 32, (0.10, 0.11, 0.13, 1.0), True)
+    add_smooth_cyl_x(float(p_cam1[0]), float(p_lens[0]), 0.014, 0.013, float(p_cam0[1]), float(p_cam0[2]), 32, (0.16, 0.44, 0.68, 1.0), True)
+
+    # Smooth tapered yellow Fathom tether strain-relief boot at exact V9.5 aft tail-tip (CAD X=-745..-690 mm)
+    p_tail0 = c2f(-745.0, 0.0, 0.0)
+    p_tail1 = c2f(-690.0, 0.0, 0.0)
+    add_smooth_cyl_x(float(p_tail0[0]), float(p_tail1[0]), 0.0052, 0.0098, float(p_tail0[1]), float(p_tail0[2]), 24, (0.95, 0.78, 0.14, 1.0), False)
 
     return np.asarray(verts, dtype=np.float32).reshape(-1, 10)
 
 
 def _process_stl_in_blender(
     stl_path: Path,
-    cg_frd: np.ndarray,
+    origin_frd: np.ndarray,
     col: Tuple[float, float, float, float],
     target_tris: int,
     crease_deg: float,
 ) -> Tuple[np.ndarray, int, int]:
     """Import pristine binary STL, weld exact coincident verts, QEM decimate, crease-split & extract smooth normals."""
-    # Start clean scene
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.wm.stl_import(filepath=str(stl_path), use_facet_normal=False, use_mesh_validate=False)
     obj = bpy.context.selected_objects[0]
@@ -130,7 +199,7 @@ def _process_stl_in_blender(
     me = obj.data
     in_tris = len(me.polygons)
 
-    # 1. Weld only exact coincident STL vertices (0.008 mm in STL mm space — never collapses 3-4mm walls!)
+    # 1. Weld only exact coincident STL vertices (0.008 mm in STL mm space — never collapses thin walls!)
     bm = bmesh.new()
     bm.from_mesh(me)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.008)
@@ -139,22 +208,22 @@ def _process_stl_in_blender(
     bm.free()
     me.update()
 
-    # 2. Garland-Heckbert QEM Collapse Decimate (preserves curvature, silhouette & thin walls cleanly!)
+    # 2. Garland-Heckbert QEM Collapse Decimate
     cur_tris = len(me.polygons)
     if cur_tris > target_tris and target_tris > 0:
-        ratio = max(0.012, min(1.0, float(target_tris) / float(cur_tris)))
+        ratio = max(0.015, min(1.0, float(target_tris) / float(cur_tris)))
         mod_dec = obj.modifiers.new(name="QEM", type="DECIMATE")
         mod_dec.decimate_type = "COLLAPSE"
         mod_dec.ratio = ratio
         mod_dec.use_collapse_triangulate = True
 
-    # 3. Sharp-edge crease splitting (splits ONLY edges sharper than crease_deg so flat caps stay crisp & curves stay glass-smooth!)
+    # 3. Sharp-edge crease splitting (splits ONLY edges sharper than crease_deg!)
     mod_split = obj.modifiers.new(name="CreaseSplit", type="EDGE_SPLIT")
     mod_split.use_edge_angle = True
     mod_split.split_angle = math.radians(crease_deg)
     mod_split.use_edge_sharp = False
 
-    # 4. Smooth-shade all faces (after EDGE_SPLIT, every smooth patch gets exact continuous smooth normals!)
+    # 4. Smooth-shade all faces (post EDGE_SPLIT, every smooth patch gets exact continuous smooth normals!)
     me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
 
     depsgraph = bpy.context.evaluated_depsgraph_get()
@@ -168,7 +237,6 @@ def _process_stl_in_blender(
         eval_obj.to_mesh_clear()
         return np.zeros((0, 10), dtype=np.float32), in_tris, 0
 
-    # Extract vertex positions & smooth vertex normals (post EDGE_SPLIT, vertex normals ARE crease-aware!)
     n_verts_mesh = len(eval_me.vertices)
     v_co = np.empty(n_verts_mesh * 3, dtype=np.float64)
     eval_me.vertices.foreach_get("co", v_co)
@@ -178,18 +246,17 @@ def _process_stl_in_blender(
     eval_me.vertices.foreach_get("normal", v_no)
     v_no = v_no.reshape(-1, 3)
 
-    # Loop triangle vertex indices
     tri_v_idx = np.empty(n_tris * 3, dtype=np.int32)
     eval_me.loop_triangles.foreach_get("vertices", tri_v_idx)
 
     pos_cad_mm = v_co[tri_v_idx]
     norm_cad = v_no[tri_v_idx]
 
-    # CAD mm -> Body FRD meters centered on CG: (x, -y, -z)/1000 - cg_frd (det = +1 -> preserves CCW winding!)
+    # CAD mm -> Body FRD meters centered on origin_frd: (x, -y, -z)/1000 - origin_frd (det = +1 -> preserves CCW winding!)
     pos_frd = np.empty_like(pos_cad_mm, dtype=np.float32)
-    pos_frd[:, 0] = (pos_cad_mm[:, 0] / 1000.0 - cg_frd[0]).astype(np.float32)
-    pos_frd[:, 1] = (-pos_cad_mm[:, 1] / 1000.0 - cg_frd[1]).astype(np.float32)
-    pos_frd[:, 2] = (-pos_cad_mm[:, 2] / 1000.0 - cg_frd[2]).astype(np.float32)
+    pos_frd[:, 0] = (pos_cad_mm[:, 0] / 1000.0 - origin_frd[0]).astype(np.float32)
+    pos_frd[:, 1] = (-pos_cad_mm[:, 1] / 1000.0 - origin_frd[1]).astype(np.float32)
+    pos_frd[:, 2] = (-pos_cad_mm[:, 2] / 1000.0 - origin_frd[2]).astype(np.float32)
 
     norm_frd = np.empty_like(norm_cad, dtype=np.float32)
     norm_frd[:, 0] = norm_cad[:, 0].astype(np.float32)
@@ -205,12 +272,72 @@ def _process_stl_in_blender(
     return interleaved, in_tris, n_tris
 
 
+def _build_spinning_prop_binary(stl_dir: Path) -> None:
+    """Pack real CAD UR propeller (Ref_Propeller_Hub + Blade_1..3) centered at (0,0,0) into squid_prop_cad.bin."""
+    prop_origin_frd = np.array(
+        [PROP_CENTER_CAD_MM[0], -PROP_CENTER_CAD_MM[1], -PROP_CENTER_CAD_MM[2]], dtype=np.float64
+    ) / 1000.0
+    chunks: List[np.ndarray] = []
+    tot_in = 0
+    tot_out = 0
+    for bname in PROP_BODIES:
+        sf = stl_dir / f"{_safe_filename(bname)}.stl"
+        if not sf.exists():
+            continue
+        is_hub = "hub" in bname.lower()
+        # Signature Blue Robotics cobalt-blue hub & blades matching v95_hero_front.png
+        col = (0.14, 0.44, 0.78, 1.00) if is_hub else (0.18, 0.50, 0.84, 1.00)
+        tgt = 2400 if is_hub else 1800
+        arr, n_in, n_out = _process_stl_in_blender(sf, prop_origin_frd, col, tgt, 38.0)
+        tot_in += n_in
+        tot_out += n_out
+        if arr.shape[0] > 0:
+            chunks.append(arr)
+
+    if not chunks:
+        print("[Blender QEM Packer] WARNING: No Ref_Propeller_* STLs found; skipping squid_prop_cad.bin")
+        return
+
+    prop_arr = np.vstack(chunks)
+    hdr = struct.pack("<4sI", b"SQPR", int(prop_arr.shape[0]))
+    OUT_PROP_BIN.write_bytes(hdr + prop_arr.tobytes())
+    kb = OUT_PROP_BIN.stat().st_size / 1024.0
+    print(f"[Blender QEM Packer] Wrote {OUT_PROP_BIN.name}: {tot_in:,} -> {tot_out:,} CAD prop tris | {kb:.1f} KB")
+
+
 def main() -> None:
     t0 = time.perf_counter()
-    cg_frd = _read_cg_frd_m()
+    cg_frd, body_names = _parse_system_yaml_no_pyyaml()
     stl_dir = _find_stl_cache_dir()
-    stl_files = sorted(stl_dir.glob("*.stl"))
-    print(f"[Blender QEM Packer] Processing {len(stl_files)} B-Rep STLs from {stl_dir.name} (CG FRD={np.round(cg_frd,4)} m)")
+
+    # Map strictly to active system.yaml fluids.cfd.body_groups (excluding spinning prop hubs!)
+    stl_by_stem: Dict[str, Path] = {p.stem: p for p in stl_dir.glob("*.stl")}
+    selected_files: List[Path] = []
+    seen_stems: Set[str] = set()
+    missing: List[str] = []
+
+    if body_names:
+        for bname in body_names:
+            if "ref_propeller_" in bname.lower():
+                continue  # Rendered live as spinning real CAD propellers via squid_prop_cad.bin!
+            stem = _safe_filename(bname)
+            if stem in seen_stems:
+                continue
+            sf = stl_by_stem.get(stem)
+            if sf is not None:
+                selected_files.append(sf)
+                seen_stems.add(stem)
+            else:
+                missing.append(bname)
+    else:
+        selected_files = sorted(p for p in stl_dir.glob("*.stl") if "ref_propeller_" not in p.stem.lower())
+
+    print(
+        f"[Blender QEM Packer] Packing {len(selected_files)} active V9.5 B-Rep STLs "
+        f"from {stl_dir.name} (CG FRD={np.round(cg_frd, 4)} m, missing={len(missing)})"
+    )
+    if missing:
+        print(f"  [WARN] Missing STLs: {missing}")
 
     opaque_chunks: List[np.ndarray] = []
     lens_chunks: List[np.ndarray] = []
@@ -218,7 +345,7 @@ def main() -> None:
     tot_in = 0
     tot_out = 0
 
-    for sf in stl_files:
+    for sf in selected_files:
         col, target_tris, crease_deg, layer = _part_spec(sf.stem)
         arr, n_in, n_out = _process_stl_in_blender(sf, cg_frd, col, target_tris, crease_deg)
         tot_in += n_in
@@ -232,7 +359,7 @@ def main() -> None:
         else:
             opaque_chunks.append(arr)
 
-    opaque_chunks.append(_add_internal_camera_and_tail_accent())
+    opaque_chunks.append(_add_internal_camera_and_tail_accent(cg_frd))
 
     opaque_arr = np.vstack(opaque_chunks) if opaque_chunks else np.zeros((0, 10), dtype=np.float32)
     lens_arr = np.vstack(lens_chunks) if lens_chunks else np.zeros((0, 10), dtype=np.float32)
@@ -240,6 +367,8 @@ def main() -> None:
 
     hdr = struct.pack("<4sIII", b"SQ3D", int(opaque_arr.shape[0]), int(lens_arr.shape[0]), int(glass_arr.shape[0]))
     OUT_BIN.write_bytes(hdr + opaque_arr.tobytes() + lens_arr.tobytes() + glass_arr.tobytes())
+
+    _build_spinning_prop_binary(stl_dir)
 
     dt = time.perf_counter() - t0
     kb = OUT_BIN.stat().st_size / 1024.0

@@ -22,7 +22,7 @@ from antigravity_cad import sc_client as SC
 sys.path.insert(0, str(Path(__file__).parent))
 from build_v8_part02_quadrant import quarter_circle_0dof
 
-ROOT = Path(r"C:\Users\RYAN-PERSONAL\Engineering\Squid")
+ROOT = Path(__file__).resolve().parent.parent
 PARTS_DIR = ROOT / "cad" / "parts"
 
 C_TIP_DARK   = "#1A1F27"
@@ -38,13 +38,12 @@ def build_part04_tailboom(cots_sc: Path, upper_sc: Path) -> Path:
         SC.add_param("tail_dome_base_x", "-685.0 mm"),
     ]
     cmds.append(SC.insert_design(cots_sc,  name="Ref_COTS_Core",   parent="root"))
-    cmds.append(SC.insert_design(upper_sc, name="Ref_Fairings_Up", parent="root"))
 
     # =========================================================================
     # 1. TAILBOOM AFT TORPEDO CONE + SPHERICAL DOME + EXTERNAL RADIAL BOLTS (X = -699.4 .. -465 mm!)
     # =========================================================================
     cmds.append(SC.new_component("Tailboom_Aft_Comp", parent="root", activate=True, grounded=True))
-    m = 132.0 / (2.0 ** 0.5)
+    m = 127.0 / (2.0 ** 0.5)
     cmds.extend([
         SC.offset_plane("YZ", "-685 mm", name="Pl_TA_T0"),
         SC.offset_plane("YZ", "-565 mm", name="Pl_TA_T1"),
@@ -53,13 +52,13 @@ def build_part04_tailboom(cots_sc: Path, upper_sc: Path) -> Path:
         SC.offset_plane("YZ", "-266 mm", name="Pl_TA_T3"),
         SC.offset_plane("YZ", "-238 mm", name="Pl_TA_T4"),
 
-        # Pure axisymmetric submarine teardrop fuselage matching Tailboom_Mid 100.000% (14.7mm solid wall at X=-465 slip-socket!)
+        # V9.8 True Convex Airfoil Torpedo Tail matching Tailboom_Mid 100.000% (R_max=98.0, R=54.5 @ X=-465, Ø66.6 slip-socket!)
         *quarter_circle_0dof("Pl_TA_T0",   "TA_SecT0",   12.20),
-        *quarter_circle_0dof("Pl_TA_T1",   "TA_SecT1",   31.50),
-        *quarter_circle_0dof("Pl_TA_Fore", "TA_SecFore", 54.00),
-        *quarter_circle_0dof("Pl_TA_T2",   "TA_SecT2",   86.50),
-        *quarter_circle_0dof("Pl_TA_T3",   "TA_SecT3",  103.50),
-        *quarter_circle_0dof("Pl_TA_T4",   "TA_SecT4",  103.50),
+        *quarter_circle_0dof("Pl_TA_T1",   "TA_SecT1",   31.80),
+        *quarter_circle_0dof("Pl_TA_Fore", "TA_SecFore", 54.50),
+        *quarter_circle_0dof("Pl_TA_T2",   "TA_SecT2",   87.00),
+        *quarter_circle_0dof("Pl_TA_T3",   "TA_SecT3",   98.00),
+        *quarter_circle_0dof("Pl_TA_T4",   "TA_SecT4",   98.00),
 
         SC.cmd("solid.loft",
                sections=[{"sketch": "TA_SecT0"}, {"sketch": "TA_SecT1"}, {"sketch": "TA_SecFore"},
@@ -93,33 +92,33 @@ def build_part04_tailboom(cots_sc: Path, upper_sc: Path) -> Path:
         SC.offset_plane("YZ", "-487.5 mm", name="Pl_TAP_SockEnd"),
 
         SC.cmd("sketch.create", plane="Pl_TAP_Tip", name="TAP_Sec0"),
-        SC.cmd("sketch.circle.center", center=[0.0, 0.0], diameter=22.0),
+        SC.cmd("sketch.circle.center", center=[0.0, 0.0], diameter=21.0),
         SC.cmd("sketch.constraint.coincident", a="c1.center", b="origin"),
-        SC.cmd("sketch.dimension", entities=["c1"], type="diameter", value="22 mm"),
+        SC.cmd("sketch.dimension", entities=["c1"], type="diameter", value="21 mm"),
         SC.cmd("sketch.finish"),
 
         SC.cmd("sketch.create", plane="Pl_TA_T1", name="TAP_Sec1"),
-        SC.cmd("sketch.circle.center", center=[0.0, 0.0], diameter=54.5),
+        SC.cmd("sketch.circle.center", center=[0.0, 0.0], diameter=54.0),
         SC.cmd("sketch.constraint.coincident", a="c1.center", b="origin"),
-        SC.cmd("sketch.dimension", entities=["c1"], type="diameter", value="54.5 mm"),
+        SC.cmd("sketch.dimension", entities=["c1"], type="diameter", value="54 mm"),
         SC.cmd("sketch.finish"),
 
         SC.cmd("sketch.create", plane="Pl_TAP_Step", name="TAP_Sec2"),
-        SC.cmd("sketch.circle.center", center=[0.0, 0.0], diameter=74.0),
+        SC.cmd("sketch.circle.center", center=[0.0, 0.0], diameter=69.0),
         SC.cmd("sketch.constraint.coincident", a="c1.center", b="origin"),
-        SC.cmd("sketch.dimension", entities=["c1"], type="diameter", value="74 mm"),
+        SC.cmd("sketch.dimension", entities=["c1"], type="diameter", value="69 mm"),
         SC.cmd("sketch.finish"),
 
         SC.cmd("sketch.create", plane="Pl_TAP_SockEnd", name="TAP_Sec3"),
-        SC.cmd("sketch.circle.center", center=[0.0, 0.0], diameter=78.6),
+        SC.cmd("sketch.circle.center", center=[0.0, 0.0], diameter=66.6),
         SC.cmd("sketch.constraint.coincident", a="c1.center", b="origin"),
-        SC.cmd("sketch.dimension", entities=["c1"], type="diameter", value="78.6 mm"),
+        SC.cmd("sketch.dimension", entities=["c1"], type="diameter", value="66.6 mm"),
         SC.cmd("sketch.finish"),
 
         SC.cmd("sketch.create", plane="Pl_TA_Fore", name="TAP_Sec4"),
-        SC.cmd("sketch.circle.center", center=[0.0, 0.0], diameter=78.6),
+        SC.cmd("sketch.circle.center", center=[0.0, 0.0], diameter=66.6),
         SC.cmd("sketch.constraint.coincident", a="c1.center", b="origin"),
-        SC.cmd("sketch.dimension", entities=["c1"], type="diameter", value="78.6 mm"),
+        SC.cmd("sketch.dimension", entities=["c1"], type="diameter", value="66.6 mm"),
         SC.cmd("sketch.finish"),
 
         SC.cmd("solid.loft", sections=[{"sketch": "TAP_Sec0"}, {"sketch": "TAP_Sec1"}],
@@ -139,17 +138,17 @@ def build_part04_tailboom(cots_sc: Path, upper_sc: Path) -> Path:
                operation="cut", targets=["Tailboom_Aft"]),
 
         # 4x 100% EXTERNALLY ACCESSIBLE Flush-Counterbored Radial M4 Mounting Holes (@ X=-476, 45/135/225/315 deg, Ø4.8mm ASA clearance)!
-        # Bolts straight through Tailboom_Aft outer wall (seat r=43.2 -> 3.9mm solid clamping shoulder!) into Tailboom_Mid tenon direct-thread pilots!
+        # Bolts straight through slim Tailboom_Aft outer wall (seat r=37.2 -> 3.9mm solid clamping shoulder!) into Tailboom_Mid tenon direct-thread pilots!
         *[
             SC.cmd("solid.cylinder", diameter=4.8, height=12.0,
-                   base=[-476.0, sy * 38.0 * INV_SQRT2, sz * 38.0 * INV_SQRT2],
+                   base=[-476.0, sy * 32.0 * INV_SQRT2, sz * 32.0 * INV_SQRT2],
                    axis=[0.0, sy * INV_SQRT2, sz * INV_SQRT2],
                    operation="cut", targets=["Tailboom_Aft"])
             for sy, sz in [(+1, +1), (-1, +1), (-1, -1), (+1, -1)]
         ],
         *[
             SC.cmd("solid.cylinder", diameter=7.8, height=20.0,
-                   base=[-476.0, sy * 43.2 * INV_SQRT2, sz * 43.2 * INV_SQRT2],
+                   base=[-476.0, sy * 37.2 * INV_SQRT2, sz * 37.2 * INV_SQRT2],
                    axis=[0.0, sy * INV_SQRT2, sz * INV_SQRT2],
                    operation="cut", targets=["Tailboom_Aft"])
             for sy, sz in [(+1, +1), (-1, +1), (-1, -1), (+1, -1)]
@@ -162,9 +161,8 @@ def build_part04_tailboom(cots_sc: Path, upper_sc: Path) -> Path:
         "Ref_WTE_Tube", "Ref_WTE_Flange_Fore", "Ref_WTE_Dome", "Ref_WTE_EndCap_Aft",
         "Ref_Pen_M14_UR", "Ref_Pen_M14_UL", "Ref_Pen_M14_LL", "Ref_Pen_M14_LR",
         "Ref_Pen_Tether", "Ref_Pen_Lumen", "Ref_Pen_Bar30", "Ref_Pen_Vent",
-        "Ref_LiPo_12S_Stick", "Ref_PiZero", "Ref_FC_LucidH7",
+        "Ref_LiPo_12S_Stick", "Ref_PiZero", "Ref_Pi5_ActiveCooler", "Ref_FC_LucidH7",
         "Ref_ESC_4in1", "Ref_Camera_USB", "Ref_Compass_IST8310", "Ref_Lumen_R2", "Ref_Lumen_R2_Lens",
-        "ForeBlend_Upper_R", "ForeBlend_Upper_L", "Tailboom_Mid_Upper_R", "Tailboom_Mid_Upper_L",
     ]
     cmds.append(SC.activate_component("root"))
     cmds.append(SC.remove_bodies(ref_bodies))

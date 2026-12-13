@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\RYAN-PERSONAL\\Engineering\\Squid\\electronics\\carrier_pdu\\kicad\\Squid_Carrier_PDU_v3.kicad_sch")
-		(date "2026-12-06T13:57:56")
+		(date "2026-12-08T11:56:16")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -24,7 +24,7 @@
 				)
 				(comment
 					(number "3")
-					(value "SAFETY: J3 Pin 1 (VBAT) = NC (NO 50.4V TO PIXHAWK/H7 FC!)")
+					(value "SAFETY: J3 Pin 1 (VBAT) = NC | J9 = Front-Dome Magnetic Reed Hard-Reset (U1 CTRL)")
 				)
 				(comment
 					(number "4")
@@ -99,7 +99,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3abbe507-71af-4478-8b02-cc05e3e65b9a")
+			(tstamps "8df12f8e-84bb-44a4-904d-f71a64413c7f")
 			(units
 				(unit
 					(name "A")
@@ -159,7 +159,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fc0b3529-31c4-496e-9e81-3f581f322c50")
+			(tstamps "ba2c6ce8-36b6-4517-b519-eca3d8acf203")
 			(units
 				(unit
 					(name "A")
@@ -219,7 +219,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "58d6b7af-7005-4b3f-ab0c-b9d73763fb2b")
+			(tstamps "a7d43469-5493-40b3-8763-937ea30bb70e")
 			(units
 				(unit
 					(name "A")
@@ -279,7 +279,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6a400986-399c-41a2-b2df-b9d68a3dbb29")
+			(tstamps "d6d09b26-7388-481e-91cc-4903768dc3d5")
 			(units
 				(unit
 					(name "A")
@@ -339,7 +339,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2b60ca20-bb88-4e4c-839e-a7ea9f7ab193")
+			(tstamps "63e7fde3-a5a1-465b-993e-fd0323ceab43")
 			(units
 				(unit
 					(name "A")
@@ -399,7 +399,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0061ad27-7ed5-41a9-a6a1-7e7294d7f016")
+			(tstamps "3c96383e-2f5a-4377-8097-c7469fe7301d")
 			(units
 				(unit
 					(name "A")
@@ -459,7 +459,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1605c62b-804f-4612-a93c-777e94dd3c74")
+			(tstamps "b319561c-f175-4c43-a6f2-fc3432f3ce2f")
 			(units
 				(unit
 					(name "A")
@@ -519,7 +519,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d9819e06-41af-4738-b00d-b5c6132e94a8")
+			(tstamps "36328045-5cea-4957-8d62-cba443ba08d7")
 			(units
 				(unit
 					(name "A")
@@ -579,7 +579,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "03ae9291-9360-4166-a644-e34a5643cfc0")
+			(tstamps "dc4a0761-b211-4e93-98c3-3dcdb0d1d7b1")
 			(units
 				(unit
 					(name "A")
@@ -639,7 +639,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2ab90675-09e2-4a76-a611-f6f5225bec35")
+			(tstamps "5d640266-889d-4cac-bade-00869b4036ca")
 			(units
 				(unit
 					(name "A")
@@ -699,7 +699,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b72453cc-0db3-428c-b0b6-f5429d6c1098")
+			(tstamps "153f4147-02b4-421a-b07e-42bf551656f4")
 			(units
 				(unit
 					(name "A")
@@ -759,7 +759,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "eecef354-f91e-44c1-993a-73069561249e")
+			(tstamps "183b1d54-2634-4cbd-aa69-0f4313198c78")
 			(units
 				(unit
 					(name "A")
@@ -819,7 +819,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "81403f88-9d81-4369-a00d-dafbbb8318aa")
+			(tstamps "1c4217ca-a365-4428-8196-cc74d266803a")
 			(units
 				(unit
 					(name "A")
@@ -879,7 +879,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b657d50f-4786-41bd-867d-ded78872a3b0")
+			(tstamps "f4488c95-9b5d-4611-a5cf-11349519b4aa")
 			(units
 				(unit
 					(name "A")
@@ -939,7 +939,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dd4e886d-5b22-417c-b2a8-19dca1817c63")
+			(tstamps "8c4aea1f-e294-45fc-b6ff-e3e659ea5596")
 			(units
 				(unit
 					(name "A")
@@ -999,7 +999,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f6885f24-1dcd-49bf-b19f-09e22bad7f46")
+			(tstamps "974bd4cd-9c44-4180-a0e5-557894b1ae28")
 			(units
 				(unit
 					(name "A")
@@ -1059,7 +1059,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ab3bb81b-3abf-4026-8fdf-247e47b83942")
+			(tstamps "a3fefd46-e679-43f6-9c0b-f0d2758d9bc0")
 			(units
 				(unit
 					(name "A")
@@ -1119,7 +1119,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8c1e3fd3-6a01-4218-b567-0876b45a9821")
+			(tstamps "930e5f9c-cd71-4c98-8e73-f53e28b3aaa2")
 			(units
 				(unit
 					(name "A")
@@ -1179,7 +1179,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dfba447a-55ba-43d4-94f3-96a5fb95c452")
+			(tstamps "cac06af4-aca8-4f2a-b4b8-c919f432f504")
 			(units
 				(unit
 					(name "A")
@@ -1239,7 +1239,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "640e4422-ac0f-4af9-b278-6dbe277ef2f5")
+			(tstamps "e763b277-4bf4-4ebf-87cf-ffa1705a84db")
 			(units
 				(unit
 					(name "A")
@@ -1299,7 +1299,67 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dbc38d4a-b534-4ded-ac94-68568cd81ad4")
+			(tstamps "638d6f79-ea32-4c37-a493-37c7c634e3de")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C23")
+			(value "100nF_50V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(datasheet "~")
+			(description "U1 Remote CTRL RF Bypass Cap (keeps reed cable EMI-quiet)")
+			(fields
+				(field
+					(name "MPN") "Murata GRM188R71H104KA93D")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "~")
+				(field
+					(name "Description") "U1 Remote CTRL RF Bypass Cap (keeps reed cable EMI-quiet)")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "Murata GRM188R71H104KA93D")
+			)
+			(property
+				(name "Sheetname")
+				(value "Squid_Carrier_PDU_v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Squid_Carrier_PDU_v3.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2d131802-3839-46e6-a122-956794bd4cfd")
 			(units
 				(unit
 					(name "A")
@@ -1359,7 +1419,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4feb719b-8b1c-46ae-afce-a9e7187ad312")
+			(tstamps "7996566a-ef5f-4b76-ba0e-10629df53d10")
 			(units
 				(unit
 					(name "A")
@@ -1419,7 +1479,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3b17ccc6-4c7d-41d8-bbe0-987e3d646d61")
+			(tstamps "fc83aa85-1c23-461c-b33a-1ec1fea79c79")
 			(units
 				(unit
 					(name "A")
@@ -1479,7 +1539,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8829248c-0fd7-40ed-af83-c0e5d9b7d540")
+			(tstamps "8b947f05-613d-403a-a6d4-5f2f1f20570d")
 			(units
 				(unit
 					(name "A")
@@ -1539,7 +1599,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "175fafea-6a94-4916-b909-043712544402")
+			(tstamps "f7ca1fd2-3c43-49e4-bfcc-a55cf30fc52f")
 			(units
 				(unit
 					(name "A")
@@ -1599,7 +1659,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "55da52ba-2cda-4813-b7af-bdd1f26dcbc6")
+			(tstamps "c4bde23b-fb94-4218-9b1a-ba3200f29e78")
 			(units
 				(unit
 					(name "A")
@@ -1689,7 +1749,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2c0c403e-b7dc-465f-a0ec-6ac0450d632f")
+			(tstamps "2e3aca9e-4cb1-416c-9aba-d30bd08930c5")
 			(units
 				(unit
 					(name "A")
@@ -1770,7 +1830,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7d7991d4-daa5-43f2-87fa-7cf1593f0108")
+			(tstamps "dabb1d1d-140d-4df1-8a5e-11d13af69e3e")
 			(units
 				(unit
 					(name "A")
@@ -1833,7 +1893,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "aba0a82f-8d6f-4bf9-b1cb-3d9976c36c15")
+			(tstamps "a53d7a84-6f4f-4311-a214-7643531192a4")
 			(units
 				(unit
 					(name "A")
@@ -1899,7 +1959,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "65e9b6a5-4aa5-48f1-a36d-9a1666e3038d")
+			(tstamps "31de136e-6801-475e-9189-2d73ad9c911c")
 			(units
 				(unit
 					(name "A")
@@ -1971,7 +2031,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "28d5de82-69fc-4969-8bfd-a00f28564d8f")
+			(tstamps "bb6c4927-3142-4b2e-8313-e7d4e2c9b406")
 			(units
 				(unit
 					(name "A")
@@ -2031,7 +2091,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3293c94f-9674-414d-a1fe-c808044c04ad")
+			(tstamps "07ec382a-2d47-4883-a4a6-02d535e32312")
 			(units
 				(unit
 					(name "A")
@@ -2050,6 +2110,69 @@
 						)
 						(pin
 							(num "5")
+						)
+						(pin
+							(num "MP")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J9")
+			(value "JST-GH_2P_ReedReset")
+			(footprint "Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal")
+			(datasheet "~")
+			(description "Front-Dome Magnetic Reed Switch Hard-Reset (Magnet 3s -> Cold-Reboots Pi 5 + FC + Fathom-X)")
+			(fields
+				(field
+					(name "MPN") "JST SM02B-GHS-TB")
+				(field
+					(name "Footprint") "Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal")
+				(field
+					(name "Datasheet") "~")
+				(field
+					(name "Description") "Front-Dome Magnetic Reed Switch Hard-Reset (Magnet 3s -> Cold-Reboots Pi 5 + FC + Fathom-X)")
+			)
+			(libsource
+				(lib "Connector_Generic_MountingPin")
+				(part "Conn_01x02_MountingPin")
+				(description "Generic connectable mounting pin connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "MPN")
+				(value "JST SM02B-GHS-TB")
+			)
+			(property
+				(name "Sheetname")
+				(value "Squid_Carrier_PDU_v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Squid_Carrier_PDU_v3.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??-1MP*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "10ab8fe7-c41b-45e4-a326-4cd51d52210b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
 						)
 						(pin
 							(num "MP")
@@ -2103,7 +2226,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2eb99396-c423-47c8-960e-2c2b446364c9")
+			(tstamps "d13ab417-b37e-4c9a-8715-adda97e37f06")
 			(units
 				(unit
 					(name "A")
@@ -2169,7 +2292,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1288ab32-1bcd-4be6-9b8a-0c61d7a14551")
+			(tstamps "e8207371-1f5c-44bb-9f69-ebed1610056d")
 			(units
 				(unit
 					(name "A")
@@ -2229,7 +2352,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ede5d50a-9307-4e9a-8046-566e86624988")
+			(tstamps "0cf8e42b-9462-4866-a09e-dea0c099ddeb")
 			(units
 				(unit
 					(name "A")
@@ -2289,7 +2412,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3ba4d843-19ca-4335-85fe-2ed6d5a7387c")
+			(tstamps "c4999ead-fbf9-4a65-8a02-6f9587bc23f7")
 			(units
 				(unit
 					(name "A")
@@ -2349,7 +2472,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1006207e-8554-4922-a1fa-4f17ba44f103")
+			(tstamps "273469b5-590b-498e-bae1-fa5d5a05f911")
 			(units
 				(unit
 					(name "A")
@@ -2409,7 +2532,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ce85c190-2704-40b3-b4fa-a6326fa3fcdc")
+			(tstamps "4e3b3d01-3fb8-40ee-9255-bfc273890951")
 			(units
 				(unit
 					(name "A")
@@ -2469,7 +2592,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1fc96146-938d-4ab5-b5ea-db9c1a16644d")
+			(tstamps "1dd20bc5-f19c-41cc-8896-110baed63e35")
 			(units
 				(unit
 					(name "A")
@@ -2522,7 +2645,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8271530c-5135-43bc-96ad-8f0abe313cff")
+			(tstamps "6fd0717a-b696-40c5-b07f-c3223b4d2541")
 			(units
 				(unit
 					(name "A")
@@ -2575,7 +2698,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5ab42ae6-5e0a-49b4-b0a7-9a0dcf4096b8")
+			(tstamps "f9da6b52-76ca-45fa-b977-a1b14107e6c3")
 			(units
 				(unit
 					(name "A")
@@ -2628,7 +2751,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7c693603-e628-4a69-8ff6-87e92086fa3b")
+			(tstamps "1dc49112-45ca-4ed0-8962-7e8315743fef")
 			(units
 				(unit
 					(name "A")
@@ -2681,7 +2804,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3238a1df-5ac7-4d4f-8ebc-86dcc8254e0a")
+			(tstamps "6d8ee494-92d0-40a2-98a4-5bbe57a0bfed")
 			(units
 				(unit
 					(name "A")
@@ -2741,7 +2864,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5e7991c3-45ae-405f-9fd2-632f49324333")
+			(tstamps "b9f20dbf-82b8-4079-8a3a-20fd5f6d7865")
 			(units
 				(unit
 					(name "A")
@@ -2801,7 +2924,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6fd772e9-b9bd-469f-8475-cee009af0b57")
+			(tstamps "89c6b3f9-e786-4c86-b4bb-d097f742d0e8")
 			(units
 				(unit
 					(name "A")
@@ -2861,7 +2984,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c58b4258-a779-49d9-be9e-852ef985a5ab")
+			(tstamps "67e3cd4c-1592-40ad-b901-97043cc57071")
 			(units
 				(unit
 					(name "A")
@@ -2921,7 +3044,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a2c025d1-386e-41e3-b905-c155bf235c97")
+			(tstamps "84174aee-1ddf-4f2c-be2c-9e25ee938262")
 			(units
 				(unit
 					(name "A")
@@ -2981,7 +3104,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f1b7c52e-0883-48e1-ba0e-840128e40db4")
+			(tstamps "581cf6b1-e73a-4df1-9954-86d0db35a738")
 			(units
 				(unit
 					(name "A")
@@ -3041,7 +3164,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b576f62c-70fd-4430-83f5-608035b53b21")
+			(tstamps "527efcdd-0070-4dda-8e00-5bd87757a0d5")
 			(units
 				(unit
 					(name "A")
@@ -3101,7 +3224,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3a1faba6-49a2-4880-b503-cac068a986c8")
+			(tstamps "1cedb79b-ba85-4688-abc0-c1b1d5958972")
 			(units
 				(unit
 					(name "A")
@@ -3161,7 +3284,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6219ad85-13be-4f57-9c11-4793e90dea3e")
+			(tstamps "d4c6fbd4-ff1b-436c-b1d2-9ab2c341409e")
 			(units
 				(unit
 					(name "A")
@@ -3221,7 +3344,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e0c48672-7731-47d6-b40c-614e93a91bfe")
+			(tstamps "e86667da-73d1-4592-8136-c71a4412e3d7")
 			(units
 				(unit
 					(name "A")
@@ -3281,7 +3404,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fd980b02-0879-40b3-ae5c-7e1825e1b65a")
+			(tstamps "71d8cb4f-fc5b-4d18-a65b-c459814afa3d")
 			(units
 				(unit
 					(name "A")
@@ -3341,7 +3464,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2ac49218-e8e2-4d3b-9fba-3c9c523fd61b")
+			(tstamps "30947432-1c52-40d6-bd9d-f0ad6f5a5e82")
 			(units
 				(unit
 					(name "A")
@@ -3401,7 +3524,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "03ce6fe0-4bd9-4cb5-bc5e-76e2e8649514")
+			(tstamps "fcb23714-71d6-48bd-9bd8-0e6061eb92d1")
 			(units
 				(unit
 					(name "A")
@@ -3461,7 +3584,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1fb50dd9-58e2-43de-a68a-222a4acc6b59")
+			(tstamps "5fb62abe-adce-4049-9db7-bd059a476dd9")
 			(units
 				(unit
 					(name "A")
@@ -3521,7 +3644,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9953ce9e-c280-4ac3-94f4-1af85bed8b04")
+			(tstamps "c079e8d3-3506-4fb5-807d-7ca8464c98ba")
 			(units
 				(unit
 					(name "A")
@@ -3581,7 +3704,67 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "17e08dc7-7a6d-450b-99e2-2920d966b8a9")
+			(tstamps "c127a6f3-f076-4eff-aaac-399a221c6347")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R19")
+			(value "100R")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(datasheet "~")
+			(description "Magnetic Reed Switch Surge Limiter & EMI Damper (U1 CTRL -> J9)")
+			(fields
+				(field
+					(name "MPN") "Yageo RC0603FR-07100RL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet") "~")
+				(field
+					(name "Description") "Magnetic Reed Switch Surge Limiter & EMI Damper (U1 CTRL -> J9)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "Yageo RC0603FR-07100RL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Squid_Carrier_PDU_v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Squid_Carrier_PDU_v3.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "de55fb78-ec42-40f9-9cee-08d39224c2ec")
 			(units
 				(unit
 					(name "A")
@@ -3641,7 +3824,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "35fa56ee-140f-42e2-90cc-4f3ec314c8e0")
+			(tstamps "4fd8b105-03ed-4939-9fe6-affd8546b67d")
 			(units
 				(unit
 					(name "A")
@@ -3713,7 +3896,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "bf0b7828-91db-427a-9ef5-4c9df0802811")
+			(tstamps "025097cf-3cea-4b63-a8df-2386a3e95428")
 			(units
 				(unit
 					(name "A")
@@ -3842,7 +4025,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f6000dc7-d0b5-48f6-9b42-86012d3d138e")
+			(tstamps "0f4770ec-b479-4476-800f-a9d32179b781")
 			(units
 				(unit
 					(name "A")
@@ -3926,8 +4109,8 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f52fe44c-ebb7-4289-92fa-04f772b214a8" "5fc0fbcc-eb64-4801-959f-ad74a2f49949"
-				"3d12a7b5-a1b1-4c79-89ba-0b8c0a136566"
+			(tstamps "f30adc68-fcea-4a2a-9a0b-5e1a1781132a" "8d6c5a54-ab31-4f47-b529-4716052ab9af"
+				"4e9a0c76-4cb8-4feb-ab94-a9f6e3cd11e8"
 			)
 			(units
 				(unit
@@ -5541,6 +5724,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C23")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C4")
 				(pin "2")
 				(pintype "passive")
@@ -5586,6 +5774,22 @@
 		)
 		(net
 			(code "18")
+			(name "/REED_RESET")
+			(class "Default")
+			(node
+				(ref "J9")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
 			(name "/SHUNT_N")
 			(class "Default")
 			(node
@@ -5606,7 +5810,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "20")
 			(name "/SHUNT_P")
 			(class "Default")
 			(node
@@ -5627,7 +5831,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "21")
 			(name "/TETHER_N")
 			(class "Default")
 			(node
@@ -5644,7 +5848,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
 			(name "/TETHER_P")
 			(class "Default")
 			(node
@@ -5661,7 +5865,28 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "23")
+			(name "/U1_CTRL")
+			(class "Default")
+			(node
+				(ref "C23")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "Remote_6")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "24")
 			(name "/V5_RAW")
 			(class "Default")
 			(node
@@ -5683,7 +5908,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "25")
 			(name "/V12_U2")
 			(class "Default")
 			(node
@@ -5726,7 +5951,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "26")
 			(name "/VBAT_CM")
 			(class "Default")
 			(node
@@ -5748,7 +5973,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "27")
 			(name "/VBAT_FILT")
 			(class "Default")
 			(node
@@ -5790,7 +6015,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "28")
 			(name "/VBAT_FUSED")
 			(class "Default")
 			(node
@@ -5816,7 +6041,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "29")
 			(name "/VBAT_RAW")
 			(class "Default")
 			(node
@@ -5832,7 +6057,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "30")
 			(name "/VBAT_SENSE")
 			(class "Default")
 			(node
@@ -5864,7 +6089,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "31")
 			(name "GND")
 			(class "GND_QUIET")
 			(node
@@ -6027,6 +6252,18 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "J9")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J9")
+				(pin "MP")
+				(pinfunction "MountPin_MP")
+				(pintype "passive")
+			)
+			(node
 				(ref "LED2")
 				(pin "1")
 				(pinfunction "K_1")
@@ -6176,7 +6413,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "32")
 			(name "Net-(LED1-A)")
 			(class "Default")
 			(node
@@ -6192,7 +6429,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "33")
 			(name "Net-(LED2-A)")
 			(class "Default")
 			(node
@@ -6208,7 +6445,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "34")
 			(name "Net-(LED3-A)")
 			(class "Default")
 			(node
@@ -6224,7 +6461,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "35")
 			(name "Net-(U2-CTRL)")
 			(class "Default")
 			(node
@@ -6240,7 +6477,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "36")
 			(name "unconnected-(J3-Pin_1-Pad1)")
 			(class "Default")
 			(node
@@ -6251,18 +6488,7 @@
 			)
 		)
 		(net
-			(code "35")
-			(name "unconnected-(U1-Remote-Pad6)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "6")
-				(pinfunction "Remote_6")
-				(pintype "input+no_connect")
-			)
-		)
-		(net
-			(code "36")
+			(code "37")
 			(name "unconnected-(U1-Trim-Pad4)")
 			(class "Default")
 			(node
@@ -6273,7 +6499,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "38")
 			(name "unconnected-(U2-NC-PadE2)")
 			(class "Default")
 			(node
@@ -6284,7 +6510,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "39")
 			(name "unconnected-(U2-PGood-PadD1)")
 			(class "Default")
 			(node
@@ -6295,7 +6521,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "40")
 			(name "unconnected-(U2-SEQ-PadE1)")
 			(class "Default")
 			(node
@@ -6306,7 +6532,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "41")
 			(name "unconnected-(U2-Trim-PadE5)")
 			(class "Default")
 			(node
@@ -6317,7 +6543,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "42")
 			(name "unconnected-(U3-~{Alert}-Pad3)")
 			(class "Default")
 			(node
@@ -6328,7 +6554,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "43")
 			(name "unconnected-(U4-Pad7)")
 			(class "Default")
 			(node
