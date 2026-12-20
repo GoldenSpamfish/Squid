@@ -320,9 +320,10 @@ def render_3d_scene_gl(
     height: int = 1000,
     fov_deg: float = 32.0,
     bg_rgb: Tuple[float, float, float] = (0.071, 0.071, 0.071),  # Exact #121212 dark engineering canvas!
+    transparent_bg: bool = False,
     samples: int = 8,
 ) -> np.ndarray:
-    """Render meshes via offscreen GPU OpenGL (MSAA FBO) and return an (H, W, 3) uint8 RGB image."""
+    """Render meshes via offscreen GPU OpenGL (MSAA FBO) and return uint8 RGB or straight-alpha RGBA."""
     if not glfw.init():
         raise RuntimeError("glfw.init() failed.")
     try:
@@ -364,8 +365,12 @@ def render_3d_scene_gl(
         GL.glEnable(GL.GL_MULTISAMPLE)
         GL.glEnable(GL.GL_DEPTH_TEST)
         GL.glEnable(GL.GL_BLEND)
-        GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
-        GL.glClearColor(bg_rgb[0], bg_rgb[1], bg_rgb[2], 1.0)
+        if transparent_bg:
+            GL.glBlendFuncSeparate(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA, GL.GL_ONE, GL.GL_ONE_MINUS_SRC_ALPHA)
+            GL.glClearColor(0.0, 0.0, 0.0, 0.0)
+        else:
+            GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
+            GL.glClearColor(bg_rgb[0], bg_rgb[1], bg_rgb[2], 1.0)
         GL.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT)
 
         prog = _compile_program()
@@ -440,8 +445,20 @@ def render_3d_scene_gl(
         GL.glBindFramebuffer(GL.GL_DRAW_FRAMEBUFFER, fbo_res)
         GL.glBlitFramebuffer(0, 0, width, height, 0, 0, width, height, GL.GL_COLOR_BUFFER_BIT, GL.GL_NEAREST)
         GL.glBindFramebuffer(GL.GL_READ_FRAMEBUFFER, fbo_res)
-        raw = GL.glReadPixels(0, 0, width, height, GL.GL_RGB, GL.GL_UNSIGNED_BYTE)
-        img = np.frombuffer(raw, dtype=np.uint8).reshape(height, width, 3)[::-1].copy()
+        GL.glPixelStorei(GL.GL_PACK_ALIGNMENT, 1)
+        if transparent_bg:
+            raw = GL.glReadPixels(0, 0, width, height, GL.GL_RGBA, GL.GL_UNSIGNED_BYTE)
+            img = np.frombuffer(raw, dtype=np.uint8).reshape(height, width, 4)[::-1].copy()
+            # Un-premultiply FBO RGBA (cleared to 0,0,0,0) into crisp straight-alpha RGBA for PNG output
+            a = img[..., 3:4].astype(np.float32) / 255.0
+            part = (img[..., 3] > 0) & (img[..., 3] < 255)
+            if np.any(part):
+                rgb_f = img[..., :3].astype(np.float32)
+                rgb_f[part] = np.clip(np.round(rgb_f[part] / np.maximum(a[part], 1e-4)), 0.0, 255.0)
+                img[..., :3] = rgb_f.astype(np.uint8)
+        else:
+            raw = GL.glReadPixels(0, 0, width, height, GL.GL_RGB, GL.GL_UNSIGNED_BYTE)
+            img = np.frombuffer(raw, dtype=np.uint8).reshape(height, width, 3)[::-1].copy()
 
         GL.glDeleteProgram(prog)
         GL.glDeleteRenderbuffers(3, [rbo_col, rbo_dep, rbo_res])
