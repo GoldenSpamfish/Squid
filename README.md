@@ -24,4 +24,4 @@ A fast underwater camera vehicle on a tether, designed to dive to 40 m.
 | `firmware/`, `sim/` | ArduSub setup and simulations |
 | `reports/` | [What was checked](reports/SQUID_V9_9_PREORDER_VERIFICATION.md) |
 
-Working on it with an AI agent? Point it at [HANDOFF.md](HANDOFF.md) and [PROJECT_STATE.md](PROJECT_STATE.md). The checks and CAD tools come from [VeriMent](https://github.com/GoldenSpamfish/VeriMent).
+Working on it with an AI agent? Point it at [HANDOFF.md](HANDOFF.md) and [PROJECT_STATE.md](PROJECT_STATE.md). The checks and CAD tools come from [Veriment](https://github.com/GoldenSpamfish/VeriMent).
